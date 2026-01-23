@@ -1,0 +1,352 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラーが発生しました",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "back": "戻る",
+    "next": "次へ",
+    "previous": "前へ",
+    "submit": "送信",
+    "search": "検索",
+    "filter": "フィルター",
+    "all": "すべて",
+    "none": "なし",
+    "yes": "はい",
+    "no": "いいえ",
+    "or": "または",
+    "and": "そして"
+  },
+  "nav": {
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "lessons": "レッスン",
+    "vocabulary": "単語帳",
+    "flashcards": "フラッシュカード",
+    "tutor": "AIチューター",
+    "profile": "プロフィール",
+    "login": "ログイン",
+    "logout": "ログアウト"
+  },
+  "landing": {
+    "hero": {
+      "title": "楽しく韓国語を学ぼう",
+      "subtitle": "パーソナライズされたレッスン、フラッシュカード、AI会話練習で韓国語学習を始めましょう",
+      "cta": "無料で始める"
+    },
+    "features": {
+      "title": "なぜHatukoを選ぶ？",
+      "lessons": {
+        "title": "体系的なレッスン",
+        "description": "ハングルの基礎から上級文法まで、明確な学習パスに従います"
+      },
+      "flashcards": {
+        "title": "スマートフラッシュカード",
+        "description": "間隔反復システムで効果的に語彙を覚えます"
+      },
+      "tutor": {
+        "title": "AIチューター",
+        "description": "様々なシナリオでAIチューターと実際の会話を練習します"
+      },
+      "progress": {
+        "title": "進捗追跡",
+        "description": "詳細な統計と成果で上達を確認できます"
+      }
+    }
+  },
+  "login": {
+    "title": "おかえりなさい",
+    "subtitle": "韓国語学習の旅を続けましょう",
+    "googleButton": "Googleで続ける",
+    "terms": "続けることで、利用規約とプライバシーポリシーに同意したことになります",
+    "newUser": "Hatukoは初めてですか？",
+    "signUp": "アカウント作成"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "おはようございます",
+      "afternoon": "こんにちは",
+      "evening": "こんばんは"
+    },
+    "subtitle": "今日の学習状況です",
+    "stats": {
+      "streak": "連続学習",
+      "wordsLearned": "学習した単語",
+      "studyTime": "学習時間",
+      "lessonsCompleted": "完了したレッスン"
+    },
+    "dailyGoal": {
+      "title": "今日の目標",
+      "progress": "{goal}語中{current}語",
+      "completed": "目標達成！"
+    },
+    "continueStudying": "学習を続ける",
+    "quickActions": {
+      "title": "クイックアクション",
+      "practiceFlashcards": "フラッシュカード練習",
+      "practiceFlashcardsDescription": "語彙を復習しましょう",
+      "reviewWords": "単語復習",
+      "reviewWordsDescription": "単語リストを学習しましょう",
+      "newLesson": "新しいレッスン",
+      "newLessonDescription": "学習を続けましょう",
+      "aiChat": "AIチャット",
+      "aiChatDescription": "会話の練習をしましょう"
+    },
+    "recentActivity": {
+      "title": "最近のアクティビティ",
+      "lessonCompleted": "{lesson}を完了",
+      "wordsLearned": "新しい単語を{count}語学習",
+      "streakAchieved": "{days}日連続学習達成！"
+    }
+  },
+  "lessons": {
+    "title": "レッスン",
+    "subtitle": "ステップバイステップで韓国語をマスター",
+    "levels": {
+      "BEGINNER": "入門",
+      "ELEMENTARY": "初級",
+      "INTERMEDIATE": "中級",
+      "ADVANCED": "上級"
+    },
+    "categories": {
+      "HANGUL": "ハングル",
+      "GRAMMAR": "文法",
+      "VOCABULARY": "語彙",
+      "CONVERSATION": "会話",
+      "CULTURE": "文化",
+      "TOPIK": "TOPIK対策"
+    },
+    "status": {
+      "NOT_STARTED": "未開始",
+      "IN_PROGRESS": "進行中",
+      "COMPLETED": "完了"
+    },
+    "lessonCard": {
+      "minutes": "{minutes}分",
+      "xp": "{xp} XP"
+    },
+    "detail": {
+      "startLesson": "レッスン開始",
+      "continueLesson": "続ける",
+      "reviewLesson": "復習",
+      "quiz": "クイズ",
+      "vocabulary": "語彙",
+      "complete": "レッスン完了"
+    },
+    "quiz": {
+      "title": "クイズタイム！",
+      "question": "問題 {current}/{total}",
+      "check": "答えを確認",
+      "correct": "正解！",
+      "incorrect": "不正解",
+      "explanation": "解説",
+      "nextQuestion": "次の問題",
+      "finish": "クイズ終了"
+    },
+    "completion": {
+      "title": "レッスン完了！",
+      "score": "スコア：{score}%",
+      "xpEarned": "{xp} XP獲得",
+      "nextLesson": "次のレッスン",
+      "backToLessons": "レッスン一覧へ"
+    },
+    "locked": "前のレッスンを完了するとアンロックされます"
+  },
+  "vocabulary": {
+    "title": "マイ単語帳",
+    "subtitle": "韓国語の単語バンクを構築しよう",
+    "addWord": "単語を追加",
+    "searchPlaceholder": "単語を検索...",
+    "filters": {
+      "all": "すべて",
+      "new": "新規",
+      "learning": "学習中",
+      "reviewing": "復習中",
+      "mastered": "習得済み",
+      "favorites": "お気に入り"
+    },
+    "status": {
+      "NEW": "新規",
+      "LEARNING": "学習中",
+      "REVIEWING": "復習中",
+      "MASTERED": "習得済み"
+    },
+    "wordCard": {
+      "meaning": "意味",
+      "reading": "読み方",
+      "example": "例文",
+      "mastery": "習得度 {percent}%"
+    },
+    "addForm": {
+      "title": "新しい単語を追加",
+      "word": "韓国語の単語",
+      "wordPlaceholder": "韓国語の単語を入力",
+      "reading": "読み方（ローマ字）",
+      "readingPlaceholder": "例：annyeonghaseyo",
+      "meaning": "意味",
+      "meaningPlaceholder": "英語で意味を入力",
+      "example": "例文",
+      "examplePlaceholder": "例文を入力",
+      "exampleTranslation": "例文の翻訳",
+      "add": "単語を追加"
+    },
+    "empty": {
+      "title": "単語がありません",
+      "description": "単語を追加するかレッスンを完了して単語帳を始めましょう"
+    },
+    "pagination": {
+      "showing": "{total}語中 {start}-{end}語を表示"
+    }
+  },
+  "flashcards": {
+    "title": "フラッシュカードデッキ",
+    "subtitle": "間隔反復で語彙をマスター",
+    "createDeck": "デッキを作成",
+    "deckCard": {
+      "cards": "{count}枚",
+      "lastStudied": "{time}前に学習",
+      "neverStudied": "未学習",
+      "progress": "{percent}%習得",
+      "studyNow": "今すぐ学習"
+    },
+    "createForm": {
+      "title": "新しいデッキを作成",
+      "name": "デッキ名",
+      "namePlaceholder": "例：基本的な挨拶",
+      "description": "説明",
+      "descriptionPlaceholder": "このデッキは何についてですか？",
+      "create": "デッキを作成"
+    },
+    "study": {
+      "title": "学習セッション",
+      "cardProgress": "{total}枚中{current}枚目",
+      "tapToFlip": "タップで裏返す",
+      "front": "表面",
+      "back": "裏面",
+      "hint": "ヒント",
+      "showHint": "ヒントを表示",
+      "rating": {
+        "title": "どのくらい分かりましたか？",
+        "again": "もう一度",
+        "hard": "難しい",
+        "good": "良い",
+        "easy": "簡単"
+      },
+      "timer": "時間：{time}"
+    },
+    "result": {
+      "title": "セッション完了！",
+      "cardsStudied": "学習したカード",
+      "correct": "正解",
+      "toReview": "要復習",
+      "accuracy": "正答率：{percent}%",
+      "timeSpent": "所要時間：{time}",
+      "studyAgain": "もう一度学習",
+      "backToDecks": "デッキ一覧へ"
+    },
+    "empty": {
+      "title": "デッキがありません",
+      "description": "フラッシュカードデッキを作成して語彙の暗記を始めましょう"
+    },
+    "addCards": {
+      "title": "カードを追加",
+      "front": "表面（韓国語）",
+      "back": "裏面（意味）",
+      "hint": "ヒント（任意）",
+      "add": "カードを追加"
+    }
+  },
+  "tutor": {
+    "title": "AI韓国語チューター",
+    "subtitle": "様々なシナリオで会話を練習しよう",
+    "selectScenario": "シナリオを選択",
+    "scenarios": {
+      "FREE_TALK": {
+        "name": "フリートーク",
+        "description": "一般的な会話の練習"
+      },
+      "RESTAURANT": {
+        "name": "レストラン",
+        "description": "韓国料理店で食事を注文"
+      },
+      "SHOPPING": {
+        "name": "ショッピング",
+        "description": "お店や市場でお買い物"
+      },
+      "TRAVEL": {
+        "name": "旅行",
+        "description": "道順を尋ねたり旅行のヒントを得る"
+      },
+      "HOSPITAL": {
+        "name": "病院",
+        "description": "症状を説明して診察を受ける"
+      },
+      "WORK": {
+        "name": "仕事",
+        "description": "職場でのビジネス会話"
+      },
+      "SCHOOL": {
+        "name": "学校",
+        "description": "学校関連の会話"
+      },
+      "CUSTOM": {
+        "name": "カスタム",
+        "description": "カスタム会話トピック"
+      }
+    },
+    "difficulty": {
+      "EASY": "簡単",
+      "MEDIUM": "普通",
+      "HARD": "難しい"
+    },
+    "chat": {
+      "placeholder": "韓国語または英語でメッセージを入力...",
+      "send": "送信",
+      "tip": "ヒント",
+      "correction": "訂正",
+      "translation": "翻訳"
+    },
+    "quickReplies": "クイック返信"
+  },
+  "profile": {
+    "title": "プロフィール",
+    "settings": "設定",
+    "memberSince": "{date}から会員",
+    "learningSettings": {
+      "title": "学習設定",
+      "level": "現在のレベル",
+      "dailyGoal": "1日の目標",
+      "dailyGoalWords": "1日{count}語",
+      "timezone": "タイムゾーン"
+    },
+    "statistics": {
+      "title": "統計",
+      "totalWords": "学習した総単語数",
+      "studyTime": "総学習時間",
+      "currentStreak": "現在の連続学習",
+      "longestStreak": "最長連続学習",
+      "lessonsCompleted": "完了したレッスン",
+      "hours": "{hours}時間",
+      "days": "{days}日"
+    },
+    "actions": {
+      "saveSettings": "設定を保存",
+      "signOut": "ログアウト"
+    }
+  },
+  "errors": {
+    "unauthorized": "続けるにはログインしてください",
+    "notFound": "ページが見つかりません",
+    "serverError": "問題が発生しました。もう一度お試しください。",
+    "networkError": "ネットワークエラー。接続を確認してください。"
+  },
+  "time": {
+    "justNow": "たった今",
+    "minutesAgo": "{minutes}分前",
+    "hoursAgo": "{hours}時間前",
+    "daysAgo": "{days}日前",
+    "weeksAgo": "{weeks}週間前"
+  }
+}

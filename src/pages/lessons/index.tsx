@@ -15,6 +15,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 // Mock lessons data
 const mockLessons = [
@@ -113,6 +116,7 @@ const statusColors = {
 export default function LessonsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations();
   const [levelFilter, setLevelFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
@@ -155,9 +159,9 @@ export default function LessonsPage() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Lessons</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t("lessons.title")}</h1>
           <p className="text-muted-foreground">
-            Learn Korean step by step with our structured curriculum
+            {t("lessons.subtitle")}
           </p>
         </div>
 
@@ -165,28 +169,28 @@ export default function LessonsPage() {
         <div className="flex gap-4">
           <Select value={levelFilter} onValueChange={setLevelFilter}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="All Levels" />
+              <SelectValue placeholder={t("common.all")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Levels</SelectItem>
-              <SelectItem value="BEGINNER">Beginner</SelectItem>
-              <SelectItem value="ELEMENTARY">Elementary</SelectItem>
-              <SelectItem value="INTERMEDIATE">Intermediate</SelectItem>
-              <SelectItem value="ADVANCED">Advanced</SelectItem>
+              <SelectItem value="all">{t("common.all")}</SelectItem>
+              <SelectItem value="BEGINNER">{t("lessons.levels.BEGINNER")}</SelectItem>
+              <SelectItem value="ELEMENTARY">{t("lessons.levels.ELEMENTARY")}</SelectItem>
+              <SelectItem value="INTERMEDIATE">{t("lessons.levels.INTERMEDIATE")}</SelectItem>
+              <SelectItem value="ADVANCED">{t("lessons.levels.ADVANCED")}</SelectItem>
             </SelectContent>
           </Select>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="All Categories" />
+              <SelectValue placeholder={t("common.all")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Categories</SelectItem>
-              <SelectItem value="HANGUL">Hangul</SelectItem>
-              <SelectItem value="GRAMMAR">Grammar</SelectItem>
-              <SelectItem value="VOCABULARY">Vocabulary</SelectItem>
-              <SelectItem value="CONVERSATION">Conversation</SelectItem>
-              <SelectItem value="CULTURE">Culture</SelectItem>
-              <SelectItem value="TOPIK">TOPIK</SelectItem>
+              <SelectItem value="all">{t("common.all")}</SelectItem>
+              <SelectItem value="HANGUL">{t("lessons.categories.HANGUL")}</SelectItem>
+              <SelectItem value="GRAMMAR">{t("lessons.categories.GRAMMAR")}</SelectItem>
+              <SelectItem value="VOCABULARY">{t("lessons.categories.VOCABULARY")}</SelectItem>
+              <SelectItem value="CONVERSATION">{t("lessons.categories.CONVERSATION")}</SelectItem>
+              <SelectItem value="CULTURE">{t("lessons.categories.CULTURE")}</SelectItem>
+              <SelectItem value="TOPIK">{t("lessons.categories.TOPIK")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -196,7 +200,7 @@ export default function LessonsPage() {
           {Object.entries(groupedLessons).map(([level, lessons]) => (
             <div key={level}>
               <h2 className="text-xl font-semibold mb-4">
-                {levelLabels[level as keyof typeof levelLabels]}
+                {t(`lessons.levels.${level}` as any)}
               </h2>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {lessons.map((lesson) => {
@@ -227,7 +231,7 @@ export default function LessonsPage() {
                               <StatusIcon className="h-4 w-4" />
                             </div>
                             <Badge variant="secondary">
-                              {categoryLabels[lesson.category as keyof typeof categoryLabels]}
+                              {t(`lessons.categories.${lesson.category}` as any)}
                             </Badge>
                           </div>
                           <CardTitle className="text-base mt-2">{lesson.title}</CardTitle>
@@ -236,7 +240,7 @@ export default function LessonsPage() {
                         <CardContent>
                           <CardDescription>{lesson.description}</CardDescription>
                           <p className="mt-2 text-xs text-muted-foreground">
-                            {lesson.estimatedMinutes} min
+                            {t("lessons.lessonCard.minutes", { minutes: lesson.estimatedMinutes })}
                           </p>
                         </CardContent>
                       </Card>
@@ -250,4 +254,12 @@ export default function LessonsPage() {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

@@ -24,6 +24,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 // Mock data - will be replaced with API calls
 const mockVocabulary = [
@@ -68,6 +71,7 @@ const mockVocabulary = [
 export default function VocabularyPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [vocabulary, setVocabulary] = useState(mockVocabulary);
@@ -139,49 +143,49 @@ export default function VocabularyPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">My Vocabulary</h1>
+            <h1 className="text-3xl font-bold tracking-tight">{t("vocabulary.title")}</h1>
             <p className="text-muted-foreground">
-              {vocabulary.length} words in your collection
+              {vocabulary.length} {t("vocabulary.subtitle")}
             </p>
           </div>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
               <Button>
                 <Plus className="mr-2 h-4 w-4" />
-                Add Word
+                {t("vocabulary.addWord")}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add New Word</DialogTitle>
+                <DialogTitle>{t("vocabulary.addForm.title")}</DialogTitle>
                 <DialogDescription>
-                  Add a new Korean word to your vocabulary collection.
+                  {t("vocabulary.subtitle")}
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="word">Korean Word</Label>
+                  <Label htmlFor="word">{t("vocabulary.addForm.word")}</Label>
                   <Input
                     id="word"
-                    placeholder="한국어"
+                    placeholder={t("vocabulary.addForm.wordPlaceholder")}
                     value={newWord.word}
                     onChange={(e) => setNewWord({ ...newWord, word: e.target.value })}
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="reading">Reading (Romanization)</Label>
+                  <Label htmlFor="reading">{t("vocabulary.addForm.reading")}</Label>
                   <Input
                     id="reading"
-                    placeholder="hangugeo"
+                    placeholder={t("vocabulary.addForm.readingPlaceholder")}
                     value={newWord.reading}
                     onChange={(e) => setNewWord({ ...newWord, reading: e.target.value })}
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="meaning">Meaning (English)</Label>
+                  <Label htmlFor="meaning">{t("vocabulary.addForm.meaning")}</Label>
                   <Input
                     id="meaning"
-                    placeholder="Korean language"
+                    placeholder={t("vocabulary.addForm.meaningPlaceholder")}
                     value={newWord.meaning}
                     onChange={(e) => setNewWord({ ...newWord, meaning: e.target.value })}
                   />
@@ -189,9 +193,9 @@ export default function VocabularyPage() {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
-                <Button onClick={handleAddWord}>Add Word</Button>
+                <Button onClick={handleAddWord}>{t("vocabulary.addForm.add")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -202,7 +206,7 @@ export default function VocabularyPage() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search words..."
+              placeholder={t("vocabulary.searchPlaceholder")}
               className="pl-10"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -210,14 +214,14 @@ export default function VocabularyPage() {
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Filter by status" />
+              <SelectValue placeholder={t("common.filter")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="NEW">New</SelectItem>
-              <SelectItem value="LEARNING">Learning</SelectItem>
-              <SelectItem value="REVIEWING">Reviewing</SelectItem>
-              <SelectItem value="MASTERED">Mastered</SelectItem>
+              <SelectItem value="all">{t("vocabulary.filters.all")}</SelectItem>
+              <SelectItem value="NEW">{t("vocabulary.status.NEW")}</SelectItem>
+              <SelectItem value="LEARNING">{t("vocabulary.status.LEARNING")}</SelectItem>
+              <SelectItem value="REVIEWING">{t("vocabulary.status.REVIEWING")}</SelectItem>
+              <SelectItem value="MASTERED">{t("vocabulary.status.MASTERED")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -228,8 +232,8 @@ export default function VocabularyPage() {
             <div className="text-center py-12">
               <p className="text-muted-foreground">
                 {searchQuery || statusFilter !== "all"
-                  ? "No words found matching your filters."
-                  : "No words in your vocabulary yet. Start by adding some!"}
+                  ? t("vocabulary.empty.title")
+                  : t("vocabulary.empty.description")}
               </p>
             </div>
           ) : (
@@ -251,4 +255,12 @@ export default function VocabularyPage() {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

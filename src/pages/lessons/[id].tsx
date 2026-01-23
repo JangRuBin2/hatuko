@@ -10,6 +10,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext, GetStaticPaths } from "next";
+import { getI18nProps, locales } from "@/lib/i18n";
 
 // Mock lesson data
 const mockLesson = {
@@ -66,6 +69,7 @@ export default function LessonDetailPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { id } = router.query;
+  const t = useTranslations();
 
   const [currentSection, setCurrentSection] = useState(0);
   const [showQuiz, setShowQuiz] = useState(false);
@@ -302,4 +306,28 @@ export default function LessonDetailPage() {
       </div>
     </Layout>
   );
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  // Generate paths for all lesson IDs and locales
+  const lessonIds = ["1", "2", "3", "4", "5", "6"];
+  const paths = locales.flatMap((locale) =>
+    lessonIds.map((id) => ({
+      params: { id },
+      locale,
+    }))
+  );
+
+  return {
+    paths,
+    fallback: "blocking",
+  };
+};
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

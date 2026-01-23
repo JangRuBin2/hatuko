@@ -25,6 +25,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 // Mock data - will be replaced with API calls
 const mockDecks = [
@@ -57,6 +60,7 @@ const mockDecks = [
 export default function FlashcardsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations();
   const [decks, setDecks] = useState(mockDecks);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newDeck, setNewDeck] = useState({ name: "", description: "" });
@@ -101,12 +105,12 @@ export default function FlashcardsPage() {
   };
 
   const formatLastStudied = (date: Date | null) => {
-    if (!date) return "Never studied";
+    if (!date) return t("flashcards.deckCard.neverStudied");
     const hours = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60));
-    if (hours < 1) return "Just now";
-    if (hours < 24) return `${hours} hours ago`;
+    if (hours < 1) return t("time.justNow");
+    if (hours < 24) return t("time.hoursAgo", { hours });
     const days = Math.floor(hours / 24);
-    return `${days} days ago`;
+    return t("time.daysAgo", { days });
   };
 
   return (
@@ -115,38 +119,38 @@ export default function FlashcardsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Flashcard Decks</h1>
-            <p className="text-muted-foreground">{decks.length} decks in your collection</p>
+            <h1 className="text-3xl font-bold tracking-tight">{t("flashcards.title")}</h1>
+            <p className="text-muted-foreground">{t("flashcards.subtitle")}</p>
           </div>
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
               <Button>
                 <Plus className="mr-2 h-4 w-4" />
-                Create Deck
+                {t("flashcards.createDeck")}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Create New Deck</DialogTitle>
+                <DialogTitle>{t("flashcards.createForm.title")}</DialogTitle>
                 <DialogDescription>
-                  Create a new flashcard deck to organize your vocabulary.
+                  {t("flashcards.subtitle")}
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="name">Deck Name</Label>
+                  <Label htmlFor="name">{t("flashcards.createForm.name")}</Label>
                   <Input
                     id="name"
-                    placeholder="e.g., Travel Vocabulary"
+                    placeholder={t("flashcards.createForm.namePlaceholder")}
                     value={newDeck.name}
                     onChange={(e) => setNewDeck({ ...newDeck, name: e.target.value })}
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="description">Description (optional)</Label>
+                  <Label htmlFor="description">{t("flashcards.createForm.description")}</Label>
                   <Input
                     id="description"
-                    placeholder="What's this deck about?"
+                    placeholder={t("flashcards.createForm.descriptionPlaceholder")}
                     value={newDeck.description}
                     onChange={(e) => setNewDeck({ ...newDeck, description: e.target.value })}
                   />
@@ -154,9 +158,9 @@ export default function FlashcardsPage() {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
-                <Button onClick={handleCreateDeck}>Create Deck</Button>
+                <Button onClick={handleCreateDeck}>{t("flashcards.createForm.create")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -181,14 +185,14 @@ export default function FlashcardsPage() {
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem>
                         <Edit className="mr-2 h-4 w-4" />
-                        Edit Deck
+                        {t("common.edit")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"
                         onClick={() => handleDeleteDeck(deck.id)}
                       >
                         <Trash2 className="mr-2 h-4 w-4" />
-                        Delete Deck
+                        {t("common.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -198,17 +202,17 @@ export default function FlashcardsPage() {
               <CardContent>
                 <div className="space-y-4">
                   <div className="text-sm text-muted-foreground">
-                    <p>{deck.cardCount} cards • {formatLastStudied(deck.lastStudied)}</p>
+                    <p>{t("flashcards.deckCard.cards", { count: deck.cardCount })} • {formatLastStudied(deck.lastStudied)}</p>
                   </div>
                   <div className="space-y-1">
                     <div className="flex justify-between text-sm">
-                      <span>Progress</span>
+                      <span>{t("flashcards.deckCard.progress", { percent: deck.progress })}</span>
                       <span>{deck.progress}%</span>
                     </div>
                     <Progress value={deck.progress} className="h-2" />
                   </div>
                   <Button className="w-full" asChild>
-                    <Link href={`/flashcards/study/${deck.id}`}>Study Now</Link>
+                    <Link href={`/flashcards/study/${deck.id}`}>{t("flashcards.deckCard.studyNow")}</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -219,9 +223,9 @@ export default function FlashcardsPage() {
           <Card className="border-dashed">
             <CardContent className="flex flex-col items-center justify-center h-full min-h-[200px] text-center p-6">
               <Plus className="h-8 w-8 text-muted-foreground mb-2" />
-              <CardTitle className="text-base">Create from Vocabulary</CardTitle>
+              <CardTitle className="text-base">{t("flashcards.createDeck")}</CardTitle>
               <CardDescription>
-                Auto-generate flashcards from your word list
+                {t("flashcards.empty.description")}
               </CardDescription>
             </CardContent>
           </Card>
@@ -229,4 +233,12 @@ export default function FlashcardsPage() {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

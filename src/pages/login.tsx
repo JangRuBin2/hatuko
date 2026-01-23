@@ -5,12 +5,18 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
 export default function LoginPage() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { login } = useAuth();
+  const t = useTranslations();
   const callbackUrl = (router.query.callbackUrl as string) || "/dashboard";
+  const error = router.query.error as string | undefined;
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -24,15 +30,23 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="absolute top-4 right-4">
+        <LanguageSwitcher />
+      </div>
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <Link href="/" className="inline-block mb-4">
             <span className="text-3xl font-bold text-primary">hatuko</span>
           </Link>
-          <CardTitle className="text-2xl">Welcome back!</CardTitle>
-          <CardDescription>Sign in to continue your Korean learning journey</CardDescription>
+          <CardTitle className="text-2xl">{t("login.title")}</CardTitle>
+          <CardDescription>{t("login.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          {error && (
+            <div className="p-3 text-sm text-red-500 bg-red-50 rounded-md border border-red-200">
+              {t("errors.serverError")}
+            </div>
+          )}
           <Button
             variant="outline"
             className="w-full"
@@ -57,20 +71,21 @@ export default function LoginPage() {
                 fill="#EA4335"
               />
             </svg>
-            Continue with Google
+            {t("login.googleButton")}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
-            By continuing, you agree to our{" "}
-            <Link href="#" className="underline underline-offset-4 hover:text-primary">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link href="#" className="underline underline-offset-4 hover:text-primary">
-              Privacy Policy
-            </Link>
+            {t("login.terms")}
           </p>
         </CardContent>
       </Card>
     </div>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

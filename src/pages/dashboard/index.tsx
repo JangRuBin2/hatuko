@@ -11,6 +11,9 @@ import RecentActivity from "@/components/dashboard/RecentActivity";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Activity } from "@/types";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 // Mock data - will be replaced with API calls
 const mockStats = {
@@ -42,36 +45,33 @@ const mockActivities: Activity[] = [
   },
 ];
 
-const quickActions = [
+const quickActionConfigs = [
   {
-    title: "Practice Flashcards",
+    key: "practiceFlashcards",
     href: "/flashcards",
     icon: GraduationCap,
-    description: "Review your vocabulary",
   },
   {
-    title: "Review Words",
+    key: "reviewWords",
     href: "/vocabulary",
     icon: Languages,
-    description: "Study your word list",
   },
   {
-    title: "New Lesson",
+    key: "newLesson",
     href: "/lessons",
     icon: BookOpen,
-    description: "Continue learning",
   },
   {
-    title: "AI Chat",
+    key: "aiChat",
     href: "/tutor",
     icon: MessageCircle,
-    description: "Practice conversation",
   },
 ];
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations();
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -92,7 +92,13 @@ export default function DashboardPage() {
   }
 
   const userName = session.user?.name?.split(" ")[0] || "there";
-  const greeting = getGreeting();
+  const greeting = getGreeting(t);
+
+  const quickActions = quickActionConfigs.map((action) => ({
+    ...action,
+    title: t(`dashboard.quickActions.${action.key}`),
+    description: t(`dashboard.quickActions.${action.key}Description` as any) || "",
+  }));
 
   return (
     <Layout>
@@ -103,26 +109,26 @@ export default function DashboardPage() {
             {greeting}, {userName}!
           </h1>
           <p className="text-muted-foreground">
-            Here&apos;s your learning progress for today.
+            {t("dashboard.subtitle")}
           </p>
         </div>
 
         {/* Stats Cards */}
         <div className="grid gap-4 md:grid-cols-3">
           <StatsCard
-            title="Current Streak"
-            value={`${mockStats.currentStreak} days`}
+            title={t("dashboard.stats.streak")}
+            value={t("profile.statistics.days", { days: mockStats.currentStreak })}
             icon={Flame}
             iconColor="text-orange-500"
           />
           <StatsCard
-            title="Words Learned"
+            title={t("dashboard.stats.wordsLearned")}
             value={mockStats.totalWordsLearned}
             icon={Languages}
             iconColor="text-blue-500"
           />
           <StatsCard
-            title="Study Time"
+            title={t("dashboard.stats.studyTime")}
             value={formatStudyTime(mockStats.totalStudyMinutes)}
             icon={Clock}
             iconColor="text-green-500"
@@ -135,8 +141,8 @@ export default function DashboardPage() {
         {/* Continue Learning */}
         <Card>
           <CardHeader>
-            <CardTitle>Continue Learning</CardTitle>
-            <CardDescription>Pick up where you left off</CardDescription>
+            <CardTitle>{t("dashboard.continueStudying")}</CardTitle>
+            <CardDescription>{t("lessons.detail.continueLesson")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
@@ -150,7 +156,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               <Button asChild>
-                <Link href="/lessons/3">Continue</Link>
+                <Link href="/lessons/3">{t("lessons.detail.continueLesson")}</Link>
               </Button>
             </div>
           </CardContent>
@@ -158,7 +164,7 @@ export default function DashboardPage() {
 
         {/* Quick Actions */}
         <div>
-          <h2 className="mb-4 text-lg font-semibold">Quick Actions</h2>
+          <h2 className="mb-4 text-lg font-semibold">{t("dashboard.quickActions.title")}</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {quickActions.map((action) => (
               <Link key={action.title} href={action.href}>
@@ -183,11 +189,11 @@ export default function DashboardPage() {
   );
 }
 
-function getGreeting(): string {
+function getGreeting(t: ReturnType<typeof useTranslations>): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return t("dashboard.greeting.morning");
+  if (hour < 18) return t("dashboard.greeting.afternoon");
+  return t("dashboard.greeting.evening");
 }
 
 function formatStudyTime(minutes: number): string {
@@ -196,4 +202,12 @@ function formatStudyTime(minutes: number): string {
   if (hours === 0) return `${mins}m`;
   if (mins === 0) return `${hours}h`;
   return `${hours}h ${mins}m`;
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

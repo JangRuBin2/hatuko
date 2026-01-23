@@ -15,6 +15,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 interface Message {
   id: string;
@@ -84,6 +87,7 @@ const defaultResponse = {
 export default function TutorPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations();
   const [scenario, setScenario] = useState<ScenarioKey>("FREE_TALK");
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -186,9 +190,9 @@ export default function TutorPage() {
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b">
           <div>
-            <h1 className="text-2xl font-bold">AI Korean Tutor</h1>
+            <h1 className="text-2xl font-bold">{t("tutor.title")}</h1>
             <p className="text-sm text-muted-foreground">
-              Practice conversation with AI
+              {t("tutor.subtitle")}
             </p>
           </div>
           <Select value={scenario} onValueChange={(v) => setScenario(v as ScenarioKey)}>
@@ -251,7 +255,7 @@ export default function TutorPage() {
                   )}
                   {message.tip && (
                     <p className="text-sm mt-2 text-blue-600 bg-blue-50 p-2 rounded">
-                      💡 Tip: {message.tip}
+                      💡 {t("tutor.chat.tip")}: {message.tip}
                     </p>
                   )}
                 </CardContent>
@@ -296,7 +300,7 @@ export default function TutorPage() {
         {/* Input */}
         <div className="flex gap-2 pt-4 border-t">
           <Textarea
-            placeholder="Type your message in Korean or English..."
+            placeholder={t("tutor.chat.placeholder")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
@@ -314,4 +318,12 @@ export default function TutorPage() {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

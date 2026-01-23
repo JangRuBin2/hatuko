@@ -1,0 +1,352 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "or": "or",
+    "and": "and"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "lessons": "Lessons",
+    "vocabulary": "Vocabulary",
+    "flashcards": "Flashcards",
+    "tutor": "AI Tutor",
+    "profile": "Profile",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "landing": {
+    "hero": {
+      "title": "Learn Korean the Fun Way",
+      "subtitle": "Start your Korean journey with personalized lessons, flashcards, and AI-powered conversation practice",
+      "cta": "Get Started Free"
+    },
+    "features": {
+      "title": "Why Choose Hatuko?",
+      "lessons": {
+        "title": "Structured Lessons",
+        "description": "From Hangul basics to advanced grammar, follow a clear learning path"
+      },
+      "flashcards": {
+        "title": "Smart Flashcards",
+        "description": "Spaced repetition system to help you remember vocabulary effectively"
+      },
+      "tutor": {
+        "title": "AI Tutor",
+        "description": "Practice real conversations with our AI tutor in various scenarios"
+      },
+      "progress": {
+        "title": "Track Progress",
+        "description": "See your improvement with detailed statistics and achievements"
+      }
+    }
+  },
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Continue your Korean learning journey",
+    "googleButton": "Continue with Google",
+    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy",
+    "newUser": "New to Hatuko?",
+    "signUp": "Create an account"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "subtitle": "Here's your learning progress for today",
+    "stats": {
+      "streak": "Day Streak",
+      "wordsLearned": "Words Learned",
+      "studyTime": "Study Time",
+      "lessonsCompleted": "Lessons Completed"
+    },
+    "dailyGoal": {
+      "title": "Daily Goal",
+      "progress": "{current} of {goal} words",
+      "completed": "Goal completed!"
+    },
+    "continueStudying": "Continue Studying",
+    "quickActions": {
+      "title": "Quick Actions",
+      "practiceFlashcards": "Practice Flashcards",
+      "practiceFlashcardsDescription": "Review your vocabulary",
+      "reviewWords": "Review Words",
+      "reviewWordsDescription": "Study your word list",
+      "newLesson": "New Lesson",
+      "newLessonDescription": "Continue learning",
+      "aiChat": "AI Chat",
+      "aiChatDescription": "Practice conversation"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "lessonCompleted": "Completed {lesson}",
+      "wordsLearned": "Learned {count} new words",
+      "streakAchieved": "{days}-day streak achieved!"
+    }
+  },
+  "lessons": {
+    "title": "Lessons",
+    "subtitle": "Master Korean step by step",
+    "levels": {
+      "BEGINNER": "Beginner",
+      "ELEMENTARY": "Elementary",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced"
+    },
+    "categories": {
+      "HANGUL": "Hangul",
+      "GRAMMAR": "Grammar",
+      "VOCABULARY": "Vocabulary",
+      "CONVERSATION": "Conversation",
+      "CULTURE": "Culture",
+      "TOPIK": "TOPIK Prep"
+    },
+    "status": {
+      "NOT_STARTED": "Not Started",
+      "IN_PROGRESS": "In Progress",
+      "COMPLETED": "Completed"
+    },
+    "lessonCard": {
+      "minutes": "{minutes} min",
+      "xp": "{xp} XP"
+    },
+    "detail": {
+      "startLesson": "Start Lesson",
+      "continueLesson": "Continue",
+      "reviewLesson": "Review",
+      "quiz": "Quiz",
+      "vocabulary": "Vocabulary",
+      "complete": "Complete Lesson"
+    },
+    "quiz": {
+      "title": "Quiz Time!",
+      "question": "Question {current} of {total}",
+      "check": "Check Answer",
+      "correct": "Correct!",
+      "incorrect": "Incorrect",
+      "explanation": "Explanation",
+      "nextQuestion": "Next Question",
+      "finish": "Finish Quiz"
+    },
+    "completion": {
+      "title": "Lesson Complete!",
+      "score": "Your Score: {score}%",
+      "xpEarned": "You earned {xp} XP",
+      "nextLesson": "Next Lesson",
+      "backToLessons": "Back to Lessons"
+    },
+    "locked": "Complete previous lessons to unlock"
+  },
+  "vocabulary": {
+    "title": "My Vocabulary",
+    "subtitle": "Build your Korean word bank",
+    "addWord": "Add Word",
+    "searchPlaceholder": "Search words...",
+    "filters": {
+      "all": "All",
+      "new": "New",
+      "learning": "Learning",
+      "reviewing": "Reviewing",
+      "mastered": "Mastered",
+      "favorites": "Favorites"
+    },
+    "status": {
+      "NEW": "New",
+      "LEARNING": "Learning",
+      "REVIEWING": "Reviewing",
+      "MASTERED": "Mastered"
+    },
+    "wordCard": {
+      "meaning": "Meaning",
+      "reading": "Reading",
+      "example": "Example",
+      "mastery": "{percent}% Mastery"
+    },
+    "addForm": {
+      "title": "Add New Word",
+      "word": "Korean Word",
+      "wordPlaceholder": "Enter Korean word",
+      "reading": "Reading (Romanization)",
+      "readingPlaceholder": "e.g., annyeonghaseyo",
+      "meaning": "Meaning",
+      "meaningPlaceholder": "Enter meaning in English",
+      "example": "Example Sentence",
+      "examplePlaceholder": "Enter example sentence",
+      "exampleTranslation": "Example Translation",
+      "add": "Add Word"
+    },
+    "empty": {
+      "title": "No words yet",
+      "description": "Start building your vocabulary by adding words or completing lessons"
+    },
+    "pagination": {
+      "showing": "Showing {start}-{end} of {total} words"
+    }
+  },
+  "flashcards": {
+    "title": "Flashcard Decks",
+    "subtitle": "Master vocabulary with spaced repetition",
+    "createDeck": "Create Deck",
+    "deckCard": {
+      "cards": "{count} cards",
+      "lastStudied": "Last studied {time}",
+      "neverStudied": "Never studied",
+      "progress": "{percent}% mastered",
+      "studyNow": "Study Now"
+    },
+    "createForm": {
+      "title": "Create New Deck",
+      "name": "Deck Name",
+      "namePlaceholder": "e.g., Basic Greetings",
+      "description": "Description",
+      "descriptionPlaceholder": "What's this deck about?",
+      "create": "Create Deck"
+    },
+    "study": {
+      "title": "Study Session",
+      "cardProgress": "Card {current} of {total}",
+      "tapToFlip": "Tap to flip",
+      "front": "Front",
+      "back": "Back",
+      "hint": "Hint",
+      "showHint": "Show Hint",
+      "rating": {
+        "title": "How well did you know this?",
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "timer": "Time: {time}"
+    },
+    "result": {
+      "title": "Session Complete!",
+      "cardsStudied": "Cards Studied",
+      "correct": "Correct",
+      "toReview": "To Review",
+      "accuracy": "Accuracy: {percent}%",
+      "timeSpent": "Time: {time}",
+      "studyAgain": "Study Again",
+      "backToDecks": "Back to Decks"
+    },
+    "empty": {
+      "title": "No decks yet",
+      "description": "Create a flashcard deck to start memorizing vocabulary"
+    },
+    "addCards": {
+      "title": "Add Cards",
+      "front": "Front (Korean)",
+      "back": "Back (Meaning)",
+      "hint": "Hint (Optional)",
+      "add": "Add Card"
+    }
+  },
+  "tutor": {
+    "title": "AI Korean Tutor",
+    "subtitle": "Practice conversations in different scenarios",
+    "selectScenario": "Select a scenario",
+    "scenarios": {
+      "FREE_TALK": {
+        "name": "Free Talk",
+        "description": "Practice general conversation"
+      },
+      "RESTAURANT": {
+        "name": "Restaurant",
+        "description": "Order food at a Korean restaurant"
+      },
+      "SHOPPING": {
+        "name": "Shopping",
+        "description": "Shop at stores and markets"
+      },
+      "TRAVEL": {
+        "name": "Travel",
+        "description": "Ask for directions and travel tips"
+      },
+      "HOSPITAL": {
+        "name": "Hospital",
+        "description": "Describe symptoms and visit a doctor"
+      },
+      "WORK": {
+        "name": "Work",
+        "description": "Professional workplace conversations"
+      },
+      "SCHOOL": {
+        "name": "School",
+        "description": "School-related conversations"
+      },
+      "CUSTOM": {
+        "name": "Custom",
+        "description": "Custom conversation topics"
+      }
+    },
+    "difficulty": {
+      "EASY": "Easy",
+      "MEDIUM": "Medium",
+      "HARD": "Hard"
+    },
+    "chat": {
+      "placeholder": "Type your message in Korean or English...",
+      "send": "Send",
+      "tip": "Tip",
+      "correction": "Correction",
+      "translation": "Translation"
+    },
+    "quickReplies": "Quick replies"
+  },
+  "profile": {
+    "title": "Profile",
+    "settings": "Settings",
+    "memberSince": "Member since {date}",
+    "learningSettings": {
+      "title": "Learning Settings",
+      "level": "Current Level",
+      "dailyGoal": "Daily Goal",
+      "dailyGoalWords": "{count} words per day",
+      "timezone": "Timezone"
+    },
+    "statistics": {
+      "title": "Statistics",
+      "totalWords": "Total Words Learned",
+      "studyTime": "Total Study Time",
+      "currentStreak": "Current Streak",
+      "longestStreak": "Longest Streak",
+      "lessonsCompleted": "Lessons Completed",
+      "hours": "{hours} hours",
+      "days": "{days} days"
+    },
+    "actions": {
+      "saveSettings": "Save Settings",
+      "signOut": "Sign Out"
+    }
+  },
+  "errors": {
+    "unauthorized": "Please log in to continue",
+    "notFound": "Page not found",
+    "serverError": "Something went wrong. Please try again.",
+    "networkError": "Network error. Please check your connection."
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{minutes}m ago",
+    "hoursAgo": "{hours}h ago",
+    "daysAgo": "{days}d ago",
+    "weeksAgo": "{weeks}w ago"
+  }
+}

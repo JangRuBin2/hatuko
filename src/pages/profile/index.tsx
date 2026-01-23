@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
 
 // Mock user data
 const mockProfile = {
@@ -36,6 +39,7 @@ export default function ProfilePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { logout } = useAuth();
+  const t = useTranslations();
   const [settings, setSettings] = useState({
     level: mockProfile.level,
     dailyGoal: mockProfile.dailyGoal.toString(),
@@ -91,7 +95,7 @@ export default function ProfilePage() {
                 <h1 className="text-2xl font-bold">{session.user?.name}</h1>
                 <p className="text-muted-foreground">{session.user?.email}</p>
                 <p className="text-sm text-muted-foreground">
-                  Member since {memberSince.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+                  {t("profile.memberSince", { date: memberSince.toLocaleDateString(router.locale || "en-US", { month: "long", year: "numeric" }) })}
                 </p>
               </div>
             </div>
@@ -101,13 +105,13 @@ export default function ProfilePage() {
         {/* Learning Settings */}
         <Card>
           <CardHeader>
-            <CardTitle>Learning Settings</CardTitle>
-            <CardDescription>Customize your learning experience</CardDescription>
+            <CardTitle>{t("profile.learningSettings.title")}</CardTitle>
+            <CardDescription>{t("profile.settings")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid gap-4">
               <div className="grid gap-2">
-                <Label htmlFor="level">Current Level</Label>
+                <Label htmlFor="level">{t("profile.learningSettings.level")}</Label>
                 <Select
                   value={settings.level}
                   onValueChange={(value) => setSettings({ ...settings, level: value })}
@@ -116,16 +120,16 @@ export default function ProfilePage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="BEGINNER">Beginner</SelectItem>
-                    <SelectItem value="ELEMENTARY">Elementary</SelectItem>
-                    <SelectItem value="INTERMEDIATE">Intermediate</SelectItem>
-                    <SelectItem value="ADVANCED">Advanced</SelectItem>
+                    <SelectItem value="BEGINNER">{t("lessons.levels.BEGINNER")}</SelectItem>
+                    <SelectItem value="ELEMENTARY">{t("lessons.levels.ELEMENTARY")}</SelectItem>
+                    <SelectItem value="INTERMEDIATE">{t("lessons.levels.INTERMEDIATE")}</SelectItem>
+                    <SelectItem value="ADVANCED">{t("lessons.levels.ADVANCED")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="dailyGoal">Daily Goal (words)</Label>
+                <Label htmlFor="dailyGoal">{t("profile.learningSettings.dailyGoal")}</Label>
                 <Select
                   value={settings.dailyGoal}
                   onValueChange={(value) => setSettings({ ...settings, dailyGoal: value })}
@@ -134,17 +138,17 @@ export default function ProfilePage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="5">5 words</SelectItem>
-                    <SelectItem value="10">10 words</SelectItem>
-                    <SelectItem value="15">15 words</SelectItem>
-                    <SelectItem value="20">20 words</SelectItem>
-                    <SelectItem value="30">30 words</SelectItem>
+                    <SelectItem value="5">{t("profile.learningSettings.dailyGoalWords", { count: 5 })}</SelectItem>
+                    <SelectItem value="10">{t("profile.learningSettings.dailyGoalWords", { count: 10 })}</SelectItem>
+                    <SelectItem value="15">{t("profile.learningSettings.dailyGoalWords", { count: 15 })}</SelectItem>
+                    <SelectItem value="20">{t("profile.learningSettings.dailyGoalWords", { count: 20 })}</SelectItem>
+                    <SelectItem value="30">{t("profile.learningSettings.dailyGoalWords", { count: 30 })}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="timezone">Timezone</Label>
+                <Label htmlFor="timezone">{t("profile.learningSettings.timezone")}</Label>
                 <Select
                   value={settings.timezone}
                   onValueChange={(value) => setSettings({ ...settings, timezone: value })}
@@ -163,22 +167,22 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <Button onClick={handleSaveSettings}>Save Settings</Button>
+            <Button onClick={handleSaveSettings}>{t("profile.actions.saveSettings")}</Button>
           </CardContent>
         </Card>
 
         {/* Statistics */}
         <Card>
           <CardHeader>
-            <CardTitle>Statistics</CardTitle>
-            <CardDescription>Your learning progress at a glance</CardDescription>
+            <CardTitle>{t("profile.statistics.title")}</CardTitle>
+            <CardDescription>{t("profile.settings")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4">
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <Languages className="h-5 w-5 text-blue-500" />
-                  <span>Total Words Learned</span>
+                  <span>{t("profile.statistics.totalWords")}</span>
                 </div>
                 <span className="font-semibold">{mockProfile.totalWordsLearned}</span>
               </div>
@@ -186,7 +190,7 @@ export default function ProfilePage() {
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <Clock className="h-5 w-5 text-green-500" />
-                  <span>Total Study Time</span>
+                  <span>{t("profile.statistics.studyTime")}</span>
                 </div>
                 <span className="font-semibold">
                   {formatStudyTime(mockProfile.totalStudyMinutes)}
@@ -196,23 +200,23 @@ export default function ProfilePage() {
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <Flame className="h-5 w-5 text-orange-500" />
-                  <span>Current Streak</span>
+                  <span>{t("profile.statistics.currentStreak")}</span>
                 </div>
-                <span className="font-semibold">{mockProfile.currentStreak} days</span>
+                <span className="font-semibold">{t("profile.statistics.days", { days: mockProfile.currentStreak })}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <Trophy className="h-5 w-5 text-yellow-500" />
-                  <span>Longest Streak</span>
+                  <span>{t("profile.statistics.longestStreak")}</span>
                 </div>
-                <span className="font-semibold">{mockProfile.longestStreak} days</span>
+                <span className="font-semibold">{t("profile.statistics.days", { days: mockProfile.longestStreak })}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <BookOpen className="h-5 w-5 text-purple-500" />
-                  <span>Lessons Completed</span>
+                  <span>{t("profile.statistics.lessonsCompleted")}</span>
                 </div>
                 <span className="font-semibold">
                   {mockProfile.lessonsCompleted} / {mockProfile.totalLessons}
@@ -227,11 +231,19 @@ export default function ProfilePage() {
           <CardContent className="pt-6">
             <Button variant="destructive" onClick={logout} className="w-full">
               <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
+              {t("profile.actions.signOut")}
             </Button>
           </CardContent>
         </Card>
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

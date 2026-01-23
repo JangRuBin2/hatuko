@@ -22,23 +22,26 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
-const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "Lessons", href: "/lessons", icon: BookOpen },
-  { name: "Vocabulary", href: "/vocabulary", icon: Languages },
-  { name: "Flashcards", href: "/flashcards", icon: GraduationCap },
-  { name: "AI Tutor", href: "/tutor", icon: MessageCircle },
-];
-
 export default function Layout({ children }: LayoutProps) {
   const { data: session } = useSession();
   const router = useRouter();
   const { logout } = useAuth();
+  const t = useTranslations("nav");
+
+  const navigation = [
+    { name: t("dashboard"), href: "/dashboard", icon: Home },
+    { name: t("lessons"), href: "/lessons", icon: BookOpen },
+    { name: t("vocabulary"), href: "/vocabulary", icon: Languages },
+    { name: t("flashcards"), href: "/flashcards", icon: GraduationCap },
+    { name: t("tutor"), href: "/tutor", icon: MessageCircle },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,7 +59,7 @@ export default function Layout({ children }: LayoutProps) {
               const isActive = router.pathname.startsWith(item.href);
               return (
                 <Link
-                  key={item.name}
+                  key={item.href}
                   href={item.href}
                   className={cn(
                     "flex items-center space-x-1 transition-colors hover:text-foreground/80",
@@ -70,8 +73,9 @@ export default function Layout({ children }: LayoutProps) {
             })}
           </nav>
 
-          {/* Right side - User menu */}
-          <div className="ml-auto flex items-center space-x-4">
+          {/* Right side - Language & User menu */}
+          <div className="ml-auto flex items-center space-x-2">
+            <LanguageSwitcher />
             {session?.user && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -101,19 +105,13 @@ export default function Layout({ children }: LayoutProps) {
                   <DropdownMenuItem asChild>
                     <Link href="/profile" className="flex items-center">
                       <User className="mr-2 h-4 w-4" />
-                      <span>Profile</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/profile" className="flex items-center">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Settings</span>
+                      <span>{t("profile")}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout} className="text-destructive">
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>{t("logout")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -129,7 +127,7 @@ export default function Layout({ children }: LayoutProps) {
             const isActive = router.pathname.startsWith(item.href);
             return (
               <Link
-                key={item.name}
+                key={item.href}
                 href={item.href}
                 className={cn(
                   "flex flex-col items-center space-y-1 px-3 py-2",

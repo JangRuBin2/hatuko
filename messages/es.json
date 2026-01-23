@@ -1,0 +1,352 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "submit": "Enviar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "all": "Todo",
+    "none": "Ninguno",
+    "yes": "Sí",
+    "no": "No",
+    "or": "o",
+    "and": "y"
+  },
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "lessons": "Lecciones",
+    "vocabulary": "Vocabulario",
+    "flashcards": "Tarjetas",
+    "tutor": "Tutor IA",
+    "profile": "Perfil",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión"
+  },
+  "landing": {
+    "hero": {
+      "title": "Aprende Coreano de Forma Divertida",
+      "subtitle": "Comienza tu viaje de aprendizaje del coreano con lecciones personalizadas, tarjetas y práctica de conversación con IA",
+      "cta": "Comenzar Gratis"
+    },
+    "features": {
+      "title": "¿Por qué elegir Hatuko?",
+      "lessons": {
+        "title": "Lecciones Estructuradas",
+        "description": "Desde los básicos del Hangul hasta gramática avanzada, sigue un camino de aprendizaje claro"
+      },
+      "flashcards": {
+        "title": "Tarjetas Inteligentes",
+        "description": "Sistema de repetición espaciada para ayudarte a recordar vocabulario efectivamente"
+      },
+      "tutor": {
+        "title": "Tutor IA",
+        "description": "Practica conversaciones reales con nuestro tutor IA en varios escenarios"
+      },
+      "progress": {
+        "title": "Seguimiento de Progreso",
+        "description": "Ve tu mejora con estadísticas detalladas y logros"
+      }
+    }
+  },
+  "login": {
+    "title": "Bienvenido de Nuevo",
+    "subtitle": "Continúa tu viaje de aprendizaje del coreano",
+    "googleButton": "Continuar con Google",
+    "terms": "Al continuar, aceptas nuestros Términos de Servicio y Política de Privacidad",
+    "newUser": "¿Nuevo en Hatuko?",
+    "signUp": "Crear una cuenta"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "subtitle": "Tu progreso de aprendizaje de hoy",
+    "stats": {
+      "streak": "Racha",
+      "wordsLearned": "Palabras Aprendidas",
+      "studyTime": "Tiempo de Estudio",
+      "lessonsCompleted": "Lecciones Completadas"
+    },
+    "dailyGoal": {
+      "title": "Meta Diaria",
+      "progress": "{current} de {goal} palabras",
+      "completed": "¡Meta completada!"
+    },
+    "continueStudying": "Continuar Estudiando",
+    "quickActions": {
+      "title": "Acciones Rápidas",
+      "practiceFlashcards": "Practicar Tarjetas",
+      "practiceFlashcardsDescription": "Repasa tu vocabulario",
+      "reviewWords": "Repasar Palabras",
+      "reviewWordsDescription": "Estudia tu lista de palabras",
+      "newLesson": "Nueva Lección",
+      "newLessonDescription": "Continúa aprendiendo",
+      "aiChat": "Chat IA",
+      "aiChatDescription": "Practica conversación"
+    },
+    "recentActivity": {
+      "title": "Actividad Reciente",
+      "lessonCompleted": "Completó {lesson}",
+      "wordsLearned": "Aprendió {count} palabras nuevas",
+      "streakAchieved": "¡Racha de {days} días lograda!"
+    }
+  },
+  "lessons": {
+    "title": "Lecciones",
+    "subtitle": "Domina el coreano paso a paso",
+    "levels": {
+      "BEGINNER": "Principiante",
+      "ELEMENTARY": "Elemental",
+      "INTERMEDIATE": "Intermedio",
+      "ADVANCED": "Avanzado"
+    },
+    "categories": {
+      "HANGUL": "Hangul",
+      "GRAMMAR": "Gramática",
+      "VOCABULARY": "Vocabulario",
+      "CONVERSATION": "Conversación",
+      "CULTURE": "Cultura",
+      "TOPIK": "Preparación TOPIK"
+    },
+    "status": {
+      "NOT_STARTED": "No Iniciado",
+      "IN_PROGRESS": "En Progreso",
+      "COMPLETED": "Completado"
+    },
+    "lessonCard": {
+      "minutes": "{minutes} min",
+      "xp": "{xp} XP"
+    },
+    "detail": {
+      "startLesson": "Iniciar Lección",
+      "continueLesson": "Continuar",
+      "reviewLesson": "Repasar",
+      "quiz": "Cuestionario",
+      "vocabulary": "Vocabulario",
+      "complete": "Completar Lección"
+    },
+    "quiz": {
+      "title": "¡Hora del Cuestionario!",
+      "question": "Pregunta {current} de {total}",
+      "check": "Verificar Respuesta",
+      "correct": "¡Correcto!",
+      "incorrect": "Incorrecto",
+      "explanation": "Explicación",
+      "nextQuestion": "Siguiente Pregunta",
+      "finish": "Terminar Cuestionario"
+    },
+    "completion": {
+      "title": "¡Lección Completada!",
+      "score": "Tu Puntuación: {score}%",
+      "xpEarned": "Ganaste {xp} XP",
+      "nextLesson": "Siguiente Lección",
+      "backToLessons": "Volver a Lecciones"
+    },
+    "locked": "Completa las lecciones anteriores para desbloquear"
+  },
+  "vocabulary": {
+    "title": "Mi Vocabulario",
+    "subtitle": "Construye tu banco de palabras coreanas",
+    "addWord": "Agregar Palabra",
+    "searchPlaceholder": "Buscar palabras...",
+    "filters": {
+      "all": "Todo",
+      "new": "Nuevo",
+      "learning": "Aprendiendo",
+      "reviewing": "Repasando",
+      "mastered": "Dominado",
+      "favorites": "Favoritos"
+    },
+    "status": {
+      "NEW": "Nuevo",
+      "LEARNING": "Aprendiendo",
+      "REVIEWING": "Repasando",
+      "MASTERED": "Dominado"
+    },
+    "wordCard": {
+      "meaning": "Significado",
+      "reading": "Pronunciación",
+      "example": "Ejemplo",
+      "mastery": "{percent}% Dominio"
+    },
+    "addForm": {
+      "title": "Agregar Nueva Palabra",
+      "word": "Palabra Coreana",
+      "wordPlaceholder": "Ingresa palabra coreana",
+      "reading": "Pronunciación (Romanización)",
+      "readingPlaceholder": "ej., annyeonghaseyo",
+      "meaning": "Significado",
+      "meaningPlaceholder": "Ingresa significado en español",
+      "example": "Oración de Ejemplo",
+      "examplePlaceholder": "Ingresa oración de ejemplo",
+      "exampleTranslation": "Traducción del Ejemplo",
+      "add": "Agregar Palabra"
+    },
+    "empty": {
+      "title": "Sin palabras aún",
+      "description": "Comienza a construir tu vocabulario agregando palabras o completando lecciones"
+    },
+    "pagination": {
+      "showing": "Mostrando {start}-{end} de {total} palabras"
+    }
+  },
+  "flashcards": {
+    "title": "Mazos de Tarjetas",
+    "subtitle": "Domina vocabulario con repetición espaciada",
+    "createDeck": "Crear Mazo",
+    "deckCard": {
+      "cards": "{count} tarjetas",
+      "lastStudied": "Último estudio hace {time}",
+      "neverStudied": "Nunca estudiado",
+      "progress": "{percent}% dominado",
+      "studyNow": "Estudiar Ahora"
+    },
+    "createForm": {
+      "title": "Crear Nuevo Mazo",
+      "name": "Nombre del Mazo",
+      "namePlaceholder": "ej., Saludos Básicos",
+      "description": "Descripción",
+      "descriptionPlaceholder": "¿De qué trata este mazo?",
+      "create": "Crear Mazo"
+    },
+    "study": {
+      "title": "Sesión de Estudio",
+      "cardProgress": "Tarjeta {current} de {total}",
+      "tapToFlip": "Toca para voltear",
+      "front": "Frente",
+      "back": "Reverso",
+      "hint": "Pista",
+      "showHint": "Mostrar Pista",
+      "rating": {
+        "title": "¿Qué tan bien lo sabías?",
+        "again": "De Nuevo",
+        "hard": "Difícil",
+        "good": "Bien",
+        "easy": "Fácil"
+      },
+      "timer": "Tiempo: {time}"
+    },
+    "result": {
+      "title": "¡Sesión Completada!",
+      "cardsStudied": "Tarjetas Estudiadas",
+      "correct": "Correctas",
+      "toReview": "Para Repasar",
+      "accuracy": "Precisión: {percent}%",
+      "timeSpent": "Tiempo: {time}",
+      "studyAgain": "Estudiar de Nuevo",
+      "backToDecks": "Volver a Mazos"
+    },
+    "empty": {
+      "title": "Sin mazos aún",
+      "description": "Crea un mazo de tarjetas para comenzar a memorizar vocabulario"
+    },
+    "addCards": {
+      "title": "Agregar Tarjetas",
+      "front": "Frente (Coreano)",
+      "back": "Reverso (Significado)",
+      "hint": "Pista (Opcional)",
+      "add": "Agregar Tarjeta"
+    }
+  },
+  "tutor": {
+    "title": "Tutor IA de Coreano",
+    "subtitle": "Practica conversaciones en diferentes escenarios",
+    "selectScenario": "Selecciona un escenario",
+    "scenarios": {
+      "FREE_TALK": {
+        "name": "Charla Libre",
+        "description": "Practica conversación general"
+      },
+      "RESTAURANT": {
+        "name": "Restaurante",
+        "description": "Pide comida en un restaurante coreano"
+      },
+      "SHOPPING": {
+        "name": "Compras",
+        "description": "Compra en tiendas y mercados"
+      },
+      "TRAVEL": {
+        "name": "Viaje",
+        "description": "Pide direcciones y consejos de viaje"
+      },
+      "HOSPITAL": {
+        "name": "Hospital",
+        "description": "Describe síntomas y visita al médico"
+      },
+      "WORK": {
+        "name": "Trabajo",
+        "description": "Conversaciones profesionales de trabajo"
+      },
+      "SCHOOL": {
+        "name": "Escuela",
+        "description": "Conversaciones relacionadas con la escuela"
+      },
+      "CUSTOM": {
+        "name": "Personalizado",
+        "description": "Temas de conversación personalizados"
+      }
+    },
+    "difficulty": {
+      "EASY": "Fácil",
+      "MEDIUM": "Medio",
+      "HARD": "Difícil"
+    },
+    "chat": {
+      "placeholder": "Escribe tu mensaje en coreano o español...",
+      "send": "Enviar",
+      "tip": "Consejo",
+      "correction": "Corrección",
+      "translation": "Traducción"
+    },
+    "quickReplies": "Respuestas rápidas"
+  },
+  "profile": {
+    "title": "Perfil",
+    "settings": "Configuración",
+    "memberSince": "Miembro desde {date}",
+    "learningSettings": {
+      "title": "Configuración de Aprendizaje",
+      "level": "Nivel Actual",
+      "dailyGoal": "Meta Diaria",
+      "dailyGoalWords": "{count} palabras por día",
+      "timezone": "Zona Horaria"
+    },
+    "statistics": {
+      "title": "Estadísticas",
+      "totalWords": "Total de Palabras Aprendidas",
+      "studyTime": "Tiempo Total de Estudio",
+      "currentStreak": "Racha Actual",
+      "longestStreak": "Racha Más Larga",
+      "lessonsCompleted": "Lecciones Completadas",
+      "hours": "{hours} horas",
+      "days": "{days} días"
+    },
+    "actions": {
+      "saveSettings": "Guardar Configuración",
+      "signOut": "Cerrar Sesión"
+    }
+  },
+  "errors": {
+    "unauthorized": "Por favor inicia sesión para continuar",
+    "notFound": "Página no encontrada",
+    "serverError": "Algo salió mal. Por favor intenta de nuevo.",
+    "networkError": "Error de red. Por favor verifica tu conexión."
+  },
+  "time": {
+    "justNow": "Ahora mismo",
+    "minutesAgo": "hace {minutes}m",
+    "hoursAgo": "hace {hours}h",
+    "daysAgo": "hace {days}d",
+    "weeksAgo": "hace {weeks}sem"
+  }
+}

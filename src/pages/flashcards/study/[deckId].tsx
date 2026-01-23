@@ -9,6 +9,9 @@ import FlashCard from "@/components/flashcard/FlashCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext, GetStaticPaths } from "next";
+import { getI18nProps, locales } from "@/lib/i18n";
 
 // Mock cards data
 const mockCards = [
@@ -30,6 +33,7 @@ export default function FlashcardStudyPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { deckId } = router.query;
+  const t = useTranslations();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -238,10 +242,34 @@ export default function FlashcardStudyPage() {
 
         {!isFlipped && (
           <p className="text-center text-sm text-muted-foreground">
-            Tap the card to reveal the answer
+            {t("flashcards.study.tapToFlip")}
           </p>
         )}
       </div>
     </Layout>
   );
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  // Generate paths for all deck IDs and locales
+  const deckIds = ["1", "2", "3"];
+  const paths = locales.flatMap((locale) =>
+    deckIds.map((deckId) => ({
+      params: { deckId },
+      locale,
+    }))
+  );
+
+  return {
+    paths,
+    fallback: "blocking",
+  };
+};
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

@@ -2,33 +2,43 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 import Link from "next/link";
-import { BookOpen, GraduationCap, MessageCircle } from "lucide-react";
+import { BookOpen, GraduationCap, MessageCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
-
-const features = [
-  {
-    icon: BookOpen,
-    title: "Structured Lessons",
-    description: "Learn Korean step by step with organized lessons covering Hangul, grammar, and conversation.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Flashcard System",
-    description: "Master vocabulary with spaced repetition flashcards that adapt to your learning pace.",
-  },
-  {
-    icon: MessageCircle,
-    title: "AI Tutor",
-    description: "Practice conversations with an AI tutor in various real-life scenarios.",
-  },
-];
+import { useTranslations } from "next-intl";
+import { GetStaticPropsContext } from "next";
+import { getI18nProps } from "@/lib/i18n";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
 export default function LandingPage() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { login } = useAuth();
+  const t = useTranslations();
+
+  const features = [
+    {
+      icon: BookOpen,
+      titleKey: "landing.features.lessons.title",
+      descKey: "landing.features.lessons.description",
+    },
+    {
+      icon: GraduationCap,
+      titleKey: "landing.features.flashcards.title",
+      descKey: "landing.features.flashcards.description",
+    },
+    {
+      icon: MessageCircle,
+      titleKey: "landing.features.tutor.title",
+      descKey: "landing.features.tutor.description",
+    },
+    {
+      icon: BarChart3,
+      titleKey: "landing.features.progress.title",
+      descKey: "landing.features.progress.description",
+    },
+  ];
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -48,7 +58,10 @@ export default function LandingPage() {
           <Link href="/" className="text-2xl font-bold text-primary">
             hatuko
           </Link>
-          <Button onClick={() => login()}>Login</Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <Button onClick={() => login()}>{t("nav.login")}</Button>
+          </div>
         </div>
       </header>
 
@@ -56,18 +69,17 @@ export default function LandingPage() {
       <section className="container py-24 md:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Learn Korean the Fun Way
+            {t("landing.hero.title")}
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            Start your Korean journey with personalized lessons, flashcards, and AI-powered
-            conversation practice. Perfect for K-pop and K-drama fans!
+            {t("landing.hero.subtitle")}
           </p>
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <Button size="lg" onClick={() => login()}>
-              Get Started Free
+              {t("landing.hero.cta")}
             </Button>
             <Link href="#features" className="text-sm font-semibold leading-6">
-              Learn more <span aria-hidden="true">→</span>
+              {t("common.next")} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -76,23 +88,20 @@ export default function LandingPage() {
       {/* Features Section */}
       <section id="features" className="container py-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">Everything you need to learn Korean</h2>
-          <p className="mt-4 text-muted-foreground">
-            Our comprehensive platform makes learning Korean enjoyable and effective.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">{t("landing.features.title")}</h2>
         </div>
         <div className="mx-auto mt-16 max-w-5xl">
-          <div className="grid gap-8 md:grid-cols-3">
-            {features.map((feature) => (
-              <Card key={feature.title} className="text-center">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature, index) => (
+              <Card key={index} className="text-center">
                 <CardHeader>
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                     <feature.icon className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle className="mt-4">{feature.title}</CardTitle>
+                  <CardTitle className="mt-4">{t(feature.titleKey)}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>{feature.description}</CardDescription>
+                  <CardDescription>{t(feature.descKey)}</CardDescription>
                 </CardContent>
               </Card>
             ))}
@@ -103,12 +112,12 @@ export default function LandingPage() {
       {/* CTA Section */}
       <section className="container py-16">
         <div className="mx-auto max-w-2xl rounded-2xl bg-primary/5 px-8 py-16 text-center">
-          <h2 className="text-2xl font-bold">Ready to start learning?</h2>
+          <h2 className="text-2xl font-bold">{t("landing.hero.title")}</h2>
           <p className="mt-4 text-muted-foreground">
-            Join thousands of learners and begin your Korean journey today.
+            {t("landing.hero.subtitle")}
           </p>
           <Button size="lg" className="mt-8" onClick={() => login()}>
-            Start Learning for Free
+            {t("landing.hero.cta")}
           </Button>
         </div>
       </section>
@@ -129,4 +138,12 @@ export default function LandingPage() {
       </footer>
     </div>
   );
+}
+
+export async function getStaticProps(context: GetStaticPropsContext) {
+  return {
+    props: {
+      ...(await getI18nProps(context)),
+    },
+  };
 }

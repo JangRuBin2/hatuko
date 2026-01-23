@@ -1,0 +1,352 @@
+{
+  "common": {
+    "loading": "載入中...",
+    "error": "發生錯誤",
+    "save": "儲存",
+    "cancel": "取消",
+    "delete": "刪除",
+    "edit": "編輯",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "submit": "提交",
+    "search": "搜尋",
+    "filter": "篩選",
+    "all": "全部",
+    "none": "無",
+    "yes": "是",
+    "no": "否",
+    "or": "或",
+    "and": "和"
+  },
+  "nav": {
+    "home": "首頁",
+    "dashboard": "儀表板",
+    "lessons": "課程",
+    "vocabulary": "詞彙本",
+    "flashcards": "閃卡",
+    "tutor": "AI導師",
+    "profile": "個人資料",
+    "login": "登入",
+    "logout": "登出"
+  },
+  "landing": {
+    "hero": {
+      "title": "輕鬆有趣地學韓語",
+      "subtitle": "透過個人化課程、閃卡和AI對話練習開始您的韓語學習之旅",
+      "cta": "免費開始"
+    },
+    "features": {
+      "title": "為什麼選擇Hatuko？",
+      "lessons": {
+        "title": "系統化課程",
+        "description": "從韓文字母基礎到高級語法，遵循清晰的學習路徑"
+      },
+      "flashcards": {
+        "title": "智能閃卡",
+        "description": "間隔重複系統幫助您有效記憶詞彙"
+      },
+      "tutor": {
+        "title": "AI導師",
+        "description": "在各種場景中與AI導師進行真實對話練習"
+      },
+      "progress": {
+        "title": "進度追蹤",
+        "description": "透過詳細統計和成就查看您的進步"
+      }
+    }
+  },
+  "login": {
+    "title": "歡迎回來",
+    "subtitle": "繼續您的韓語學習之旅",
+    "googleButton": "使用Google繼續",
+    "terms": "繼續即表示您同意我們的服務條款和隱私政策",
+    "newUser": "第一次使用Hatuko？",
+    "signUp": "建立帳戶"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "早安",
+      "afternoon": "午安",
+      "evening": "晚安"
+    },
+    "subtitle": "今天的學習進度",
+    "stats": {
+      "streak": "連續學習",
+      "wordsLearned": "已學單詞",
+      "studyTime": "學習時間",
+      "lessonsCompleted": "已完成課程"
+    },
+    "dailyGoal": {
+      "title": "每日目標",
+      "progress": "{goal}個單詞中的{current}個",
+      "completed": "目標完成！"
+    },
+    "continueStudying": "繼續學習",
+    "quickActions": {
+      "title": "快捷操作",
+      "practiceFlashcards": "練習閃卡",
+      "practiceFlashcardsDescription": "複習您的詞彙",
+      "reviewWords": "複習單詞",
+      "reviewWordsDescription": "學習您的單詞列表",
+      "newLesson": "新課程",
+      "newLessonDescription": "繼續學習",
+      "aiChat": "AI聊天",
+      "aiChatDescription": "練習對話"
+    },
+    "recentActivity": {
+      "title": "最近活動",
+      "lessonCompleted": "完成了{lesson}",
+      "wordsLearned": "學習了{count}個新單詞",
+      "streakAchieved": "達成{days}天連續學習！"
+    }
+  },
+  "lessons": {
+    "title": "課程",
+    "subtitle": "循序漸進掌握韓語",
+    "levels": {
+      "BEGINNER": "入門",
+      "ELEMENTARY": "初級",
+      "INTERMEDIATE": "中級",
+      "ADVANCED": "高級"
+    },
+    "categories": {
+      "HANGUL": "韓文字母",
+      "GRAMMAR": "語法",
+      "VOCABULARY": "詞彙",
+      "CONVERSATION": "會話",
+      "CULTURE": "文化",
+      "TOPIK": "TOPIK備考"
+    },
+    "status": {
+      "NOT_STARTED": "未開始",
+      "IN_PROGRESS": "進行中",
+      "COMPLETED": "已完成"
+    },
+    "lessonCard": {
+      "minutes": "{minutes}分鐘",
+      "xp": "{xp}經驗值"
+    },
+    "detail": {
+      "startLesson": "開始課程",
+      "continueLesson": "繼續",
+      "reviewLesson": "複習",
+      "quiz": "測驗",
+      "vocabulary": "詞彙",
+      "complete": "完成課程"
+    },
+    "quiz": {
+      "title": "測驗時間！",
+      "question": "第{current}題，共{total}題",
+      "check": "檢查答案",
+      "correct": "正確！",
+      "incorrect": "錯誤",
+      "explanation": "解析",
+      "nextQuestion": "下一題",
+      "finish": "結束測驗"
+    },
+    "completion": {
+      "title": "課程完成！",
+      "score": "您的得分：{score}%",
+      "xpEarned": "獲得{xp}經驗值",
+      "nextLesson": "下一課",
+      "backToLessons": "返回課程列表"
+    },
+    "locked": "完成前置課程後解鎖"
+  },
+  "vocabulary": {
+    "title": "我的詞彙本",
+    "subtitle": "建立您的韓語詞彙庫",
+    "addWord": "新增單詞",
+    "searchPlaceholder": "搜尋單詞...",
+    "filters": {
+      "all": "全部",
+      "new": "新單詞",
+      "learning": "學習中",
+      "reviewing": "複習中",
+      "mastered": "已掌握",
+      "favorites": "收藏"
+    },
+    "status": {
+      "NEW": "新單詞",
+      "LEARNING": "學習中",
+      "REVIEWING": "複習中",
+      "MASTERED": "已掌握"
+    },
+    "wordCard": {
+      "meaning": "含義",
+      "reading": "發音",
+      "example": "例句",
+      "mastery": "掌握度{percent}%"
+    },
+    "addForm": {
+      "title": "新增單詞",
+      "word": "韓語單詞",
+      "wordPlaceholder": "輸入韓語單詞",
+      "reading": "發音（羅馬音）",
+      "readingPlaceholder": "例：annyeonghaseyo",
+      "meaning": "含義",
+      "meaningPlaceholder": "用英語輸入含義",
+      "example": "例句",
+      "examplePlaceholder": "輸入例句",
+      "exampleTranslation": "例句翻譯",
+      "add": "新增單詞"
+    },
+    "empty": {
+      "title": "暫無單詞",
+      "description": "新增單詞或完成課程來開始您的詞彙本"
+    },
+    "pagination": {
+      "showing": "顯示{total}個單詞中的{start}-{end}個"
+    }
+  },
+  "flashcards": {
+    "title": "閃卡牌組",
+    "subtitle": "透過間隔重複掌握詞彙",
+    "createDeck": "建立牌組",
+    "deckCard": {
+      "cards": "{count}張卡片",
+      "lastStudied": "{time}前學習",
+      "neverStudied": "從未學習",
+      "progress": "掌握{percent}%",
+      "studyNow": "立即學習"
+    },
+    "createForm": {
+      "title": "建立新牌組",
+      "name": "牌組名稱",
+      "namePlaceholder": "例：基本問候語",
+      "description": "描述",
+      "descriptionPlaceholder": "這個牌組是關於什麼的？",
+      "create": "建立牌組"
+    },
+    "study": {
+      "title": "學習會話",
+      "cardProgress": "第{current}張，共{total}張",
+      "tapToFlip": "點擊翻轉",
+      "front": "正面",
+      "back": "背面",
+      "hint": "提示",
+      "showHint": "顯示提示",
+      "rating": {
+        "title": "您掌握得如何？",
+        "again": "重來",
+        "hard": "困難",
+        "good": "良好",
+        "easy": "簡單"
+      },
+      "timer": "時間：{time}"
+    },
+    "result": {
+      "title": "會話完成！",
+      "cardsStudied": "學習的卡片",
+      "correct": "正確",
+      "toReview": "需複習",
+      "accuracy": "正確率：{percent}%",
+      "timeSpent": "用時：{time}",
+      "studyAgain": "再次學習",
+      "backToDecks": "返回牌組"
+    },
+    "empty": {
+      "title": "暫無牌組",
+      "description": "建立閃卡牌組開始記憶詞彙"
+    },
+    "addCards": {
+      "title": "新增卡片",
+      "front": "正面（韓語）",
+      "back": "背面（含義）",
+      "hint": "提示（選填）",
+      "add": "新增卡片"
+    }
+  },
+  "tutor": {
+    "title": "AI韓語導師",
+    "subtitle": "在不同場景中練習對話",
+    "selectScenario": "選擇場景",
+    "scenarios": {
+      "FREE_TALK": {
+        "name": "自由對話",
+        "description": "練習一般對話"
+      },
+      "RESTAURANT": {
+        "name": "餐廳",
+        "description": "在韓國餐廳點餐"
+      },
+      "SHOPPING": {
+        "name": "購物",
+        "description": "在商店和市場購物"
+      },
+      "TRAVEL": {
+        "name": "旅行",
+        "description": "問路和獲取旅行建議"
+      },
+      "HOSPITAL": {
+        "name": "醫院",
+        "description": "描述症狀和看醫生"
+      },
+      "WORK": {
+        "name": "工作",
+        "description": "職場專業對話"
+      },
+      "SCHOOL": {
+        "name": "學校",
+        "description": "學校相關對話"
+      },
+      "CUSTOM": {
+        "name": "自訂",
+        "description": "自訂對話主題"
+      }
+    },
+    "difficulty": {
+      "EASY": "簡單",
+      "MEDIUM": "中等",
+      "HARD": "困難"
+    },
+    "chat": {
+      "placeholder": "用韓語或英語輸入訊息...",
+      "send": "傳送",
+      "tip": "提示",
+      "correction": "糾正",
+      "translation": "翻譯"
+    },
+    "quickReplies": "快捷回覆"
+  },
+  "profile": {
+    "title": "個人資料",
+    "settings": "設定",
+    "memberSince": "自{date}起成為會員",
+    "learningSettings": {
+      "title": "學習設定",
+      "level": "目前級別",
+      "dailyGoal": "每日目標",
+      "dailyGoalWords": "每天{count}個單詞",
+      "timezone": "時區"
+    },
+    "statistics": {
+      "title": "統計",
+      "totalWords": "總學習單詞",
+      "studyTime": "總學習時間",
+      "currentStreak": "目前連續學習",
+      "longestStreak": "最長連續學習",
+      "lessonsCompleted": "已完成課程",
+      "hours": "{hours}小時",
+      "days": "{days}天"
+    },
+    "actions": {
+      "saveSettings": "儲存設定",
+      "signOut": "登出"
+    }
+  },
+  "errors": {
+    "unauthorized": "請登入以繼續",
+    "notFound": "找不到頁面",
+    "serverError": "發生問題，請重試。",
+    "networkError": "網路錯誤，請檢查連線。"
+  },
+  "time": {
+    "justNow": "剛剛",
+    "minutesAgo": "{minutes}分鐘前",
+    "hoursAgo": "{hours}小時前",
+    "daysAgo": "{days}天前",
+    "weeksAgo": "{weeks}週前"
+  }
+}
