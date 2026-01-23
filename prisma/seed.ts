@@ -26,13 +26,13 @@ async function main() {
   // Seed Vocabulary
   console.log("📝 Seeding vocabulary...");
   for (const vocab of vocabulary) {
-    const { lessonSlug, ...vocabData } = vocab;
+    const { lessonOrder, ...vocabData } = vocab;
 
-    // Find the lesson by slug if provided
+    // Find the lesson by order if provided
     let lessonId: string | undefined;
-    if (lessonSlug) {
-      const lesson = await prisma.lesson.findUnique({
-        where: { slug: lessonSlug },
+    if (lessonOrder) {
+      const lesson = await prisma.lesson.findFirst({
+        where: { order: lessonOrder },
       });
       if (lesson) {
         lessonId = lesson.id;
@@ -51,12 +51,10 @@ async function main() {
   // Seed Quizzes
   console.log("🧩 Seeding quizzes...");
   let quizCount = 0;
-  for (const quizData of quizzes) {
-    const { lessonSlug, questions } = quizData;
-
-    // Find the lesson
-    const lesson = await prisma.lesson.findUnique({
-      where: { slug: lessonSlug },
+  for (const [lessonOrder, questions] of Object.entries(quizzes)) {
+    // Find the lesson by order
+    const lesson = await prisma.lesson.findFirst({
+      where: { order: parseInt(lessonOrder) },
     });
 
     if (lesson) {
@@ -64,6 +62,7 @@ async function main() {
         await prisma.quiz.create({
           data: {
             ...question,
+            options: question.options ? question.options : undefined,
             lessonId: lesson.id,
           },
         });
