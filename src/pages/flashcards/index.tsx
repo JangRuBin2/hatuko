@@ -28,42 +28,19 @@ import { Label } from "@/components/ui/label";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext } from "next";
 import { getI18nProps } from "@/lib/i18n";
-
-// Mock data - will be replaced with API calls
-const mockDecks = [
-  {
-    id: "1",
-    name: "Basic Greetings",
-    description: "Essential Korean greetings and phrases",
-    cardCount: 25,
-    lastStudied: new Date(Date.now() - 2 * 60 * 60 * 1000),
-    progress: 65,
-  },
-  {
-    id: "2",
-    name: "Food & Restaurant",
-    description: "Vocabulary for dining out",
-    cardCount: 40,
-    lastStudied: null,
-    progress: 0,
-  },
-  {
-    id: "3",
-    name: "Numbers & Counting",
-    description: "Korean number systems",
-    cardCount: 30,
-    lastStudied: new Date(Date.now() - 24 * 60 * 60 * 1000),
-    progress: 30,
-  },
-];
+import { useFlashcardDecks, createFlashcardDeck, deleteFlashcardDeck } from "@/hooks/useApi";
+import { toast } from "sonner";
 
 export default function FlashcardsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const t = useTranslations();
-  const [decks, setDecks] = useState(mockDecks);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [newDeck, setNewDeck] = useState({ name: "", description: "" });
+
+  // Use API hook for flashcard decks
+  const { decks, isLoading, mutate } = useFlashcardDecks();
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -71,7 +48,7 @@ export default function FlashcardsPage() {
     }
   }, [status, router]);
 
-  if (status === "loading") {
+  if (status === "loading" || isLoading) {
     return (
       <Layout>
         <PageLoading />
@@ -83,29 +60,39 @@ export default function FlashcardsPage() {
     return null;
   }
 
-  const handleCreateDeck = () => {
+  const handleCreateDeck = async () => {
     if (!newDeck.name) return;
 
-    const deck = {
-      id: Date.now().toString(),
-      name: newDeck.name,
-      description: newDeck.description,
-      cardCount: 0,
-      lastStudied: null,
-      progress: 0,
-    };
-
-    setDecks([...decks, deck]);
-    setNewDeck({ name: "", description: "" });
-    setIsCreateDialogOpen(false);
+    setIsSubmitting(true);
+    try {
+      await createFlashcardDeck({
+        name: newDeck.name,
+        description: newDeck.description || undefined,
+      });
+      mutate();
+      setNewDeck({ name: "", description: "" });
+      setIsCreateDialogOpen(false);
+      toast.success(t("flashcards.createSuccess"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleDeleteDeck = (id: string) => {
-    setDecks(decks.filter((d) => d.id !== id));
+  const handleDeleteDeck = async (id: string) => {
+    try {
+      await deleteFlashcardDeck(id);
+      mutate();
+      toast.success(t("flashcards.deleteSuccess"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    }
   };
 
-  const formatLastStudied = (date: Date | null) => {
-    if (!date) return t("flashcards.deckCard.neverStudied");
+  const formatLastStudied = (dateStr: string | null) => {
+    if (!dateStr) return t("flashcards.deckCard.neverStudied");
+    const date = new Date(dateStr);
     const hours = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60));
     if (hours < 1) return t("time.justNow");
     if (hours < 24) return t("time.hoursAgo", { hours });

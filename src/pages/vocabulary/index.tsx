@@ -27,46 +27,8 @@ import { Label } from "@/components/ui/label";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext } from "next";
 import { getI18nProps } from "@/lib/i18n";
-
-// Mock data - will be replaced with API calls
-const mockVocabulary = [
-  {
-    id: "1",
-    word: "안녕하세요",
-    reading: "annyeonghaseyo",
-    meaning: "Hello (formal)",
-    status: "MASTERED" as const,
-    mastery: 100,
-    isFavorite: true,
-  },
-  {
-    id: "2",
-    word: "감사합니다",
-    reading: "gamsahamnida",
-    meaning: "Thank you (formal)",
-    status: "LEARNING" as const,
-    mastery: 60,
-    isFavorite: false,
-  },
-  {
-    id: "3",
-    word: "사랑",
-    reading: "sarang",
-    meaning: "Love",
-    status: "NEW" as const,
-    mastery: 0,
-    isFavorite: false,
-  },
-  {
-    id: "4",
-    word: "행복",
-    reading: "haengbok",
-    meaning: "Happiness",
-    status: "REVIEWING" as const,
-    mastery: 40,
-    isFavorite: true,
-  },
-];
+import { useVocabulary, createVocabulary, deleteVocabulary, updateVocabulary } from "@/hooks/useApi";
+import { toast } from "sonner";
 
 export default function VocabularyPage() {
   const { data: session, status } = useSession();
@@ -74,12 +36,18 @@ export default function VocabularyPage() {
   const t = useTranslations();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [vocabulary, setVocabulary] = useState(mockVocabulary);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [newWord, setNewWord] = useState({
     word: "",
     reading: "",
     meaning: "",
+  });
+
+  // Use API hook for vocabulary data
+  const { vocabulary, total, isLoading, mutate } = useVocabulary({
+    search: searchQuery || undefined,
+    status: statusFilter !== "all" ? statusFilter : undefined,
   });
 
   useEffect(() => {
@@ -88,7 +56,7 @@ export default function VocabularyPage() {
     }
   }, [status, router]);
 
-  if (status === "loading") {
+  if (status === "loading" || isLoading) {
     return (
       <Layout>
         <PageLoading />
@@ -100,41 +68,47 @@ export default function VocabularyPage() {
     return null;
   }
 
-  const filteredVocabulary = vocabulary.filter((word) => {
-    const matchesSearch =
-      word.word.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      word.meaning.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (word.reading && word.reading.toLowerCase().includes(searchQuery.toLowerCase()));
+  const handleFavoriteToggle = async (id: string) => {
+    const word = vocabulary.find((v) => v.id === id);
+    if (!word) return;
 
-    const matchesStatus = statusFilter === "all" || word.status === statusFilter;
-
-    return matchesSearch && matchesStatus;
-  });
-
-  const handleFavoriteToggle = (id: string) => {
-    setVocabulary(
-      vocabulary.map((v) => (v.id === id ? { ...v, isFavorite: !v.isFavorite } : v))
-    );
+    try {
+      await updateVocabulary(id, { isFavorite: !word.isFavorite });
+      mutate();
+    } catch (error) {
+      toast.error(t("common.error"));
+    }
   };
 
-  const handleAddWord = () => {
+  const handleAddWord = async () => {
     if (!newWord.word || !newWord.meaning) return;
 
-    const newVocab = {
-      id: Date.now().toString(),
-      ...newWord,
-      status: "NEW" as const,
-      mastery: 0,
-      isFavorite: false,
-    };
-
-    setVocabulary([newVocab, ...vocabulary]);
-    setNewWord({ word: "", reading: "", meaning: "" });
-    setIsAddDialogOpen(false);
+    setIsSubmitting(true);
+    try {
+      await createVocabulary({
+        word: newWord.word,
+        reading: newWord.reading || undefined,
+        meaning: newWord.meaning,
+      });
+      mutate();
+      setNewWord({ word: "", reading: "", meaning: "" });
+      setIsAddDialogOpen(false);
+      toast.success(t("vocabulary.addForm.success"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleDelete = (id: string) => {
-    setVocabulary(vocabulary.filter((v) => v.id !== id));
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteVocabulary(id);
+      mutate();
+      toast.success(t("vocabulary.deleteSuccess"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    }
   };
 
   return (
@@ -145,7 +119,7 @@ export default function VocabularyPage() {
           <div>
             <h1 className="text-3xl font-bold tracking-tight">{t("vocabulary.title")}</h1>
             <p className="text-muted-foreground">
-              {vocabulary.length} {t("vocabulary.subtitle")}
+              {total} {t("vocabulary.subtitle")}
             </p>
           </div>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -228,7 +202,7 @@ export default function VocabularyPage() {
 
         {/* Word List */}
         <div className="space-y-4">
-          {filteredVocabulary.length === 0 ? (
+          {vocabulary.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground">
                 {searchQuery || statusFilter !== "all"
@@ -237,11 +211,11 @@ export default function VocabularyPage() {
               </p>
             </div>
           ) : (
-            filteredVocabulary.map((word) => (
+            vocabulary.map((word) => (
               <WordCard
                 key={word.id}
                 word={word.word}
-                reading={word.reading}
+                reading={word.reading ?? undefined}
                 meaning={word.meaning}
                 status={word.status}
                 mastery={word.mastery}

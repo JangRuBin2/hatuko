@@ -1,209 +1,86 @@
 {
   "common": {
-    "loading": "加载中...",
-    "error": "发生错误",
-    "save": "保存",
+    "all": "全部",
+    "and": "和",
+    "back": "返回",
     "cancel": "取消",
     "delete": "删除",
     "edit": "编辑",
-    "back": "返回",
-    "next": "下一步",
-    "previous": "上一步",
-    "submit": "提交",
-    "search": "搜索",
+    "error": "发生错误",
     "filter": "筛选",
-    "all": "全部",
-    "none": "无",
-    "yes": "是",
+    "loading": "加载中...",
+    "next": "下一步",
     "no": "否",
+    "none": "无",
     "or": "或",
-    "and": "和"
-  },
-  "nav": {
-    "home": "首页",
-    "dashboard": "仪表盘",
-    "lessons": "课程",
-    "vocabulary": "词汇本",
-    "flashcards": "闪卡",
-    "tutor": "AI导师",
-    "profile": "个人资料",
-    "login": "登录",
-    "logout": "退出"
-  },
-  "landing": {
-    "hero": {
-      "title": "轻松有趣地学韩语",
-      "subtitle": "通过个性化课程、闪卡和AI对话练习开始您的韩语学习之旅",
-      "cta": "免费开始"
-    },
-    "features": {
-      "title": "为什么选择Hatuko？",
-      "lessons": {
-        "title": "系统化课程",
-        "description": "从韩文字母基础到高级语法，遵循清晰的学习路径"
-      },
-      "flashcards": {
-        "title": "智能闪卡",
-        "description": "间隔重复系统帮助您有效记忆词汇"
-      },
-      "tutor": {
-        "title": "AI导师",
-        "description": "在各种场景中与AI导师进行真实对话练习"
-      },
-      "progress": {
-        "title": "进度追踪",
-        "description": "通过详细统计和成就查看您的进步"
-      }
-    }
-  },
-  "login": {
-    "title": "欢迎回来",
-    "subtitle": "继续您的韩语学习之旅",
-    "googleButton": "使用Google继续",
-    "terms": "继续即表示您同意我们的服务条款和隐私政策",
-    "newUser": "第一次使用Hatuko？",
-    "signUp": "创建账户"
+    "previous": "上一步",
+    "progress": "进度",
+    "save": "保存",
+    "search": "搜索",
+    "submit": "提交",
+    "yes": "是"
   },
   "dashboard": {
-    "greeting": {
-      "morning": "早上好",
-      "afternoon": "下午好",
-      "evening": "晚上好"
-    },
-    "subtitle": "今天的学习进度",
-    "stats": {
-      "streak": "连续学习",
-      "wordsLearned": "已学单词",
-      "studyTime": "学习时间",
-      "lessonsCompleted": "已完成课程"
-    },
-    "dailyGoal": {
-      "title": "每日目标",
-      "progress": "{goal}个单词中的{current}个",
-      "completed": "目标完成！"
-    },
     "continueStudying": "继续学习",
+    "dailyGoal": {
+      "completed": "目标完成！",
+      "progress": "{goal}个单词中的{current}个",
+      "title": "每日目标"
+    },
+    "greeting": {
+      "afternoon": "下午好",
+      "evening": "晚上好",
+      "morning": "早上好"
+    },
     "quickActions": {
-      "title": "快捷操作",
+      "aiChat": "AI聊天",
+      "aiChatDescription": "练习对话",
+      "newLesson": "新课程",
+      "newLessonDescription": "继续学习",
       "practiceFlashcards": "练习闪卡",
       "practiceFlashcardsDescription": "复习您的词汇",
       "reviewWords": "复习单词",
       "reviewWordsDescription": "学习您的单词列表",
-      "newLesson": "新课程",
-      "newLessonDescription": "继续学习",
-      "aiChat": "AI聊天",
-      "aiChatDescription": "练习对话"
+      "title": "快捷操作"
     },
     "recentActivity": {
-      "title": "最近活动",
       "lessonCompleted": "完成了{lesson}",
-      "wordsLearned": "学习了{count}个新单词",
-      "streakAchieved": "达成{days}天连续学习！"
-    }
+      "streakAchieved": "达成{days}天连续学习！",
+      "title": "最近活动",
+      "wordsLearned": "学习了{count}个新单词"
+    },
+    "stats": {
+      "lessonsCompleted": "已完成课程",
+      "streak": "连续学习",
+      "studyTime": "学习时间",
+      "wordsLearned": "已学单词"
+    },
+    "subtitle": "今天的学习进度"
   },
-  "lessons": {
-    "title": "课程",
-    "subtitle": "循序渐进掌握韩语",
-    "levels": {
-      "BEGINNER": "入门",
-      "ELEMENTARY": "初级",
-      "INTERMEDIATE": "中级",
-      "ADVANCED": "高级"
-    },
-    "categories": {
-      "HANGUL": "韩文字母",
-      "GRAMMAR": "语法",
-      "VOCABULARY": "词汇",
-      "CONVERSATION": "会话",
-      "CULTURE": "文化",
-      "TOPIK": "TOPIK备考"
-    },
-    "status": {
-      "NOT_STARTED": "未开始",
-      "IN_PROGRESS": "进行中",
-      "COMPLETED": "已完成"
-    },
-    "lessonCard": {
-      "minutes": "{minutes}分钟",
-      "xp": "{xp}经验值"
-    },
-    "detail": {
-      "startLesson": "开始课程",
-      "continueLesson": "继续",
-      "reviewLesson": "复习",
-      "quiz": "测验",
-      "vocabulary": "词汇",
-      "complete": "完成课程"
-    },
-    "quiz": {
-      "title": "测验时间！",
-      "question": "第{current}题，共{total}题",
-      "check": "检查答案",
-      "correct": "正确！",
-      "incorrect": "错误",
-      "explanation": "解析",
-      "nextQuestion": "下一题",
-      "finish": "结束测验"
-    },
-    "completion": {
-      "title": "课程完成！",
-      "score": "您的得分：{score}%",
-      "xpEarned": "获得{xp}经验值",
-      "nextLesson": "下一课",
-      "backToLessons": "返回课程列表"
-    },
-    "locked": "完成前置课程后解锁"
-  },
-  "vocabulary": {
-    "title": "我的词汇本",
-    "subtitle": "建立您的韩语词汇库",
-    "addWord": "添加单词",
-    "searchPlaceholder": "搜索单词...",
-    "filters": {
-      "all": "全部",
-      "new": "新单词",
-      "learning": "学习中",
-      "reviewing": "复习中",
-      "mastered": "已掌握",
-      "favorites": "收藏"
-    },
-    "status": {
-      "NEW": "新单词",
-      "LEARNING": "学习中",
-      "REVIEWING": "复习中",
-      "MASTERED": "已掌握"
-    },
-    "wordCard": {
-      "meaning": "含义",
-      "reading": "发音",
-      "example": "例句",
-      "mastery": "掌握度{percent}%"
-    },
-    "addForm": {
-      "title": "添加新单词",
-      "word": "韩语单词",
-      "wordPlaceholder": "输入韩语单词",
-      "reading": "发音（罗马音）",
-      "readingPlaceholder": "例：annyeonghaseyo",
-      "meaning": "含义",
-      "meaningPlaceholder": "用英语输入含义",
-      "example": "例句",
-      "examplePlaceholder": "输入例句",
-      "exampleTranslation": "例句翻译",
-      "add": "添加单词"
-    },
-    "empty": {
-      "title": "暂无单词",
-      "description": "添加单词或完成课程来开始您的词汇本"
-    },
-    "pagination": {
-      "showing": "显示{total}个单词中的{start}-{end}个"
-    }
+  "errors": {
+    "networkError": "网络错误，请检查连接。",
+    "notFound": "页面未找到",
+    "serverError": "出现问题，请重试。",
+    "unauthorized": "请登录以继续"
   },
   "flashcards": {
-    "title": "闪卡卡组",
-    "subtitle": "通过间隔重复掌握词汇",
+    "addCards": {
+      "add": "添加卡片",
+      "back": "背面（含义）",
+      "front": "正面（韩语）",
+      "hint": "提示（可选）",
+      "title": "添加卡片"
+    },
     "createDeck": "创建卡组",
+    "createForm": {
+      "create": "创建卡组",
+      "description": "描述",
+      "descriptionPlaceholder": "这个卡组是关于什么的？",
+      "name": "卡组名称",
+      "namePlaceholder": "例：基本问候语",
+      "title": "创建新卡组"
+    },
+    "createSuccess": "卡组创建成功",
     "deckCard": {
       "cards": "{count}张卡片",
       "lastStudied": "{time}前学习",
@@ -211,142 +88,285 @@
       "progress": "掌握{percent}%",
       "studyNow": "立即学习"
     },
-    "createForm": {
-      "title": "创建新卡组",
-      "name": "卡组名称",
-      "namePlaceholder": "例：基本问候语",
-      "description": "描述",
-      "descriptionPlaceholder": "这个卡组是关于什么的？",
-      "create": "创建卡组"
-    },
-    "study": {
-      "title": "学习会话",
-      "cardProgress": "第{current}张，共{total}张",
-      "tapToFlip": "点击翻转",
-      "front": "正面",
-      "back": "背面",
-      "hint": "提示",
-      "showHint": "显示提示",
-      "rating": {
-        "title": "您掌握得如何？",
-        "again": "重来",
-        "hard": "困难",
-        "good": "良好",
-        "easy": "简单"
-      },
-      "timer": "时间：{time}"
+    "deleteSuccess": "卡组删除成功",
+    "empty": {
+      "description": "创建闪卡卡组开始记忆词汇",
+      "noCardsToStudy": "这个卡组没有可学习的卡片",
+      "title": "暂无卡组"
     },
     "result": {
-      "title": "会话完成！",
+      "accuracy": "正确率",
+      "backToDecks": "返回卡组",
       "cardsStudied": "学习的卡片",
       "correct": "正确",
-      "toReview": "需复习",
-      "accuracy": "正确率：{percent}%",
-      "timeSpent": "用时：{time}",
+      "goodProgress": "进步不错！",
+      "greatJob": "太棒了！",
+      "keepPracticing": "继续加油！",
       "studyAgain": "再次学习",
-      "backToDecks": "返回卡组"
+      "timeSpent": "用时",
+      "title": "会话完成！",
+      "toReview": "需复习"
     },
-    "empty": {
-      "title": "暂无卡组",
-      "description": "创建闪卡卡组开始记忆词汇"
+    "study": {
+      "back": "背面",
+      "cardProgress": "第{current}张，共{total}张",
+      "exit": "退出",
+      "front": "正面",
+      "hint": "提示",
+      "rating": {
+        "again": "重来",
+        "easy": "简单",
+        "good": "良好",
+        "hard": "困难",
+        "title": "您掌握得如何？"
+      },
+      "showHint": "显示提示",
+      "tapToFlip": "点击翻转",
+      "timer": "时间：{time}",
+      "title": "学习会话"
     },
-    "addCards": {
-      "title": "添加卡片",
-      "front": "正面（韩语）",
-      "back": "背面（含义）",
-      "hint": "提示（可选）",
-      "add": "添加卡片"
-    }
+    "subtitle": "通过间隔重复掌握词汇",
+    "title": "闪卡卡组"
   },
-  "tutor": {
-    "title": "AI韩语导师",
-    "subtitle": "在不同场景中练习对话",
-    "selectScenario": "选择场景",
-    "scenarios": {
-      "FREE_TALK": {
-        "name": "自由对话",
-        "description": "练习一般对话"
+  "landing": {
+    "features": {
+      "flashcards": {
+        "description": "间隔重复系统帮助您有效记忆词汇",
+        "title": "智能闪卡"
       },
-      "RESTAURANT": {
-        "name": "餐厅",
-        "description": "在韩国餐厅点餐"
+      "lessons": {
+        "description": "从韩文字母基础到高级语法，遵循清晰的学习路径",
+        "title": "系统化课程"
       },
-      "SHOPPING": {
-        "name": "购物",
-        "description": "在商店和市场购物"
+      "progress": {
+        "description": "通过详细统计和成就查看您的进步",
+        "title": "进度追踪"
       },
-      "TRAVEL": {
-        "name": "旅行",
-        "description": "问路和获取旅行建议"
-      },
-      "HOSPITAL": {
-        "name": "医院",
-        "description": "描述症状和看医生"
-      },
-      "WORK": {
-        "name": "工作",
-        "description": "职场专业对话"
-      },
-      "SCHOOL": {
-        "name": "学校",
-        "description": "学校相关对话"
-      },
-      "CUSTOM": {
-        "name": "自定义",
-        "description": "自定义对话主题"
+      "title": "为什么选择Hatuko？",
+      "tutor": {
+        "description": "在各种场景中与AI导师进行真实对话练习",
+        "title": "AI导师"
       }
     },
-    "difficulty": {
-      "EASY": "简单",
-      "MEDIUM": "中等",
-      "HARD": "困难"
+    "hero": {
+      "cta": "免费开始",
+      "subtitle": "通过个性化课程、闪卡和AI对话练习开始您的韩语学习之旅",
+      "title": "轻松有趣地学韩语"
+    }
+  },
+  "lessons": {
+    "categories": {
+      "CONVERSATION": "会话",
+      "CULTURE": "文化",
+      "GRAMMAR": "语法",
+      "HANGUL": "韩文字母",
+      "TOPIK": "TOPIK备考",
+      "VOCABULARY": "词汇"
     },
-    "chat": {
-      "placeholder": "用韩语或英语输入消息...",
-      "send": "发送",
-      "tip": "提示",
-      "correction": "纠正",
-      "translation": "翻译"
+    "completion": {
+      "backToLessons": "返回课程列表",
+      "nextLesson": "下一课",
+      "score": "您的得分：{score}%",
+      "title": "课程完成！",
+      "xpEarned": "获得{xp}经验值"
     },
-    "quickReplies": "快捷回复"
+    "detail": {
+      "backToLesson": "返回课程",
+      "complete": "完成课程",
+      "completeLesson": "完成课程",
+      "completed": "课程已完成！",
+      "continueLesson": "继续",
+      "keepPracticing": "继续练习！你可以再试一次。",
+      "keyVocabulary": "关键词汇",
+      "passed": "做得好！你通过了这节课。",
+      "quiz": "测验",
+      "quizTime": "测验时间！",
+      "reviewLesson": "复习",
+      "startLesson": "开始课程",
+      "startQuiz": "开始测验",
+      "submitQuiz": "提交测验",
+      "vocabulary": "词汇",
+      "yourScore": "得分：{score}%"
+    },
+    "lessonCard": {
+      "minutes": "{minutes}分钟",
+      "xp": "{xp}经验值"
+    },
+    "levels": {
+      "ADVANCED": "高级",
+      "BEGINNER": "入门",
+      "ELEMENTARY": "初级",
+      "INTERMEDIATE": "中级"
+    },
+    "locked": "完成前置课程后解锁",
+    "quiz": {
+      "check": "检查答案",
+      "correct": "正确！",
+      "explanation": "解析",
+      "finish": "结束测验",
+      "incorrect": "错误",
+      "nextQuestion": "下一题",
+      "question": "第{current}题，共{total}题",
+      "title": "测验时间！"
+    },
+    "status": {
+      "COMPLETED": "已完成",
+      "IN_PROGRESS": "进行中",
+      "NOT_STARTED": "未开始"
+    },
+    "subtitle": "循序渐进掌握韩语",
+    "title": "课程"
+  },
+  "login": {
+    "googleButton": "使用Google继续",
+    "newUser": "第一次使用Hatuko？",
+    "signUp": "创建账户",
+    "subtitle": "继续您的韩语学习之旅",
+    "terms": "继续即表示您同意我们的服务条款和隐私政策",
+    "title": "欢迎回来"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "flashcards": "闪卡",
+    "home": "首页",
+    "lessons": "课程",
+    "login": "登录",
+    "logout": "退出",
+    "profile": "个人资料",
+    "tutor": "AI导师",
+    "vocabulary": "词汇本"
   },
   "profile": {
-    "title": "个人资料",
-    "settings": "设置",
-    "memberSince": "自{date}起成为会员",
-    "learningSettings": {
-      "title": "学习设置",
-      "level": "当前级别",
-      "dailyGoal": "每日目标",
-      "dailyGoalWords": "每天{count}个单词",
-      "timezone": "时区"
-    },
-    "statistics": {
-      "title": "统计",
-      "totalWords": "总学习单词",
-      "studyTime": "总学习时间",
-      "currentStreak": "当前连续学习",
-      "longestStreak": "最长连续学习",
-      "lessonsCompleted": "已完成课程",
-      "hours": "{hours}小时",
-      "days": "{days}天"
-    },
     "actions": {
       "saveSettings": "保存设置",
       "signOut": "退出登录"
-    }
-  },
-  "errors": {
-    "unauthorized": "请登录以继续",
-    "notFound": "页面未找到",
-    "serverError": "出现问题，请重试。",
-    "networkError": "网络错误，请检查连接。"
+    },
+    "learningSettings": {
+      "dailyGoal": "每日目标",
+      "dailyGoalWords": "每天{count}个单词",
+      "level": "当前级别",
+      "timezone": "时区",
+      "title": "学习设置"
+    },
+    "memberSince": "自{date}起成为会员",
+    "settings": "设置",
+    "statistics": {
+      "currentStreak": "当前连续学习",
+      "days": "{days}天",
+      "hours": "{hours}小时",
+      "lessonsCompleted": "已完成课程",
+      "longestStreak": "最长连续学习",
+      "studyTime": "总学习时间",
+      "title": "统计",
+      "totalWords": "总学习单词"
+    },
+    "title": "个人资料"
   },
   "time": {
+    "daysAgo": "{days}天前",
+    "hoursAgo": "{hours}小时前",
     "justNow": "刚刚",
     "minutesAgo": "{minutes}分钟前",
-    "hoursAgo": "{hours}小时前",
-    "daysAgo": "{days}天前",
     "weeksAgo": "{weeks}周前"
+  },
+  "tutor": {
+    "chat": {
+      "correction": "纠正",
+      "placeholder": "用韩语或英语输入消息...",
+      "send": "发送",
+      "tip": "提示",
+      "translation": "翻译"
+    },
+    "difficulty": {
+      "EASY": "简单",
+      "HARD": "困难",
+      "MEDIUM": "中等"
+    },
+    "quickReplies": "快捷回复",
+    "scenarios": {
+      "CUSTOM": {
+        "description": "自定义对话主题",
+        "name": "自定义"
+      },
+      "FREE_TALK": {
+        "description": "练习一般对话",
+        "name": "自由对话"
+      },
+      "HOSPITAL": {
+        "description": "描述症状和看医生",
+        "name": "医院"
+      },
+      "RESTAURANT": {
+        "description": "在韩国餐厅点餐",
+        "name": "餐厅"
+      },
+      "SCHOOL": {
+        "description": "学校相关对话",
+        "name": "学校"
+      },
+      "SHOPPING": {
+        "description": "在商店和市场购物",
+        "name": "购物"
+      },
+      "TRAVEL": {
+        "description": "问路和获取旅行建议",
+        "name": "旅行"
+      },
+      "WORK": {
+        "description": "职场专业对话",
+        "name": "工作"
+      }
+    },
+    "selectScenario": "选择场景",
+    "subtitle": "在不同场景中练习对话",
+    "title": "AI韩语导师"
+  },
+  "vocabulary": {
+    "addForm": {
+      "add": "添加单词",
+      "example": "例句",
+      "examplePlaceholder": "输入例句",
+      "exampleTranslation": "例句翻译",
+      "meaning": "含义",
+      "meaningPlaceholder": "用英语输入含义",
+      "reading": "发音（罗马音）",
+      "readingPlaceholder": "例：annyeonghaseyo",
+      "success": "单词添加成功",
+      "title": "添加新单词",
+      "word": "韩语单词",
+      "wordPlaceholder": "输入韩语单词"
+    },
+    "addWord": "添加单词",
+    "deleteSuccess": "单词删除成功",
+    "empty": {
+      "description": "添加单词或完成课程来开始您的词汇本",
+      "title": "暂无单词"
+    },
+    "filters": {
+      "all": "全部",
+      "favorites": "收藏",
+      "learning": "学习中",
+      "mastered": "已掌握",
+      "new": "新单词",
+      "reviewing": "复习中"
+    },
+    "pagination": {
+      "showing": "显示{total}个单词中的{start}-{end}个"
+    },
+    "searchPlaceholder": "搜索单词...",
+    "status": {
+      "LEARNING": "学习中",
+      "MASTERED": "已掌握",
+      "NEW": "新单词",
+      "REVIEWING": "复习中"
+    },
+    "subtitle": "建立您的韩语词汇库",
+    "title": "我的词汇本",
+    "wordCard": {
+      "example": "例句",
+      "mastery": "掌握度{percent}%",
+      "meaning": "含义",
+      "reading": "发音"
+    }
   }
 }

@@ -1,0 +1,355 @@
+import useSWR, { SWRConfiguration } from "swr";
+
+const fetcher = async (url: string) => {
+  const res = await fetch(url);
+  if (!res.ok) {
+    const error = new Error("An error occurred while fetching the data.");
+    throw error;
+  }
+  return res.json();
+};
+
+// User Progress Hook
+export interface UserProgress {
+  todayWordsLearned: number;
+  todayGoal: number;
+  weeklyProgress: { date: string; words: number }[];
+  recentActivity: {
+    type: "lesson_completed" | "flashcard_study";
+    title: string;
+    timestamp: string | null;
+  }[];
+  currentLesson: {
+    id: string;
+    title: string;
+    titleKo: string;
+    progress: number;
+  } | null;
+}
+
+export function useUserProgress(config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<UserProgress>(
+    "/api/users/progress",
+    fetcher,
+    config
+  );
+
+  return {
+    progress: data,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// User Profile Hook
+export interface UserProfile {
+  id: string;
+  userId: string;
+  level: string;
+  dailyGoal: number;
+  timezone: string;
+  currentStreak: number;
+  longestStreak: number;
+  totalStudyMinutes: number;
+  totalWordsLearned: number;
+  lastStudyDate: string | null;
+}
+
+export function useUserProfile(config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<{ profile: UserProfile }>(
+    "/api/users",
+    fetcher,
+    config
+  );
+
+  return {
+    profile: data?.profile,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Vocabulary Hook
+export interface VocabularyItem {
+  id: string;
+  vocabularyId: string;
+  word: string;
+  reading: string | null;
+  meaning: string;
+  meaningKo: string | null;
+  partOfSpeech: string | null;
+  exampleSentence: string | null;
+  exampleTranslation: string | null;
+  level: string;
+  status: "NEW" | "LEARNING" | "REVIEWING" | "MASTERED";
+  mastery: number;
+  isFavorite: boolean;
+  note: string | null;
+  nextReviewAt: string | null;
+  createdAt: string;
+}
+
+export interface VocabularyResponse {
+  items: VocabularyItem[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
+export function useVocabulary(
+  params?: { page?: number; limit?: number; status?: string; search?: string },
+  config?: SWRConfiguration
+) {
+  const queryString = new URLSearchParams();
+  if (params?.page) queryString.set("page", params.page.toString());
+  if (params?.limit) queryString.set("limit", params.limit.toString());
+  if (params?.status) queryString.set("status", params.status);
+  if (params?.search) queryString.set("search", params.search);
+
+  const url = `/api/vocabulary${queryString.toString() ? `?${queryString}` : ""}`;
+
+  const { data, error, isLoading, mutate } = useSWR<VocabularyResponse>(
+    url,
+    fetcher,
+    config
+  );
+
+  return {
+    vocabulary: data?.items ?? [],
+    total: data?.total ?? 0,
+    page: data?.page ?? 1,
+    totalPages: data?.totalPages ?? 1,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Lessons Hook
+export interface Lesson {
+  id: string;
+  title: string;
+  titleKo: string | null;
+  description: string | null;
+  level: string;
+  category: string;
+  order: number;
+  estimatedMinutes: number;
+  xpReward: number;
+  progress?: {
+    status: string;
+    score: number | null;
+  };
+}
+
+export interface LessonsResponse {
+  [level: string]: Lesson[];
+}
+
+export function useLessons(config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<LessonsResponse>(
+    "/api/lessons",
+    fetcher,
+    config
+  );
+
+  return {
+    lessons: data ?? {},
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Single Lesson Hook
+export interface LessonDetail extends Lesson {
+  content: Record<string, unknown> | null;
+  vocabularies: {
+    id: string;
+    word: string;
+    reading: string | null;
+    meaning: string;
+    meaningKo: string | null;
+  }[];
+  quizzes: {
+    id: string;
+    type: string;
+    question: string;
+    options: string[] | null;
+    answer: string;
+    explanation: string | null;
+  }[];
+}
+
+export function useLesson(id: string | undefined, config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<{ lesson: LessonDetail }>(
+    id ? `/api/lessons/${id}` : null,
+    fetcher,
+    config
+  );
+
+  return {
+    lesson: data?.lesson,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Flashcard Decks Hook
+export interface FlashcardDeck {
+  id: string;
+  name: string;
+  description: string | null;
+  cardCount: number;
+  progress: number;
+  lastStudied: string | null;
+}
+
+export interface FlashcardDecksResponse {
+  decks: FlashcardDeck[];
+  total: number;
+}
+
+export function useFlashcardDecks(config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<FlashcardDecksResponse>(
+    "/api/flashcards/decks",
+    fetcher,
+    config
+  );
+
+  return {
+    decks: data?.decks ?? [],
+    total: data?.total ?? 0,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Study Session Hook
+export interface StudyCard {
+  id: string;
+  front: string;
+  back: string;
+  hint: string | null;
+  currentInterval: number;
+  currentEaseFactor: number;
+  repetitions: number;
+}
+
+export interface StudySessionResponse {
+  deckName: string;
+  cards: StudyCard[];
+  total: number;
+}
+
+export function useStudySession(deckId: string | undefined, config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<StudySessionResponse>(
+    deckId ? `/api/flashcards/study/${deckId}` : null,
+    fetcher,
+    config
+  );
+
+  return {
+    session: data,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// API mutation helpers
+export async function createVocabulary(data: {
+  word: string;
+  reading?: string;
+  meaning: string;
+  meaningKo?: string;
+  partOfSpeech?: string;
+  exampleSentence?: string;
+  exampleTranslation?: string;
+  level?: string;
+}) {
+  const res = await fetch("/api/vocabulary", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to create vocabulary");
+  return res.json();
+}
+
+export async function deleteVocabulary(id: string) {
+  const res = await fetch(`/api/vocabulary/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Failed to delete vocabulary");
+  return res.json();
+}
+
+export async function updateVocabulary(id: string, data: Partial<VocabularyItem>) {
+  const res = await fetch(`/api/vocabulary/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to update vocabulary");
+  return res.json();
+}
+
+export async function createFlashcardDeck(data: { name: string; description?: string }) {
+  const res = await fetch("/api/flashcards/decks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to create deck");
+  return res.json();
+}
+
+export async function deleteFlashcardDeck(id: string) {
+  const res = await fetch(`/api/flashcards/decks/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Failed to delete deck");
+  return res.json();
+}
+
+export async function submitStudyResult(
+  deckId: string,
+  results: { cardId: string; rating: "AGAIN" | "HARD" | "GOOD" | "EASY" }[]
+) {
+  const res = await fetch(`/api/flashcards/study/${deckId}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ results }),
+  });
+  if (!res.ok) throw new Error("Failed to submit study result");
+  return res.json();
+}
+
+export async function updateUserProfile(data: {
+  level?: string;
+  dailyGoal?: number;
+  timezone?: string;
+}) {
+  const res = await fetch("/api/users", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to update profile");
+  return res.json();
+}
+
+export async function completeLesson(lessonId: string, score: number) {
+  const res = await fetch("/api/lessons/complete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ lessonId, score }),
+  });
+  if (!res.ok) throw new Error("Failed to complete lesson");
+  return res.json();
+}

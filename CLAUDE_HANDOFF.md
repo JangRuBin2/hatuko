@@ -172,42 +172,102 @@ hatuko/
 - `/api/flashcards/decks`, `/cards`, `/study` - 플래시카드
 - `/api/tutor/chat`, `/scenarios`, `/sessions` - AI 튜터 (시뮬레이션)
 
-### 다국어 설정
+### 다국어 설정 (완료 ✅)
 - next-intl 설치 및 설정
 - 6개 언어 번역 파일 생성 (en, ko, ja, zh-CN, zh-TW, es)
 - LanguageSwitcher 컴포넌트
-- 랜딩 페이지 다국어 적용
+- **모든 페이지 다국어 적용 완료:**
+  - `/` - 랜딩 페이지
+  - `/login` - 로그인 페이지
+  - `/dashboard` - 대시보드
+  - `/lessons` - 레슨 목록
+  - `/lessons/[id]` - 레슨 상세
+  - `/vocabulary` - 단어장
+  - `/flashcards` - 플래시카드 덱 목록
+  - `/flashcards/study/[deckId]` - 플래시카드 학습
+  - `/tutor` - AI 튜터
+  - `/profile` - 프로필/설정
+  - `Layout.tsx` - 공통 레이아웃
+- middleware.ts로 로케일 감지 (쿠키/Accept-Language)
+
+---
+
+## ✅ API 연동 (완료)
+
+### SWR 기반 API 훅 구현 (`/src/hooks/useApi.ts`)
+- `useUserProgress` - 학습 진도
+- `useUserProfile` - 사용자 프로필
+- `useVocabulary` - 단어장 (CRUD)
+- `useLessons` - 레슨 목록
+- `useLesson` - 레슨 상세
+- `useFlashcardDecks` - 플래시카드 덱 목록
+- `useStudySession` - 학습 세션
+
+### API 연동된 페이지들
+- `/dashboard` - 사용자 진도 및 프로필 연동
+- `/vocabulary` - 단어 추가/삭제/즐겨찾기 기능
+- `/lessons` - 레슨 목록 및 상태
+- `/lessons/[id]` - 레슨 완료 API
+- `/flashcards` - 덱 생성/삭제
+- `/flashcards/study/[deckId]` - 학습 결과 제출
 
 ---
 
 ## 🚧 남은 작업
 
-### 다국어 적용이 필요한 페이지들
+### 번역 동기화 설정 (구현 완료 ✅)
 
-다음 페이지들에 `useTranslations` 훅과 `getStaticProps`/`getServerSideProps`를 추가해야 합니다:
+Google Sheets 기반 번역 동기화 시스템이 구현되었습니다.
 
-1. `/login` - 로그인 페이지
-2. `/dashboard` - 대시보드
-3. `/lessons` - 레슨 목록
-4. `/lessons/[id]` - 레슨 상세
-5. `/vocabulary` - 단어장
-6. `/flashcards` - 플래시카드 덱 목록
-7. `/flashcards/study/[deckId]` - 플래시카드 학습
-8. `/tutor` - AI 튜터
-9. `/profile` - 프로필/설정
-10. `Layout.tsx` - 공통 레이아웃 (네비게이션 메뉴)
+#### 초기 설정 방법
 
-### API 연동
+1. **현재 번역 내보내기**
+   ```bash
+   node translation-export.js
+   ```
+   `translations-export.csv` 파일이 생성됩니다.
 
-현재 페이지들은 UI만 있고 API 호출이 연결되어 있지 않습니다. 각 페이지에서:
-- `fetch` 또는 `useSWR`로 API 호출 추가
-- 로딩/에러 상태 처리
-- 데이터 표시
+2. **Google Cloud Console 설정**
+   - [Google Cloud Console](https://console.cloud.google.com)에서 프로젝트 생성
+   - Google Sheets API 활성화
+   - 서비스 계정 생성 후 JSON 키 다운로드
+
+3. **Google Sheets 설정**
+   - 새 스프레드시트 생성
+   - File > Import로 `translations-export.csv` 가져오기
+   - 시트 이름을 `translations`로 변경
+   - 서비스 계정 이메일에 편집 권한 부여
+
+4. **.env.local에 환경변수 추가**
+   ```env
+   GOOGLE_SPREADSHEET_ID="스프레드시트_ID"
+   GOOGLE_CLIENT_EMAIL="서비스계정@프로젝트.iam.gserviceaccount.com"
+   GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+   ```
+
+#### 번역 동기화 실행
+
+```bash
+npm run translate
+```
+
+이 명령은:
+- Google Sheets에서 번역 데이터를 가져옴
+- `messages/` 폴더의 JSON 파일들을 업데이트
+- 오늘 날짜로 백업 시트 생성
+
+#### Google Sheets 구조
+
+| key | en | ko | ja | zh-CN | zh-TW | es |
+|-----|----|----|----|----|----|----|
+| common.loading | Loading... | 로딩 중... | 読み込み中... | ... | ... | ... |
+| dashboard.title | Dashboard | 대시보드 | ダッシュボード | ... | ... | ... |
 
 ### 기타
 - 반응형 디자인 검증
 - 에러 처리 개선
 - 테스트
+- AI 튜터 페이지 API 연동
 
 ---
 
@@ -245,4 +305,4 @@ GOOGLE_CLIENT_SECRET="..."
 
 ---
 
-**마지막 업데이트**: 2025-01-23
+**마지막 업데이트**: 2026-01-24

@@ -13,57 +13,8 @@ import { Label } from "@/components/ui/label";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext, GetStaticPaths } from "next";
 import { getI18nProps, locales } from "@/lib/i18n";
-
-// Mock lesson data
-const mockLesson = {
-  id: "1",
-  title: "Hangul Basics 1: Vowels",
-  titleKo: "한글 기초 1: 모음",
-  description: "Learn the basic Korean vowels",
-  estimatedMinutes: 15,
-  content: {
-    sections: [
-      {
-        title: "Introduction to Hangul",
-        content:
-          "The Korean alphabet, known as Hangul (한글), was created in 1443 by King Sejong the Great. It is considered one of the most scientific writing systems in the world.",
-      },
-      {
-        title: "Basic Vowels",
-        content:
-          "Korean has 10 basic vowels. Today we will learn the first 6 basic vowels: ㅏ (a), ㅓ (eo), ㅗ (o), ㅜ (u), ㅡ (eu), ㅣ (i).",
-      },
-    ],
-    vocabulary: [
-      { word: "ㅏ", reading: "a", meaning: 'Vowel sound "a" as in "father"' },
-      { word: "ㅓ", reading: "eo", meaning: 'Vowel sound "eo" as in "sun"' },
-      { word: "ㅗ", reading: "o", meaning: 'Vowel sound "o" as in "go"' },
-      { word: "ㅜ", reading: "u", meaning: 'Vowel sound "u" as in "moon"' },
-      { word: "ㅡ", reading: "eu", meaning: 'Vowel sound "eu" - no English equivalent' },
-      { word: "ㅣ", reading: "i", meaning: 'Vowel sound "i" as in "see"' },
-    ],
-  },
-  quiz: [
-    {
-      id: "q1",
-      question: 'Which vowel makes the "a" sound (as in "father")?',
-      options: ["ㅏ", "ㅓ", "ㅗ", "ㅜ"],
-      answer: "ㅏ",
-    },
-    {
-      id: "q2",
-      question: 'Which vowel makes the "u" sound (as in "moon")?',
-      options: ["ㅗ", "ㅜ", "ㅡ", "ㅣ"],
-      answer: "ㅜ",
-    },
-    {
-      id: "q3",
-      question: 'Which vowel makes the "i" sound (as in "see")?',
-      options: ["ㅏ", "ㅓ", "ㅡ", "ㅣ"],
-      answer: "ㅣ",
-    },
-  ],
-};
+import { useLesson, completeLesson } from "@/hooks/useApi";
+import { toast } from "sonner";
 
 export default function LessonDetailPage() {
   const { data: session, status } = useSession();
@@ -75,6 +26,10 @@ export default function LessonDetailPage() {
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Use API hook for lesson data
+  const { lesson, isLoading } = useLesson(id as string | undefined);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -82,7 +37,7 @@ export default function LessonDetailPage() {
     }
   }, [status, router]);
 
-  if (status === "loading") {
+  if (status === "loading" || isLoading) {
     return (
       <Layout>
         <PageLoading />
@@ -90,14 +45,22 @@ export default function LessonDetailPage() {
     );
   }
 
-  if (!session) {
+  if (!session || !lesson) {
     return null;
   }
 
-  const totalSections = mockLesson.content.sections.length + 1; // +1 for vocabulary
+  // Parse lesson content
+  const content = lesson.content as {
+    sections?: { title: string; content: string }[];
+  } | null;
+  const sections = content?.sections ?? [];
+  const vocabulary = lesson.vocabularies ?? [];
+  const quizzes = lesson.quizzes ?? [];
+
+  const totalSections = sections.length + (vocabulary.length > 0 ? 1 : 0);
   const progress = showQuiz
     ? 100
-    : ((currentSection + 1) / totalSections) * 100;
+    : ((currentSection + 1) / Math.max(totalSections, 1)) * 100;
 
   const handleQuizSubmit = () => {
     setQuizSubmitted(true);
@@ -105,17 +68,26 @@ export default function LessonDetailPage() {
 
   const calculateScore = () => {
     let correct = 0;
-    mockLesson.quiz.forEach((q) => {
+    quizzes.forEach((q) => {
       if (quizAnswers[q.id] === q.answer) {
         correct++;
       }
     });
-    return Math.round((correct / mockLesson.quiz.length) * 100);
+    return quizzes.length > 0 ? Math.round((correct / quizzes.length) * 100) : 0;
   };
 
-  const handleComplete = () => {
-    // In a real app, this would call the API to save progress
-    router.push("/lessons");
+  const handleComplete = async () => {
+    setIsSubmitting(true);
+    try {
+      const score = calculateScore();
+      await completeLesson(lesson.id, score);
+      toast.success(t("lessons.detail.completed"));
+      router.push("/lessons");
+    } catch (error) {
+      toast.error(t("common.error"));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -126,27 +98,27 @@ export default function LessonDetailPage() {
           <Button variant="ghost" size="sm" asChild>
             <Link href="/lessons">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back
+              {t("common.back")}
             </Link>
           </Button>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
-              {mockLesson.estimatedMinutes} min
+              {lesson.estimatedMinutes} min
             </div>
           </div>
         </div>
 
         {/* Title */}
         <div>
-          <h1 className="text-2xl font-bold">{mockLesson.title}</h1>
-          <p className="text-muted-foreground">{mockLesson.titleKo}</p>
+          <h1 className="text-2xl font-bold">{lesson.title}</h1>
+          <p className="text-muted-foreground">{lesson.titleKo}</p>
         </div>
 
         {/* Progress */}
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span>Progress</span>
+            <span>{t("common.progress")}</span>
             <span>{Math.round(progress)}%</span>
           </div>
           <Progress value={progress} className="h-2" />
@@ -156,31 +128,31 @@ export default function LessonDetailPage() {
         {!showQuiz ? (
           <div className="space-y-6">
             {/* Sections */}
-            {currentSection < mockLesson.content.sections.length && (
+            {currentSection < sections.length && (
               <Card>
                 <CardHeader>
                   <CardTitle>
-                    {mockLesson.content.sections[currentSection].title}
+                    {sections[currentSection].title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground leading-relaxed">
-                    {mockLesson.content.sections[currentSection].content}
+                    {sections[currentSection].content}
                   </p>
                 </CardContent>
               </Card>
             )}
 
             {/* Vocabulary Section */}
-            {currentSection === mockLesson.content.sections.length && (
+            {vocabulary.length > 0 && currentSection === sections.length && (
               <Card>
                 <CardHeader>
-                  <CardTitle>Key Vocabulary</CardTitle>
+                  <CardTitle>{t("lessons.detail.keyVocabulary")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    {mockLesson.content.vocabulary.map((vocab) => (
-                      <Card key={vocab.word} className="p-4">
+                    {vocabulary.map((vocab) => (
+                      <Card key={vocab.id} className="p-4">
                         <p className="text-2xl font-bold text-center">
                           {vocab.word}
                         </p>
@@ -202,7 +174,7 @@ export default function LessonDetailPage() {
                 onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
                 disabled={currentSection === 0}
               >
-                Previous
+                {t("common.previous")}
               </Button>
               <Button
                 onClick={() => {
@@ -213,7 +185,7 @@ export default function LessonDetailPage() {
                   }
                 }}
               >
-                {currentSection < totalSections - 1 ? "Next" : "Start Quiz"}
+                {currentSection < totalSections - 1 ? t("common.next") : t("lessons.detail.startQuiz")}
               </Button>
             </div>
           </div>
@@ -222,10 +194,10 @@ export default function LessonDetailPage() {
             {/* Quiz */}
             <Card>
               <CardHeader>
-                <CardTitle>Quiz Time!</CardTitle>
+                <CardTitle>{t("lessons.detail.quizTime")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                {mockLesson.quiz.map((question, index) => (
+                {quizzes.map((question, index) => (
                   <div key={question.id} className="space-y-3">
                     <p className="font-medium">
                       {index + 1}. {question.question}
@@ -237,7 +209,7 @@ export default function LessonDetailPage() {
                       }
                       disabled={quizSubmitted}
                     >
-                      {question.options.map((option) => (
+                      {(question.options ?? []).map((option) => (
                         <div key={option} className="flex items-center space-x-2">
                           <RadioGroupItem value={option} id={`${question.id}-${option}`} />
                           <Label
@@ -266,12 +238,12 @@ export default function LessonDetailPage() {
                 {quizSubmitted && (
                   <div className="p-4 bg-muted rounded-lg text-center">
                     <p className="text-lg font-semibold">
-                      Your Score: {calculateScore()}%
+                      {t("lessons.detail.yourScore", { score: calculateScore() })}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {calculateScore() >= 70
-                        ? "Great job! You passed this lesson."
-                        : "Keep practicing! You can try again."}
+                        ? t("lessons.detail.passed")
+                        : t("lessons.detail.keepPracticing")}
                     </p>
                   </div>
                 )}
@@ -288,17 +260,19 @@ export default function LessonDetailPage() {
                   setQuizSubmitted(false);
                 }}
               >
-                Back to Lesson
+                {t("lessons.detail.backToLesson")}
               </Button>
               {!quizSubmitted ? (
                 <Button
                   onClick={handleQuizSubmit}
-                  disabled={Object.keys(quizAnswers).length < mockLesson.quiz.length}
+                  disabled={Object.keys(quizAnswers).length < quizzes.length}
                 >
-                  Submit Quiz
+                  {t("lessons.detail.submitQuiz")}
                 </Button>
               ) : (
-                <Button onClick={handleComplete}>Complete Lesson</Button>
+                <Button onClick={handleComplete} disabled={isSubmitting}>
+                  {t("lessons.detail.completeLesson")}
+                </Button>
               )}
             </div>
           </div>

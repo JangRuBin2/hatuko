@@ -18,86 +18,7 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext } from "next";
 import { getI18nProps } from "@/lib/i18n";
-
-// Mock lessons data
-const mockLessons = [
-  {
-    id: "1",
-    title: "Hangul Basics 1: Vowels",
-    titleKo: "한글 기초 1: 모음",
-    description: "Learn the basic Korean vowels",
-    level: "BEGINNER",
-    category: "HANGUL",
-    estimatedMinutes: 15,
-    status: "COMPLETED",
-  },
-  {
-    id: "2",
-    title: "Hangul Basics 2: Consonants",
-    titleKo: "한글 기초 2: 자음",
-    description: "Learn the Korean consonants",
-    level: "BEGINNER",
-    category: "HANGUL",
-    estimatedMinutes: 20,
-    status: "IN_PROGRESS",
-  },
-  {
-    id: "3",
-    title: "Basic Greetings",
-    titleKo: "기본 인사",
-    description: "Essential greetings for daily life",
-    level: "BEGINNER",
-    category: "CONVERSATION",
-    estimatedMinutes: 15,
-    status: "NOT_STARTED",
-  },
-  {
-    id: "4",
-    title: "Numbers 1-10",
-    titleKo: "숫자 1-10",
-    description: "Learn Korean numbers from 1 to 10",
-    level: "BEGINNER",
-    category: "VOCABULARY",
-    estimatedMinutes: 20,
-    status: "NOT_STARTED",
-  },
-  {
-    id: "5",
-    title: "Basic Sentence Structure",
-    titleKo: "기본 문장 구조",
-    description: "Understanding Korean sentence order",
-    level: "ELEMENTARY",
-    category: "GRAMMAR",
-    estimatedMinutes: 25,
-    status: "LOCKED",
-  },
-  {
-    id: "6",
-    title: "Particles: 은/는 and 이/가",
-    titleKo: "조사: 은/는 과 이/가",
-    description: "Subject and topic markers",
-    level: "ELEMENTARY",
-    category: "GRAMMAR",
-    estimatedMinutes: 30,
-    status: "LOCKED",
-  },
-];
-
-const levelLabels = {
-  BEGINNER: "Beginner",
-  ELEMENTARY: "Elementary",
-  INTERMEDIATE: "Intermediate",
-  ADVANCED: "Advanced",
-};
-
-const categoryLabels = {
-  HANGUL: "Hangul",
-  GRAMMAR: "Grammar",
-  VOCABULARY: "Vocabulary",
-  CONVERSATION: "Conversation",
-  CULTURE: "Culture",
-  TOPIK: "TOPIK",
-};
+import { useLessons, Lesson } from "@/hooks/useApi";
 
 const statusIcons = {
   COMPLETED: Check,
@@ -120,13 +41,16 @@ export default function LessonsPage() {
   const [levelFilter, setLevelFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
+  // Use API hook for lessons data
+  const { lessons: lessonsData, isLoading } = useLessons();
+
   useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/login");
     }
   }, [status, router]);
 
-  if (status === "loading") {
+  if (status === "loading" || isLoading) {
     return (
       <Layout>
         <PageLoading />
@@ -138,21 +62,27 @@ export default function LessonsPage() {
     return null;
   }
 
-  const filteredLessons = mockLessons.filter((lesson) => {
-    const matchesLevel = levelFilter === "all" || lesson.level === levelFilter;
-    const matchesCategory = categoryFilter === "all" || lesson.category === categoryFilter;
-    return matchesLevel && matchesCategory;
-  });
+  // Filter lessons from the API response (which is grouped by level)
+  const filteredGroupedLessons = Object.entries(lessonsData).reduce((acc, [level, lessons]) => {
+    const filteredLessons = lessons.filter((lesson: Lesson) => {
+      const matchesLevel = levelFilter === "all" || level === levelFilter;
+      const matchesCategory = categoryFilter === "all" || lesson.category === categoryFilter;
+      return matchesLevel && matchesCategory;
+    });
 
-  // Group lessons by level
-  const groupedLessons = filteredLessons.reduce((acc, lesson) => {
-    const level = lesson.level;
-    if (!acc[level]) {
-      acc[level] = [];
+    if (filteredLessons.length > 0) {
+      acc[level] = filteredLessons;
     }
-    acc[level].push(lesson);
     return acc;
-  }, {} as Record<string, typeof mockLessons>);
+  }, {} as Record<string, Lesson[]>);
+
+  // Determine lesson status based on progress
+  const getLessonStatus = (lesson: Lesson): "COMPLETED" | "IN_PROGRESS" | "NOT_STARTED" | "LOCKED" => {
+    if (lesson.progress?.status === "COMPLETED") return "COMPLETED";
+    if (lesson.progress?.status === "IN_PROGRESS") return "IN_PROGRESS";
+    // For now, no lessons are locked - all lessons are accessible
+    return "NOT_STARTED";
+  };
 
   return (
     <Layout>
@@ -197,15 +127,16 @@ export default function LessonsPage() {
 
         {/* Lessons by Level */}
         <div className="space-y-8">
-          {Object.entries(groupedLessons).map(([level, lessons]) => (
+          {Object.entries(filteredGroupedLessons).map(([level, lessons]) => (
             <div key={level}>
               <h2 className="text-xl font-semibold mb-4">
                 {t(`lessons.levels.${level}` as any)}
               </h2>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {lessons.map((lesson) => {
-                  const StatusIcon = statusIcons[lesson.status as keyof typeof statusIcons];
-                  const isLocked = lesson.status === "LOCKED";
+                  const lessonStatus = getLessonStatus(lesson);
+                  const StatusIcon = statusIcons[lessonStatus as keyof typeof statusIcons];
+                  const isLocked = lessonStatus === "LOCKED";
 
                   return (
                     <Link
@@ -225,7 +156,7 @@ export default function LessonsPage() {
                             <div
                               className={cn(
                                 "flex h-8 w-8 items-center justify-center rounded-full",
-                                statusColors[lesson.status as keyof typeof statusColors]
+                                statusColors[lessonStatus as keyof typeof statusColors]
                               )}
                             >
                               <StatusIcon className="h-4 w-4" />

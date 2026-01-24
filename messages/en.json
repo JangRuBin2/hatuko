@@ -1,209 +1,86 @@
 {
   "common": {
-    "loading": "Loading...",
-    "error": "An error occurred",
-    "save": "Save",
+    "all": "All",
+    "and": "and",
+    "back": "Back",
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
-    "back": "Back",
-    "next": "Next",
-    "previous": "Previous",
-    "submit": "Submit",
-    "search": "Search",
+    "error": "An error occurred",
     "filter": "Filter",
-    "all": "All",
-    "none": "None",
-    "yes": "Yes",
+    "loading": "Loading...",
+    "next": "Next",
     "no": "No",
+    "none": "None",
     "or": "or",
-    "and": "and"
-  },
-  "nav": {
-    "home": "Home",
-    "dashboard": "Dashboard",
-    "lessons": "Lessons",
-    "vocabulary": "Vocabulary",
-    "flashcards": "Flashcards",
-    "tutor": "AI Tutor",
-    "profile": "Profile",
-    "login": "Login",
-    "logout": "Logout"
-  },
-  "landing": {
-    "hero": {
-      "title": "Learn Korean the Fun Way",
-      "subtitle": "Start your Korean journey with personalized lessons, flashcards, and AI-powered conversation practice",
-      "cta": "Get Started Free"
-    },
-    "features": {
-      "title": "Why Choose Hatuko?",
-      "lessons": {
-        "title": "Structured Lessons",
-        "description": "From Hangul basics to advanced grammar, follow a clear learning path"
-      },
-      "flashcards": {
-        "title": "Smart Flashcards",
-        "description": "Spaced repetition system to help you remember vocabulary effectively"
-      },
-      "tutor": {
-        "title": "AI Tutor",
-        "description": "Practice real conversations with our AI tutor in various scenarios"
-      },
-      "progress": {
-        "title": "Track Progress",
-        "description": "See your improvement with detailed statistics and achievements"
-      }
-    }
-  },
-  "login": {
-    "title": "Welcome Back",
-    "subtitle": "Continue your Korean learning journey",
-    "googleButton": "Continue with Google",
-    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy",
-    "newUser": "New to Hatuko?",
-    "signUp": "Create an account"
+    "previous": "Previous",
+    "progress": "Progress",
+    "save": "Save",
+    "search": "Search",
+    "submit": "Submit",
+    "yes": "Yes"
   },
   "dashboard": {
-    "greeting": {
-      "morning": "Good morning",
-      "afternoon": "Good afternoon",
-      "evening": "Good evening"
-    },
-    "subtitle": "Here's your learning progress for today",
-    "stats": {
-      "streak": "Day Streak",
-      "wordsLearned": "Words Learned",
-      "studyTime": "Study Time",
-      "lessonsCompleted": "Lessons Completed"
-    },
-    "dailyGoal": {
-      "title": "Daily Goal",
-      "progress": "{current} of {goal} words",
-      "completed": "Goal completed!"
-    },
     "continueStudying": "Continue Studying",
+    "dailyGoal": {
+      "completed": "Goal completed!",
+      "progress": "{current} of {goal} words",
+      "title": "Daily Goal"
+    },
+    "greeting": {
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "morning": "Good morning"
+    },
     "quickActions": {
-      "title": "Quick Actions",
+      "aiChat": "AI Chat",
+      "aiChatDescription": "Practice conversation",
+      "newLesson": "New Lesson",
+      "newLessonDescription": "Continue learning",
       "practiceFlashcards": "Practice Flashcards",
       "practiceFlashcardsDescription": "Review your vocabulary",
       "reviewWords": "Review Words",
       "reviewWordsDescription": "Study your word list",
-      "newLesson": "New Lesson",
-      "newLessonDescription": "Continue learning",
-      "aiChat": "AI Chat",
-      "aiChatDescription": "Practice conversation"
+      "title": "Quick Actions"
     },
     "recentActivity": {
-      "title": "Recent Activity",
       "lessonCompleted": "Completed {lesson}",
-      "wordsLearned": "Learned {count} new words",
-      "streakAchieved": "{days}-day streak achieved!"
-    }
+      "streakAchieved": "{days}-day streak achieved!",
+      "title": "Recent Activity",
+      "wordsLearned": "Learned {count} new words"
+    },
+    "stats": {
+      "lessonsCompleted": "Lessons Completed",
+      "streak": "Day Streak",
+      "studyTime": "Study Time",
+      "wordsLearned": "Words Learned"
+    },
+    "subtitle": "Here's your learning progress for today"
   },
-  "lessons": {
-    "title": "Lessons",
-    "subtitle": "Master Korean step by step",
-    "levels": {
-      "BEGINNER": "Beginner",
-      "ELEMENTARY": "Elementary",
-      "INTERMEDIATE": "Intermediate",
-      "ADVANCED": "Advanced"
-    },
-    "categories": {
-      "HANGUL": "Hangul",
-      "GRAMMAR": "Grammar",
-      "VOCABULARY": "Vocabulary",
-      "CONVERSATION": "Conversation",
-      "CULTURE": "Culture",
-      "TOPIK": "TOPIK Prep"
-    },
-    "status": {
-      "NOT_STARTED": "Not Started",
-      "IN_PROGRESS": "In Progress",
-      "COMPLETED": "Completed"
-    },
-    "lessonCard": {
-      "minutes": "{minutes} min",
-      "xp": "{xp} XP"
-    },
-    "detail": {
-      "startLesson": "Start Lesson",
-      "continueLesson": "Continue",
-      "reviewLesson": "Review",
-      "quiz": "Quiz",
-      "vocabulary": "Vocabulary",
-      "complete": "Complete Lesson"
-    },
-    "quiz": {
-      "title": "Quiz Time!",
-      "question": "Question {current} of {total}",
-      "check": "Check Answer",
-      "correct": "Correct!",
-      "incorrect": "Incorrect",
-      "explanation": "Explanation",
-      "nextQuestion": "Next Question",
-      "finish": "Finish Quiz"
-    },
-    "completion": {
-      "title": "Lesson Complete!",
-      "score": "Your Score: {score}%",
-      "xpEarned": "You earned {xp} XP",
-      "nextLesson": "Next Lesson",
-      "backToLessons": "Back to Lessons"
-    },
-    "locked": "Complete previous lessons to unlock"
-  },
-  "vocabulary": {
-    "title": "My Vocabulary",
-    "subtitle": "Build your Korean word bank",
-    "addWord": "Add Word",
-    "searchPlaceholder": "Search words...",
-    "filters": {
-      "all": "All",
-      "new": "New",
-      "learning": "Learning",
-      "reviewing": "Reviewing",
-      "mastered": "Mastered",
-      "favorites": "Favorites"
-    },
-    "status": {
-      "NEW": "New",
-      "LEARNING": "Learning",
-      "REVIEWING": "Reviewing",
-      "MASTERED": "Mastered"
-    },
-    "wordCard": {
-      "meaning": "Meaning",
-      "reading": "Reading",
-      "example": "Example",
-      "mastery": "{percent}% Mastery"
-    },
-    "addForm": {
-      "title": "Add New Word",
-      "word": "Korean Word",
-      "wordPlaceholder": "Enter Korean word",
-      "reading": "Reading (Romanization)",
-      "readingPlaceholder": "e.g., annyeonghaseyo",
-      "meaning": "Meaning",
-      "meaningPlaceholder": "Enter meaning in English",
-      "example": "Example Sentence",
-      "examplePlaceholder": "Enter example sentence",
-      "exampleTranslation": "Example Translation",
-      "add": "Add Word"
-    },
-    "empty": {
-      "title": "No words yet",
-      "description": "Start building your vocabulary by adding words or completing lessons"
-    },
-    "pagination": {
-      "showing": "Showing {start}-{end} of {total} words"
-    }
+  "errors": {
+    "networkError": "Network error. Please check your connection.",
+    "notFound": "Page not found",
+    "serverError": "Something went wrong. Please try again.",
+    "unauthorized": "Please log in to continue"
   },
   "flashcards": {
-    "title": "Flashcard Decks",
-    "subtitle": "Master vocabulary with spaced repetition",
+    "addCards": {
+      "add": "Add Card",
+      "back": "Back (Meaning)",
+      "front": "Front (Korean)",
+      "hint": "Hint (Optional)",
+      "title": "Add Cards"
+    },
     "createDeck": "Create Deck",
+    "createForm": {
+      "create": "Create Deck",
+      "description": "Description",
+      "descriptionPlaceholder": "What's this deck about?",
+      "name": "Deck Name",
+      "namePlaceholder": "e.g., Basic Greetings",
+      "title": "Create New Deck"
+    },
+    "createSuccess": "Deck created successfully",
     "deckCard": {
       "cards": "{count} cards",
       "lastStudied": "Last studied {time}",
@@ -211,142 +88,285 @@
       "progress": "{percent}% mastered",
       "studyNow": "Study Now"
     },
-    "createForm": {
-      "title": "Create New Deck",
-      "name": "Deck Name",
-      "namePlaceholder": "e.g., Basic Greetings",
-      "description": "Description",
-      "descriptionPlaceholder": "What's this deck about?",
-      "create": "Create Deck"
-    },
-    "study": {
-      "title": "Study Session",
-      "cardProgress": "Card {current} of {total}",
-      "tapToFlip": "Tap to flip",
-      "front": "Front",
-      "back": "Back",
-      "hint": "Hint",
-      "showHint": "Show Hint",
-      "rating": {
-        "title": "How well did you know this?",
-        "again": "Again",
-        "hard": "Hard",
-        "good": "Good",
-        "easy": "Easy"
-      },
-      "timer": "Time: {time}"
+    "deleteSuccess": "Deck deleted successfully",
+    "empty": {
+      "description": "Create a flashcard deck to start memorizing vocabulary",
+      "noCardsToStudy": "No cards to study in this deck",
+      "title": "No decks yet"
     },
     "result": {
-      "title": "Session Complete!",
+      "accuracy": "Accuracy",
+      "backToDecks": "Back to Decks",
       "cardsStudied": "Cards Studied",
       "correct": "Correct",
-      "toReview": "To Review",
-      "accuracy": "Accuracy: {percent}%",
-      "timeSpent": "Time: {time}",
+      "goodProgress": "Good Progress!",
+      "greatJob": "Great Job!",
+      "keepPracticing": "Keep Practicing!",
       "studyAgain": "Study Again",
-      "backToDecks": "Back to Decks"
+      "timeSpent": "Time spent",
+      "title": "Session Complete!",
+      "toReview": "To Review"
     },
-    "empty": {
-      "title": "No decks yet",
-      "description": "Create a flashcard deck to start memorizing vocabulary"
+    "study": {
+      "back": "Back",
+      "cardProgress": "Card {current} of {total}",
+      "exit": "Exit",
+      "front": "Front",
+      "hint": "Hint",
+      "rating": {
+        "again": "Again",
+        "easy": "Easy",
+        "good": "Good",
+        "hard": "Hard",
+        "title": "How well did you know this?"
+      },
+      "showHint": "Show Hint",
+      "tapToFlip": "Tap to flip",
+      "timer": "Time: {time}",
+      "title": "Study Session"
     },
-    "addCards": {
-      "title": "Add Cards",
-      "front": "Front (Korean)",
-      "back": "Back (Meaning)",
-      "hint": "Hint (Optional)",
-      "add": "Add Card"
-    }
+    "subtitle": "Master vocabulary with spaced repetition",
+    "title": "Flashcard Decks"
   },
-  "tutor": {
-    "title": "AI Korean Tutor",
-    "subtitle": "Practice conversations in different scenarios",
-    "selectScenario": "Select a scenario",
-    "scenarios": {
-      "FREE_TALK": {
-        "name": "Free Talk",
-        "description": "Practice general conversation"
+  "landing": {
+    "features": {
+      "flashcards": {
+        "description": "Spaced repetition system to help you remember vocabulary effectively",
+        "title": "Smart Flashcards"
       },
-      "RESTAURANT": {
-        "name": "Restaurant",
-        "description": "Order food at a Korean restaurant"
+      "lessons": {
+        "description": "From Hangul basics to advanced grammar, follow a clear learning path",
+        "title": "Structured Lessons"
       },
-      "SHOPPING": {
-        "name": "Shopping",
-        "description": "Shop at stores and markets"
+      "progress": {
+        "description": "See your improvement with detailed statistics and achievements",
+        "title": "Track Progress"
       },
-      "TRAVEL": {
-        "name": "Travel",
-        "description": "Ask for directions and travel tips"
-      },
-      "HOSPITAL": {
-        "name": "Hospital",
-        "description": "Describe symptoms and visit a doctor"
-      },
-      "WORK": {
-        "name": "Work",
-        "description": "Professional workplace conversations"
-      },
-      "SCHOOL": {
-        "name": "School",
-        "description": "School-related conversations"
-      },
-      "CUSTOM": {
-        "name": "Custom",
-        "description": "Custom conversation topics"
+      "title": "Why Choose Hatuko?",
+      "tutor": {
+        "description": "Practice real conversations with our AI tutor in various scenarios",
+        "title": "AI Tutor"
       }
     },
-    "difficulty": {
-      "EASY": "Easy",
-      "MEDIUM": "Medium",
-      "HARD": "Hard"
+    "hero": {
+      "cta": "Get Started Free",
+      "subtitle": "Start your Korean journey with personalized lessons, flashcards, and AI-powered conversation practice",
+      "title": "Learn Korean the Fun Way"
+    }
+  },
+  "lessons": {
+    "categories": {
+      "CONVERSATION": "Conversation",
+      "CULTURE": "Culture",
+      "GRAMMAR": "Grammar",
+      "HANGUL": "Hangul",
+      "TOPIK": "TOPIK Prep",
+      "VOCABULARY": "Vocabulary"
     },
-    "chat": {
-      "placeholder": "Type your message in Korean or English...",
-      "send": "Send",
-      "tip": "Tip",
-      "correction": "Correction",
-      "translation": "Translation"
+    "completion": {
+      "backToLessons": "Back to Lessons",
+      "nextLesson": "Next Lesson",
+      "score": "Your Score: {score}%",
+      "title": "Lesson Complete!",
+      "xpEarned": "You earned {xp} XP"
     },
-    "quickReplies": "Quick replies"
+    "detail": {
+      "backToLesson": "Back to Lesson",
+      "complete": "Complete Lesson",
+      "completeLesson": "Complete Lesson",
+      "completed": "Lesson completed successfully!",
+      "continueLesson": "Continue",
+      "keepPracticing": "Keep practicing! You can try again.",
+      "keyVocabulary": "Key Vocabulary",
+      "passed": "Great job! You passed this lesson.",
+      "quiz": "Quiz",
+      "quizTime": "Quiz Time!",
+      "reviewLesson": "Review",
+      "startLesson": "Start Lesson",
+      "startQuiz": "Start Quiz",
+      "submitQuiz": "Submit Quiz",
+      "vocabulary": "Vocabulary",
+      "yourScore": "Your Score: {score}%"
+    },
+    "lessonCard": {
+      "minutes": "{minutes} min",
+      "xp": "{xp} XP"
+    },
+    "levels": {
+      "ADVANCED": "Advanced",
+      "BEGINNER": "Beginner",
+      "ELEMENTARY": "Elementary",
+      "INTERMEDIATE": "Intermediate"
+    },
+    "locked": "Complete previous lessons to unlock",
+    "quiz": {
+      "check": "Check Answer",
+      "correct": "Correct!",
+      "explanation": "Explanation",
+      "finish": "Finish Quiz",
+      "incorrect": "Incorrect",
+      "nextQuestion": "Next Question",
+      "question": "Question {current} of {total}",
+      "title": "Quiz Time!"
+    },
+    "status": {
+      "COMPLETED": "Completed",
+      "IN_PROGRESS": "In Progress",
+      "NOT_STARTED": "Not Started"
+    },
+    "subtitle": "Master Korean step by step",
+    "title": "Lessons"
+  },
+  "login": {
+    "googleButton": "Continue with Google",
+    "newUser": "New to Hatuko?",
+    "signUp": "Create an account",
+    "subtitle": "Continue your Korean learning journey",
+    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy",
+    "title": "Welcome Back"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "flashcards": "Flashcards",
+    "home": "Home",
+    "lessons": "Lessons",
+    "login": "Login",
+    "logout": "Logout",
+    "profile": "Profile",
+    "tutor": "AI Tutor",
+    "vocabulary": "Vocabulary"
   },
   "profile": {
-    "title": "Profile",
-    "settings": "Settings",
-    "memberSince": "Member since {date}",
-    "learningSettings": {
-      "title": "Learning Settings",
-      "level": "Current Level",
-      "dailyGoal": "Daily Goal",
-      "dailyGoalWords": "{count} words per day",
-      "timezone": "Timezone"
-    },
-    "statistics": {
-      "title": "Statistics",
-      "totalWords": "Total Words Learned",
-      "studyTime": "Total Study Time",
-      "currentStreak": "Current Streak",
-      "longestStreak": "Longest Streak",
-      "lessonsCompleted": "Lessons Completed",
-      "hours": "{hours} hours",
-      "days": "{days} days"
-    },
     "actions": {
       "saveSettings": "Save Settings",
       "signOut": "Sign Out"
-    }
-  },
-  "errors": {
-    "unauthorized": "Please log in to continue",
-    "notFound": "Page not found",
-    "serverError": "Something went wrong. Please try again.",
-    "networkError": "Network error. Please check your connection."
+    },
+    "learningSettings": {
+      "dailyGoal": "Daily Goal",
+      "dailyGoalWords": "{count} words per day",
+      "level": "Current Level",
+      "timezone": "Timezone",
+      "title": "Learning Settings"
+    },
+    "memberSince": "Member since {date}",
+    "settings": "Settings",
+    "statistics": {
+      "currentStreak": "Current Streak",
+      "days": "{days} days",
+      "hours": "{hours} hours",
+      "lessonsCompleted": "Lessons Completed",
+      "longestStreak": "Longest Streak",
+      "studyTime": "Total Study Time",
+      "title": "Statistics",
+      "totalWords": "Total Words Learned"
+    },
+    "title": "Profile"
   },
   "time": {
+    "daysAgo": "{days}d ago",
+    "hoursAgo": "{hours}h ago",
     "justNow": "Just now",
     "minutesAgo": "{minutes}m ago",
-    "hoursAgo": "{hours}h ago",
-    "daysAgo": "{days}d ago",
     "weeksAgo": "{weeks}w ago"
+  },
+  "tutor": {
+    "chat": {
+      "correction": "Correction",
+      "placeholder": "Type your message in Korean or English...",
+      "send": "Send",
+      "tip": "Tip",
+      "translation": "Translation"
+    },
+    "difficulty": {
+      "EASY": "Easy",
+      "HARD": "Hard",
+      "MEDIUM": "Medium"
+    },
+    "quickReplies": "Quick replies",
+    "scenarios": {
+      "CUSTOM": {
+        "description": "Custom conversation topics",
+        "name": "Custom"
+      },
+      "FREE_TALK": {
+        "description": "Practice general conversation",
+        "name": "Free Talk"
+      },
+      "HOSPITAL": {
+        "description": "Describe symptoms and visit a doctor",
+        "name": "Hospital"
+      },
+      "RESTAURANT": {
+        "description": "Order food at a Korean restaurant",
+        "name": "Restaurant"
+      },
+      "SCHOOL": {
+        "description": "School-related conversations",
+        "name": "School"
+      },
+      "SHOPPING": {
+        "description": "Shop at stores and markets",
+        "name": "Shopping"
+      },
+      "TRAVEL": {
+        "description": "Ask for directions and travel tips",
+        "name": "Travel"
+      },
+      "WORK": {
+        "description": "Professional workplace conversations",
+        "name": "Work"
+      }
+    },
+    "selectScenario": "Select a scenario",
+    "subtitle": "Practice conversations in different scenarios",
+    "title": "AI Korean Tutor"
+  },
+  "vocabulary": {
+    "addForm": {
+      "add": "Add Word",
+      "example": "Example Sentence",
+      "examplePlaceholder": "Enter example sentence",
+      "exampleTranslation": "Example Translation",
+      "meaning": "Meaning",
+      "meaningPlaceholder": "Enter meaning in English",
+      "reading": "Reading (Romanization)",
+      "readingPlaceholder": "e.g., annyeonghaseyo",
+      "success": "Word added successfully",
+      "title": "Add New Word",
+      "word": "Korean Word",
+      "wordPlaceholder": "Enter Korean word"
+    },
+    "addWord": "Add Word",
+    "deleteSuccess": "Word deleted successfully",
+    "empty": {
+      "description": "Start building your vocabulary by adding words or completing lessons",
+      "title": "No words yet"
+    },
+    "filters": {
+      "all": "All",
+      "favorites": "Favorites",
+      "learning": "Learning",
+      "mastered": "Mastered",
+      "new": "New",
+      "reviewing": "Reviewing"
+    },
+    "pagination": {
+      "showing": "Showing {start}-{end} of {total} words"
+    },
+    "searchPlaceholder": "Search words...",
+    "status": {
+      "LEARNING": "Learning",
+      "MASTERED": "Mastered",
+      "NEW": "New",
+      "REVIEWING": "Reviewing"
+    },
+    "subtitle": "Build your Korean word bank",
+    "title": "My Vocabulary",
+    "wordCard": {
+      "example": "Example",
+      "mastery": "{percent}% Mastery",
+      "meaning": "Meaning",
+      "reading": "Reading"
+    }
   }
 }
