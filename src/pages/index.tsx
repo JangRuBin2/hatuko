@@ -58,7 +58,10 @@ export default function LandingPage() {
           <Link href="/" className="text-2xl font-bold text-primary">
             hatuko
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
+            <Link href="/pricing" className="text-sm font-medium hover:text-primary">
+              {t("nav.pricing")}
+            </Link>
             <LanguageSwitcher />
             <Button onClick={() => login()}>{t("nav.login")}</Button>
           </div>
@@ -78,8 +81,8 @@ export default function LandingPage() {
             <Button size="lg" onClick={() => login()}>
               {t("landing.hero.cta")}
             </Button>
-            <Link href="#features" className="text-sm font-semibold leading-6">
-              {t("common.next")} <span aria-hidden="true">→</span>
+            <Link href="/pricing" className="text-sm font-semibold leading-6">
+              {t("nav.pricing")} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

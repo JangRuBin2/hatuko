@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import {
   BookOpen,
+  CreditCard,
   GraduationCap,
   Home,
   Languages,
@@ -106,6 +107,12 @@ export default function Layout({ children }: LayoutProps) {
                     <Link href="/profile" className="flex items-center">
                       <User className="mr-2 h-4 w-4" />
                       <span>{t("profile")}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/pricing" className="flex items-center">
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      <span>{t("pricing")}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

@@ -547,4 +547,386 @@ export const quizzes: Record<number, QuizSeed[]> = {
       points: 10,
     },
   ],
+
+  // ============================================
+  // Lesson 15: Connecting Sentences
+  // ============================================
+  15: [
+    {
+      question: "Which connector means 'and' for linking actions?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["-지만", "-고", "-서", "-(으)면"],
+      answer: "-고",
+      explanation: "-고 connects two actions: 먹고 마셔요 (eat and drink).",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What does '비싸지만 맛있어요' mean?",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "It's expensive and delicious",
+        "It's expensive but delicious",
+        "It's expensive so delicious",
+        "It's expensive because it's delicious",
+      ],
+      answer: "It's expensive but delicious",
+      explanation: "-지만 means 'but', showing contrast.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "-(으)면서 means 'while doing' something.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "음악을 들으면서 공부해요 = I study while listening to music.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 16: Honorific Speech
+  // ============================================
+  16: [
+    {
+      question: "Which speech level is most common in daily Korean?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["합쇼체 (-습니다)", "해요체 (-아/어요)", "해체 (-아/어)", "반말"],
+      answer: "해요체 (-아/어요)",
+      explanation: "해요체 is polite but not too formal, used most commonly.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What is the honorific form of 먹다?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["먹어요", "드시다", "먹으시다", "잡수다"],
+      answer: "드시다",
+      explanation: "드시다 is the special honorific form of 먹다/마시다.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "When drinking with elders, you should turn away.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "It's polite to turn your head away when drinking in front of elders.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 17: Expressing Wants and Intentions
+  // ============================================
+  17: [
+    {
+      question: "How do you say 'I want to go'?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["가요", "가고 싶어요", "갈 거예요", "가려고 해요"],
+      answer: "가고 싶어요",
+      explanation: "Verb stem + 고 싶다 expresses desire.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What does '-(으)려고 하다' express?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["Past action", "Present action", "Intention/plan", "Ability"],
+      answer: "Intention/plan",
+      explanation: "공부하려고 해요 = I'm planning to study.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "'같이 갈까요?' means 'Shall we go together?'",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "-(으)ㄹ까요? is used for suggestions.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 18: At a Restaurant
+  // ============================================
+  18: [
+    {
+      question: "How do you ask for the menu?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["메뉴판 주세요", "계산해 주세요", "물 주세요", "여기요"],
+      answer: "메뉴판 주세요",
+      explanation: "메뉴판 주세요 = Menu, please.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What do you say before eating?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["잘 먹었습니다", "잘 먹겠습니다", "맛있어요", "감사합니다"],
+      answer: "잘 먹겠습니다",
+      explanation: "잘 먹겠습니다 (I will eat well) is said before eating.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "'계산해 주세요' means 'Check, please'.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "Used when you want to pay the bill.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 19: Shopping Conversations
+  // ============================================
+  19: [
+    {
+      question: "How do you ask 'Can I try this on?'",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "이거 얼마예요?",
+        "이거 입어봐도 돼요?",
+        "다른 색 있어요?",
+        "좀 깎아 주세요",
+      ],
+      answer: "이거 입어봐도 돼요?",
+      explanation: "-아/어봐도 돼요? asks for permission to try.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What does '좀 깎아 주세요' mean?",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "I'll take this",
+        "It's too expensive",
+        "Give me a discount",
+        "Do you have another color",
+      ],
+      answer: "Give me a discount",
+      explanation: "깎다 means to cut/reduce (price).",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "'환불' means 'refund' in Korean.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "환불하고 싶어요 = I want a refund.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 20: Korean Dining Etiquette
+  // ============================================
+  20: [
+    {
+      question: "In Korea, you should wait for who to eat first?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["Youngest person", "Host", "Elders", "Anyone"],
+      answer: "Elders",
+      explanation: "It's respectful to wait for elders to start eating.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "You should pour your own drink in Korea.",
+      questionType: "TRUE_FALSE",
+      answer: "false",
+      explanation: "It's polite to pour for others and let them pour for you.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "What does 'N분의 1' refer to?",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "Ordering food",
+        "Splitting the bill equally",
+        "Tipping",
+        "Making reservations",
+      ],
+      answer: "Splitting the bill equally",
+      explanation: "N분의 1 means dividing by N people (equal split).",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 21: Korean Holidays
+  // ============================================
+  21: [
+    {
+      question: "What is 설날?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["Thanksgiving", "Lunar New Year", "Children's Day", "Buddha's Birthday"],
+      answer: "Lunar New Year",
+      explanation: "설날 is Korean Lunar New Year, the biggest holiday.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What food is traditionally eaten on 설날?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["송편", "떡국", "비빔밥", "삼겹살"],
+      answer: "떡국",
+      explanation: "떡국 (rice cake soup) is the traditional 설날 food.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "세배 is a deep bow to elders during 설날.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "세배 is performed to show respect and receive 세뱃돈 (money gift).",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 22: Reported Speech
+  // ============================================
+  22: [
+    {
+      question: "How do you report 'He says he's going'?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["간다고 해요", "갔다고 해요", "갈 거라고 해요", "가냐고 해요"],
+      answer: "간다고 해요",
+      explanation: "Present tense reported speech uses -(ㄴ/는)다고 하다.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "Which is used to report questions?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["-다고 하다", "-(으)라고 하다", "-(느)냐고 하다", "-자고 하다"],
+      answer: "-(느)냐고 하다",
+      explanation: "뭐 먹냐고 물어봤어요 = They asked what I'm eating.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "'간대요' is a shortened form of '간다고 해요'.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "In casual speech, -다고 해요 becomes -대요.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 23: Advanced Verb Endings
+  // ============================================
+  23: [
+    {
+      question: "What does '한국에 가 봤어요' mean?",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "I'm going to Korea",
+        "I've been to Korea",
+        "I want to go to Korea",
+        "I will go to Korea",
+      ],
+      answer: "I've been to Korea",
+      explanation: "-아/어 봤어요 expresses past experience.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "What's the difference between '먹고 있다' and '앉아 있다'?",
+      questionType: "MULTIPLE_CHOICE",
+      options: [
+        "No difference",
+        "Ongoing action vs. resultant state",
+        "Present vs. past",
+        "Formal vs. informal",
+      ],
+      answer: "Ongoing action vs. resultant state",
+      explanation: "-고 있다 is ongoing action, -아 있다 is resultant state.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "'도와 드릴게요' is more humble than '도와 줄게요'.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "드리다 is the humble form of 주다.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 24: TOPIK I Reading Strategies
+  // ============================================
+  24: [
+    {
+      question: "How many questions are in TOPIK I Reading section?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["20", "30", "40", "50"],
+      answer: "40",
+      explanation: "TOPIK I Reading has 40 questions in 60 minutes.",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "Which particle marks the topic of a sentence?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["이/가", "을/를", "은/는", "에"],
+      answer: "은/는",
+      explanation: "은/는 is the topic marker, essential for TOPIK I.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "You should read the questions before the passage.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "This helps you know what information to look for.",
+      order: 3,
+      points: 10,
+    },
+  ],
+
+  // ============================================
+  // Lesson 25: TOPIK II Writing Section
+  // ============================================
+  25: [
+    {
+      question: "How many questions are in TOPIK II Writing?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["2", "3", "4", "5"],
+      answer: "4",
+      explanation: "TOPIK II Writing has 4 questions (51-54).",
+      order: 1,
+      points: 10,
+    },
+    {
+      question: "How long should the essay (54번) be?",
+      questionType: "MULTIPLE_CHOICE",
+      options: ["200-300 characters", "400-500 characters", "600-700 characters", "800-900 characters"],
+      answer: "600-700 characters",
+      explanation: "The essay should be 600-700 characters.",
+      order: 2,
+      points: 10,
+    },
+    {
+      question: "A good essay structure includes 서론, 본론, and 결론.",
+      questionType: "TRUE_FALSE",
+      answer: "true",
+      explanation: "Introduction, body, and conclusion are essential.",
+      order: 3,
+      points: 10,
+    },
+  ],
 };

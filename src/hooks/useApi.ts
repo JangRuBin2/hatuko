@@ -145,7 +145,13 @@ export interface Lesson {
 }
 
 export interface LessonsResponse {
-  [level: string]: Lesson[];
+  lessons: {
+    [level: string]: Lesson[];
+  };
+  userProgress: {
+    lessonId: string;
+    status: string;
+  }[];
 }
 
 export function useLessons(config?: SWRConfiguration) {
@@ -156,7 +162,8 @@ export function useLessons(config?: SWRConfiguration) {
   );
 
   return {
-    lessons: data ?? {},
+    lessons: data?.lessons ?? {},
+    userProgress: data?.userProgress ?? [],
     isLoading,
     isError: error,
     mutate,
