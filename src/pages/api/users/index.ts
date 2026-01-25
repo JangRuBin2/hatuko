@@ -55,6 +55,7 @@ async function handleGet(
             currentStreak: user.profile.currentStreak,
             longestStreak: user.profile.longestStreak,
             lastStudyDate: user.profile.lastStudyDate,
+            avatarConfig: user.profile.avatarConfig,
           }
         : null,
     });
@@ -70,7 +71,7 @@ async function handlePut(
   userId: string
 ) {
   try {
-    const { level, dailyGoal, timezone } = req.body;
+    const { level, dailyGoal, timezone, avatarConfig } = req.body;
 
     const profile = await prisma.userProfile.upsert({
       where: { userId },
@@ -78,12 +79,14 @@ async function handlePut(
         ...(level && { level }),
         ...(dailyGoal && { dailyGoal }),
         ...(timezone && { timezone }),
+        ...(avatarConfig !== undefined && { avatarConfig }),
       },
       create: {
         userId,
         ...(level && { level }),
         ...(dailyGoal && { dailyGoal }),
         ...(timezone && { timezone }),
+        ...(avatarConfig && { avatarConfig }),
       },
     });
 

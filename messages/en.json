@@ -9,6 +9,7 @@
     "error": "An error occurred",
     "filter": "Filter",
     "loading": "Loading...",
+    "loadMore": "Load More",
     "next": "Next",
     "no": "No",
     "none": "None",
@@ -18,7 +19,13 @@
     "save": "Save",
     "search": "Search",
     "submit": "Submit",
-    "yes": "Yes"
+    "yes": "Yes",
+    "levels": {
+      "BEGINNER": "Beginner",
+      "ELEMENTARY": "Elementary",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced"
+    }
   },
   "dashboard": {
     "continueStudying": "Continue Studying",
@@ -234,6 +241,7 @@
     "logout": "Logout",
     "pricing": "Pricing",
     "profile": "Profile",
+    "trending": "Trending",
     "tutor": "AI Tutor",
     "vocabulary": "Vocabulary"
   },
@@ -309,6 +317,9 @@
       "saveSettings": "Save Settings",
       "signOut": "Sign Out"
     },
+    "editAvatar": "Edit Avatar",
+    "avatarSaved": "Avatar saved successfully!",
+    "settingsSaved": "Settings saved successfully!",
     "learningSettings": {
       "dailyGoal": "Daily Goal",
       "dailyGoalWords": "{count} words per day",
@@ -435,6 +446,25 @@
       "mastery": "{percent}% Mastery",
       "meaning": "Meaning",
       "reading": "Reading"
+    }
+  },
+  "trending": {
+    "title": "Trending in Korea",
+    "subtitle": "Learn Korean through what's hot right now",
+    "filterCategory": "Filter by category",
+    "empty": "No trending videos available.",
+    "videos": "videos",
+    "categories": {
+      "KPOP": "K-Pop",
+      "DRAMA": "Drama",
+      "VARIETY": "Variety",
+      "NEWS": "News",
+      "MEME": "Meme",
+      "SLANG": "Slang",
+      "FOOD": "Food",
+      "CULTURE": "Culture",
+      "SPORTS": "Sports",
+      "OTHER": "Other"
     }
   }
 }

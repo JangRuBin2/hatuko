@@ -4,15 +4,14 @@ import { useRouter } from "next/router";
 import {
   BookOpen,
   CreditCard,
+  Flame,
   GraduationCap,
   Home,
   Languages,
   LogOut,
   MessageCircle,
-  Settings,
   User,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,9 +21,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
+import { useUserProfile } from "@/hooks/useApi";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "./LanguageSwitcher";
+import CustomAvatar from "@/components/avatar/CustomAvatar";
+import { AvatarConfig } from "@/components/avatar/AvatarConfig";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -34,7 +36,10 @@ export default function Layout({ children }: LayoutProps) {
   const { data: session } = useSession();
   const router = useRouter();
   const { logout } = useAuth();
+  const { profile } = useUserProfile();
   const t = useTranslations("nav");
+
+  const avatarConfig = profile?.avatarConfig as AvatarConfig | null;
 
   const navigation = [
     { name: t("dashboard"), href: "/dashboard", icon: Home },
@@ -42,6 +47,7 @@ export default function Layout({ children }: LayoutProps) {
     { name: t("vocabulary"), href: "/vocabulary", icon: Languages },
     { name: t("flashcards"), href: "/flashcards", icon: GraduationCap },
     { name: t("tutor"), href: "/tutor", icon: MessageCircle },
+    { name: t("trending"), href: "/trending", icon: Flame },
   ];
 
   return (
@@ -80,13 +86,8 @@ export default function Layout({ children }: LayoutProps) {
             {session?.user && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={session.user.image || ""} alt={session.user.name || ""} />
-                      <AvatarFallback>
-                        {session.user.name?.charAt(0).toUpperCase() || "U"}
-                      </AvatarFallback>
-                    </Avatar>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full p-0">
+                    <CustomAvatar config={avatarConfig} size={32} />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end" forceMount>

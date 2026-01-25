@@ -76,6 +76,9 @@ model UserProfile {
   userId String @unique
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  // 아바타 설정
+  avatarConfig Json? // { skinColor, hairStyle, hairColor, eyeStyle, accessory, bgColor }
+
   // 학습 설정
   level     Level  @default(BEGINNER)
   dailyGoal Int    @default(10) // 하루 학습 목표 (단어 수)
@@ -383,4 +386,63 @@ enum MessageRole {
   USER
   ASSISTANT
   SYSTEM
+}
+
+// ============================================
+// TRENDING CONTENT
+// ============================================
+
+model TrendingTopic {
+  id          String        @id @default(cuid())
+  externalId  String?       @unique // YouTube video ID 등
+
+  title       String        // 원본 제목
+  titleEn     String?       // 영어 번역
+  description String?       @db.Text // 설명
+
+  source      TrendSource   // 출처
+  category    TrendCategory // 카테고리
+
+  thumbnailUrl String?      // 썸네일
+  sourceUrl    String?      // 원본 링크
+
+  // 학습 콘텐츠
+  keywords     Json?        // 관련 키워드 ["키워드1", "키워드2"]
+  expressions  Json?        // 관련 표현 [{korean, english, explanation}]
+  culturalNote String?      @db.Text // 문화적 맥락 설명
+
+  // 메타데이터
+  viewCount    Int          @default(0) // 조회수 (우리 앱에서)
+  likeCount    Int?         // 원본 좋아요 수
+  popularity   Int          @default(0) // 인기도 점수
+
+  difficulty   Level        @default(INTERMEDIATE)
+
+  fetchedAt    DateTime     @default(now())
+  expiresAt    DateTime?    // 트렌드 유효기간
+  isActive     Boolean      @default(true)
+
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+enum TrendSource {
+  YOUTUBE
+  NAVER
+  TWITTER
+  COMMUNITY
+  MANUAL
+}
+
+enum TrendCategory {
+  KPOP        // K-POP
+  DRAMA       // 드라마
+  VARIETY     // 예능
+  NEWS        // 뉴스/시사
+  MEME        // 밈
+  SLANG       // 신조어
+  FOOD        // 음식
+  CULTURE     // 문화
+  SPORTS      // 스포츠
+  OTHER       // 기타
 }

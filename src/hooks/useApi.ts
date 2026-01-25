@@ -43,6 +43,16 @@ export function useUserProgress(config?: SWRConfiguration) {
 }
 
 // User Profile Hook
+export interface AvatarConfigType {
+  skinColor: string;
+  hairStyle: string;
+  hairColor: string;
+  eyeStyle: string;
+  mouthStyle: string;
+  accessory: string;
+  bgColor: string;
+}
+
 export interface UserProfile {
   id: string;
   userId: string;
@@ -54,6 +64,7 @@ export interface UserProfile {
   totalStudyMinutes: number;
   totalWordsLearned: number;
   lastStudyDate: string | null;
+  avatarConfig: AvatarConfigType | null;
 }
 
 export function useUserProfile(config?: SWRConfiguration) {
@@ -341,6 +352,7 @@ export async function updateUserProfile(data: {
   level?: string;
   dailyGoal?: number;
   timezone?: string;
+  avatarConfig?: AvatarConfigType;
 }) {
   const res = await fetch("/api/users", {
     method: "PUT",
@@ -359,4 +371,49 @@ export async function completeLesson(lessonId: string, score: number) {
   });
   if (!res.ok) throw new Error("Failed to complete lesson");
   return res.json();
+}
+
+// Trending Hook
+export interface TrendingVideo {
+  id: string;
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  videoUrl: string;
+  channelTitle: string;
+  category: string;
+  keywords: string[];
+  viewCount: number;
+  likeCount: number | null;
+  difficulty: string;
+  publishedAt: string;
+}
+
+export interface TrendingResponse {
+  videos: TrendingVideo[];
+  total: number;
+}
+
+export function useTrending(
+  params?: { category?: string },
+  config?: SWRConfiguration
+) {
+  const queryString = new URLSearchParams();
+  if (params?.category) queryString.set("category", params.category);
+
+  const url = `/api/trending${queryString.toString() ? `?${queryString}` : ""}`;
+
+  const { data, error, isLoading, mutate } = useSWR<TrendingResponse>(
+    url,
+    fetcher,
+    config
+  );
+
+  return {
+    videos: data?.videos ?? [],
+    total: data?.total ?? 0,
+    isLoading,
+    isError: error,
+    mutate,
+  };
 }

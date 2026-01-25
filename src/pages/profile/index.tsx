@@ -1,11 +1,10 @@
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { BookOpen, Clock, Flame, Languages, Trophy, LogOut } from "lucide-react";
+import { BookOpen, Clock, Flame, Languages, Trophy, LogOut, Pencil } from "lucide-react";
 import Layout from "@/components/common/Layout";
 import { PageLoading } from "@/components/common/Loading";
 import { useAuth } from "@/hooks/useAuth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -16,35 +15,47 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext } from "next";
 import { getI18nProps } from "@/lib/i18n";
-
-// Mock user data
-const mockProfile = {
-  level: "BEGINNER",
-  dailyGoal: 10,
-  timezone: "Asia/Seoul",
-  totalWordsLearned: 234,
-  totalStudyMinutes: 750,
-  currentStreak: 7,
-  longestStreak: 14,
-  lessonsCompleted: 8,
-  totalLessons: 24,
-};
+import { useUserProfile, updateUserProfile } from "@/hooks/useApi";
+import CustomAvatar from "@/components/avatar/CustomAvatar";
+import AvatarEditor from "@/components/avatar/AvatarEditor";
+import { AvatarConfig } from "@/components/avatar/AvatarConfig";
 
 export default function ProfilePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { logout } = useAuth();
   const t = useTranslations();
+  const { profile, isLoading, mutate } = useUserProfile();
+  const [isAvatarDialogOpen, setIsAvatarDialogOpen] = useState(false);
+  const [isSavingAvatar, setIsSavingAvatar] = useState(false);
   const [settings, setSettings] = useState({
-    level: mockProfile.level,
-    dailyGoal: mockProfile.dailyGoal.toString(),
-    timezone: mockProfile.timezone,
+    level: "BEGINNER",
+    dailyGoal: "10",
+    timezone: "Asia/Seoul",
   });
+
+  // Sync settings with profile data
+  useEffect(() => {
+    if (profile) {
+      setSettings({
+        level: profile.level || "BEGINNER",
+        dailyGoal: profile.dailyGoal?.toString() || "10",
+        timezone: profile.timezone || "Asia/Seoul",
+      });
+    }
+  }, [profile]);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -52,7 +63,7 @@ export default function ProfilePage() {
     }
   }, [status, router]);
 
-  if (status === "loading") {
+  if (status === "loading" || isLoading) {
     return (
       <Layout>
         <PageLoading />
@@ -64,9 +75,32 @@ export default function ProfilePage() {
     return null;
   }
 
-  const handleSaveSettings = () => {
-    // In a real app, this would call the API
-    toast.success("Settings saved successfully!");
+  const handleSaveSettings = async () => {
+    try {
+      await updateUserProfile({
+        level: settings.level,
+        dailyGoal: parseInt(settings.dailyGoal),
+        timezone: settings.timezone,
+      });
+      mutate();
+      toast.success(t("profile.settingsSaved"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    }
+  };
+
+  const handleSaveAvatar = async (config: AvatarConfig) => {
+    setIsSavingAvatar(true);
+    try {
+      await updateUserProfile({ avatarConfig: config });
+      mutate();
+      setIsAvatarDialogOpen(false);
+      toast.success(t("profile.avatarSaved"));
+    } catch (error) {
+      toast.error(t("common.error"));
+    } finally {
+      setIsSavingAvatar(false);
+    }
   };
 
   const formatStudyTime = (minutes: number) => {
@@ -76,26 +110,50 @@ export default function ProfilePage() {
     return `${hours}h ${mins}m`;
   };
 
-  const memberSince = new Date(session.user?.id ? Date.now() - 30 * 24 * 60 * 60 * 1000 : Date.now());
+  const memberSince = session.user?.id
+    ? new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+    : new Date();
+
+  const avatarConfig = profile?.avatarConfig as AvatarConfig | null;
 
   return (
     <Layout>
       <div className="max-w-2xl mx-auto space-y-8">
-        {/* Profile Header */}
+        {/* Profile Header with Avatar */}
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <Avatar className="h-20 w-20">
-                <AvatarImage src={session.user?.image || ""} alt={session.user?.name || ""} />
-                <AvatarFallback className="text-2xl">
-                  {session.user?.name?.charAt(0).toUpperCase() || "U"}
-                </AvatarFallback>
-              </Avatar>
+              <Dialog open={isAvatarDialogOpen} onOpenChange={setIsAvatarDialogOpen}>
+                <DialogTrigger asChild>
+                  <button className="relative group">
+                    <CustomAvatar config={avatarConfig} size={80} className="ring-2 ring-background" />
+                    <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Pencil className="w-6 h-6 text-white" />
+                    </div>
+                  </button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>{t("profile.editAvatar")}</DialogTitle>
+                  </DialogHeader>
+                  <AvatarEditor
+                    initialConfig={avatarConfig}
+                    onSave={handleSaveAvatar}
+                    onCancel={() => setIsAvatarDialogOpen(false)}
+                    isSaving={isSavingAvatar}
+                  />
+                </DialogContent>
+              </Dialog>
               <div>
                 <h1 className="text-2xl font-bold">{session.user?.name}</h1>
                 <p className="text-muted-foreground">{session.user?.email}</p>
                 <p className="text-sm text-muted-foreground">
-                  {t("profile.memberSince", { date: memberSince.toLocaleDateString(router.locale || "en-US", { month: "long", year: "numeric" }) })}
+                  {t("profile.memberSince", {
+                    date: memberSince.toLocaleDateString(router.locale || "en-US", {
+                      month: "long",
+                      year: "numeric",
+                    }),
+                  })}
                 </p>
               </div>
             </div>
@@ -175,7 +233,6 @@ export default function ProfilePage() {
         <Card>
           <CardHeader>
             <CardTitle>{t("profile.statistics.title")}</CardTitle>
-            <CardDescription>{t("profile.settings")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4">
@@ -184,7 +241,7 @@ export default function ProfilePage() {
                   <Languages className="h-5 w-5 text-blue-500" />
                   <span>{t("profile.statistics.totalWords")}</span>
                 </div>
-                <span className="font-semibold">{mockProfile.totalWordsLearned}</span>
+                <span className="font-semibold">{profile?.totalWordsLearned || 0}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between py-2">
@@ -193,7 +250,7 @@ export default function ProfilePage() {
                   <span>{t("profile.statistics.studyTime")}</span>
                 </div>
                 <span className="font-semibold">
-                  {formatStudyTime(mockProfile.totalStudyMinutes)}
+                  {formatStudyTime(profile?.totalStudyMinutes || 0)}
                 </span>
               </div>
               <Separator />
@@ -202,7 +259,9 @@ export default function ProfilePage() {
                   <Flame className="h-5 w-5 text-orange-500" />
                   <span>{t("profile.statistics.currentStreak")}</span>
                 </div>
-                <span className="font-semibold">{t("profile.statistics.days", { days: mockProfile.currentStreak })}</span>
+                <span className="font-semibold">
+                  {t("profile.statistics.days", { days: profile?.currentStreak || 0 })}
+                </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between py-2">
@@ -210,16 +269,8 @@ export default function ProfilePage() {
                   <Trophy className="h-5 w-5 text-yellow-500" />
                   <span>{t("profile.statistics.longestStreak")}</span>
                 </div>
-                <span className="font-semibold">{t("profile.statistics.days", { days: mockProfile.longestStreak })}</span>
-              </div>
-              <Separator />
-              <div className="flex items-center justify-between py-2">
-                <div className="flex items-center gap-3">
-                  <BookOpen className="h-5 w-5 text-purple-500" />
-                  <span>{t("profile.statistics.lessonsCompleted")}</span>
-                </div>
                 <span className="font-semibold">
-                  {mockProfile.lessonsCompleted} / {mockProfile.totalLessons}
+                  {t("profile.statistics.days", { days: profile?.longestStreak || 0 })}
                 </span>
               </div>
             </div>
