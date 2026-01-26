@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import TTSButton from "@/components/common/TTSButton";
 
 interface WordCardProps {
   word: string;
@@ -52,6 +53,7 @@ export default function WordCard({
                 />
               </button>
               <h3 className="text-lg font-bold">{word}</h3>
+              <TTSButton text={word} className="h-8 w-8" />
             </div>
             {reading && (
               <p className="text-sm text-muted-foreground">{reading}</p>

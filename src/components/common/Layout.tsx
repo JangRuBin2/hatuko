@@ -1,5 +1,6 @@
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/router";
 import {
   BookOpen,
@@ -54,8 +55,15 @@ export default function Layout({ children }: LayoutProps) {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           {/* Logo */}
-          <Link href="/dashboard" className="mr-6 flex items-center space-x-2">
-            <span className="text-xl font-bold text-primary">hatuko</span>
+          <Link href="/dashboard" className="mr-6 flex items-center gap-2">
+            <Image
+              src="/favicon.svg"
+              alt="Hatuko"
+              width={32}
+              height={32}
+              className="rounded-lg"
+            />
+            <span className="text-xl font-bold text-primary hidden sm:inline">hatuko</span>
           </Link>
 
           {/* Navigation */}

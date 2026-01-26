@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import TTSButton from "@/components/common/TTSButton";
 
 interface FlashCardProps {
   front: string;
@@ -43,7 +44,10 @@ export default function FlashCard({ front, back, hint, onFlip }: FlashCardProps)
           }}
         >
           <CardContent className="p-8 text-center">
-            <p className="text-3xl font-bold">{front}</p>
+            <div className="flex items-center justify-center gap-2">
+              <p className="text-3xl font-bold">{front}</p>
+              <TTSButton text={front} className="h-10 w-10" />
+            </div>
             {hint && !isFlipped && (
               <p className="mt-4 text-sm text-muted-foreground">Tap to flip</p>
             )}

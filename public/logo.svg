@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#gradient)"/>
+
+  <!-- Stylized ㅎ (hieut) character -->
+  <g fill="white">
+    <!-- Top circle of ㅎ -->
+    <circle cx="256" cy="150" r="45" stroke="white" stroke-width="24" fill="none"/>
+
+    <!-- Middle horizontal line -->
+    <rect x="140" y="228" width="232" height="24" rx="12"/>
+
+    <!-- Bottom part - curved like a smile/bowl -->
+    <path d="M150 310 Q150 400 256 400 Q362 400 362 310" stroke="white" stroke-width="24" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small decorative dots (like speech/learning bubbles) -->
+  <circle cx="400" cy="120" r="20" fill="white" opacity="0.6"/>
+  <circle cx="430" cy="170" r="12" fill="white" opacity="0.4"/>
+
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+</svg>

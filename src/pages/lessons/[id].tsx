@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, X, Clock } from "lucide-react";
 import Layout from "@/components/common/Layout";
 import { PageLoading } from "@/components/common/Loading";
+import TTSButton from "@/components/common/TTSButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -160,9 +161,10 @@ export default function LessonDetailPage() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {vocabulary.map((vocab) => (
                       <Card key={vocab.id} className="p-4">
-                        <p className="text-2xl font-bold text-center">
-                          {vocab.word}
-                        </p>
+                        <div className="flex items-center justify-center gap-2">
+                          <p className="text-2xl font-bold">{vocab.word}</p>
+                          <TTSButton text={vocab.word} />
+                        </div>
                         <p className="text-center text-sm text-muted-foreground">
                           {vocab.reading}
                         </p>
