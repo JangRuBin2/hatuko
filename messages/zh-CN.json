@@ -18,7 +18,13 @@
     "save": "保存",
     "search": "搜索",
     "submit": "提交",
-    "yes": "是"
+    "yes": "是",
+    "levels": {
+      "ADVANCED": "高级",
+      "BEGINNER": "入门",
+      "INTERMEDIATE": "中级"
+    },
+    "loadMore": "加载更多"
   },
   "dashboard": {
     "continueStudying": "继续学习",
@@ -202,12 +208,14 @@
     "quiz": {
       "check": "检查答案",
       "correct": "正确！",
+      "correctAnswer": "正确答案",
       "explanation": "解析",
       "finish": "结束测验",
       "incorrect": "错误",
       "nextQuestion": "下一题",
       "question": "第{current}题，共{total}题",
-      "title": "测验时间！"
+      "title": "测验时间！",
+      "typeAnswer": "输入您的答案..."
     },
     "status": {
       "COMPLETED": "已完成",
@@ -234,7 +242,10 @@
     "logout": "退出",
     "profile": "个人资料",
     "tutor": "AI导师",
-    "vocabulary": "词汇本"
+    "vocabulary": "词汇本",
+    "pricing": "价格",
+    "support": "支持",
+    "trending": "热门"
   },
   "profile": {
     "actions": {
@@ -260,7 +271,10 @@
       "title": "统计",
       "totalWords": "总学习单词"
     },
-    "title": "个人资料"
+    "title": "个人资料",
+    "avatarSaved": "头像已保存",
+    "editAvatar": "编辑头像",
+    "settingsSaved": "设置已保存"
   },
   "time": {
     "daysAgo": "{days}天前",
@@ -319,7 +333,11 @@
     },
     "selectScenario": "选择场景",
     "subtitle": "在不同场景中练习对话",
-    "title": "AI韩语导师"
+    "title": "AI韩语导师",
+    "comingSoon": {
+      "title": "即将推出",
+      "description": "AI导师功能正在开发中。我们正在努力为您带来更好的对话体验！"
+    }
   },
   "vocabulary": {
     "addForm": {
@@ -368,5 +386,182 @@
       "meaning": "含义",
       "reading": "发音"
     }
+  },
+  "key": "zh-CN",
+  "pricing": {
+    "currentPlan": "当前方案",
+    "faq": {
+      "cancelAnytime": {
+        "answer": "是的,您可以随时取消订阅。取消后,您可以继续使用到当前计费周期结束。",
+        "question": "我可以随时取消吗?"
+      },
+      "changePlan": {
+        "answer": "是的,您可以随时升级或降级您的方案。",
+        "question": "我可以更换方案吗?"
+      },
+      "refund": {
+        "answer": "我们提供7天无理由退款保证。如果您不满意,请联系支持团队。",
+        "question": "有退款政策吗?"
+      },
+      "title": "常见问题"
+    },
+    "features": {
+      "advancedStats": "详细统计",
+      "aiTutor": "AI导师",
+      "allLessons": "所有课程",
+      "basicLessons": "基础课程",
+      "customGoals": "自定义学习目标",
+      "flashcards": "闪卡系统",
+      "offlineAccess": "离线访问",
+      "prioritySupport": "优先支持",
+      "progressTracking": "进度追踪",
+      "unlimitedAiTutor": "无限AI导师对话",
+      "unlimitedFlashcards": "无限闪卡"
+    },
+    "getStarted": "开始使用",
+    "monthly": "月付",
+    "plans": {
+      "free": {
+        "description": "开始您的韩语学习之旅",
+        "name": "免费版",
+        "price": "0"
+      },
+      "premium": {
+        "description": "解锁完整学习体验",
+        "name": "高级版",
+        "price": "9.99"
+      },
+      "pro": {
+        "description": "专为认真学习者打造",
+        "name": "专业版",
+        "price": "19.99"
+      }
+    },
+    "subscribe": "订阅",
+    "subtitle": "选择适合您的方案",
+    "title": "价格方案",
+    "yearly": "年付",
+    "yearlyDiscount": "节省{percent}%"
+  },
+  "support": {
+    "contact": {
+      "description": "发送您的问题,我们会尽快回复",
+      "form": {
+        "categories": {
+          "ACCOUNT": "账户问题",
+          "BILLING": "账单问题",
+          "BUG_REPORT": "报告错误",
+          "CONTENT": "内容问题",
+          "FEATURE_REQUEST": "功能建议",
+          "OTHER": "其他"
+        },
+        "category": "类别",
+        "message": "消息",
+        "messagePlaceholder": "请详细描述您的问题...",
+        "subject": "主题",
+        "subjectPlaceholder": "简要描述您的问题",
+        "submit": "提交",
+        "success": "消息已发送!我们会尽快回复您。"
+      },
+      "title": "联系我们"
+    },
+    "discord": {
+      "button": "加入Discord",
+      "description": "与其他学习者交流,获得即时帮助",
+      "members": "1000+成员",
+      "title": "加入我们的Discord社区"
+    },
+    "faq": {
+      "categories": {
+        "account": "账户",
+        "billing": "账单",
+        "features": "功能",
+        "technical": "技术"
+      },
+      "questions": {
+        "cancelSubscription": {
+          "answer": "您可以在账户设置中取消订阅。取消后,您可以继续使用到当前计费周期结束。",
+          "question": "如何取消订阅?"
+        },
+        "changeEmail": {
+          "answer": "请前往个人资料设置页面更改您的邮箱地址。",
+          "question": "如何更改邮箱地址?"
+        },
+        "offlineAccess": {
+          "answer": "高级版和专业版用户可以下载课程离线学习。",
+          "question": "可以离线使用吗?"
+        },
+        "refund": {
+          "answer": "如果您在购买后7天内不满意,请联系我们的支持团队申请退款。",
+          "question": "如何申请退款?"
+        },
+        "resetPassword": {
+          "answer": "您可以在登录页面点击'忘记密码'来重置密码。我们会发送重置链接到您的邮箱。",
+          "question": "如何重置密码?"
+        },
+        "resetProgress": {
+          "answer": "您可以在设置中重置课程进度。请注意,此操作不可撤销。",
+          "question": "如何重置学习进度?"
+        }
+      },
+      "title": "常见问题"
+    },
+    "subtitle": "我们随时为您提供帮助",
+    "tabs": {
+      "contact": "联系我们",
+      "faq": "常见问题"
+    },
+    "tickets": {
+      "close": "关闭工单",
+      "delete": "删除工单",
+      "empty": "您还没有提交过工单",
+      "noResponse": "等待回复中...",
+      "response": "支持团队回复",
+      "status": {
+        "CLOSED": "已关闭",
+        "IN_PROGRESS": "处理中",
+        "OPEN": "待处理",
+        "RESOLVED": "已解决"
+      },
+      "title": "我的工单"
+    },
+    "title": "支持中心"
+  },
+  "trending": {
+    "card": {
+      "difficulty": "难度",
+      "duration": "{minutes}分钟",
+      "likes": "{count}个赞",
+      "save": "收藏",
+      "saved": "已收藏",
+      "study": "学习",
+      "views": "{count}次观看",
+      "watch": "观看"
+    },
+    "categories": {
+      "education": "教育",
+      "kdrama": "韩剧",
+      "kpop": "K-Pop",
+      "news": "新闻",
+      "variety": "综艺"
+    },
+    "empty": {
+      "description": "稍后再来查看新内容",
+      "title": "暂无热门内容"
+    },
+    "filters": {
+      "all": "全部时间",
+      "month": "本月",
+      "today": "今天",
+      "week": "本周"
+    },
+    "subtitle": "发现最受欢迎的韩语学习资源",
+    "tabs": {
+      "all": "全部",
+      "music": "音乐",
+      "news": "新闻",
+      "videos": "视频"
+    },
+    "title": "热门内容"
   }
 }

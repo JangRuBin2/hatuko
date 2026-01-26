@@ -373,6 +373,85 @@ export async function completeLesson(lessonId: string, score: number) {
   return res.json();
 }
 
+// Support Ticket Hook
+export interface SupportTicket {
+  id: string;
+  subject: string;
+  message: string;
+  category: "ACCOUNT" | "BILLING" | "BUG_REPORT" | "FEATURE_REQUEST" | "CONTENT" | "OTHER";
+  status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+  response: string | null;
+  respondedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SupportTicketsResponse {
+  tickets: SupportTicket[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
+export function useSupportTickets(
+  params?: { page?: number; status?: string },
+  config?: SWRConfiguration
+) {
+  const queryString = new URLSearchParams();
+  if (params?.page) queryString.set("page", params.page.toString());
+  if (params?.status) queryString.set("status", params.status);
+
+  const url = `/api/support${queryString.toString() ? `?${queryString}` : ""}`;
+
+  const { data, error, isLoading, mutate } = useSWR<SupportTicketsResponse>(
+    url,
+    fetcher,
+    config
+  );
+
+  return {
+    tickets: data?.tickets ?? [],
+    total: data?.total ?? 0,
+    page: data?.page ?? 1,
+    totalPages: data?.totalPages ?? 1,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+export async function createSupportTicket(data: {
+  subject: string;
+  message: string;
+  category: string;
+}) {
+  const res = await fetch("/api/support", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to create support ticket");
+  return res.json();
+}
+
+export async function closeSupportTicket(id: string) {
+  const res = await fetch(`/api/support/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "CLOSED" }),
+  });
+  if (!res.ok) throw new Error("Failed to close ticket");
+  return res.json();
+}
+
+export async function deleteSupportTicket(id: string) {
+  const res = await fetch(`/api/support/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Failed to delete ticket");
+  return res.json();
+}
+
 // Trending Hook
 export interface TrendingVideo {
   id: string;

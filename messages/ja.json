@@ -18,7 +18,14 @@
     "save": "保存",
     "search": "検索",
     "submit": "送信",
-    "yes": "はい"
+    "yes": "はい",
+    "levels": {
+      "ADVANCED": "上級",
+      "BEGINNER": "入門",
+      "ELEMENTARY": "初級",
+      "INTERMEDIATE": "中級"
+    },
+    "loadMore": "もっと見る"
   },
   "dashboard": {
     "continueStudying": "学習を続ける",
@@ -202,12 +209,14 @@
     "quiz": {
       "check": "答えを確認",
       "correct": "正解！",
+      "correctAnswer": "正解",
       "explanation": "解説",
       "finish": "クイズ終了",
       "incorrect": "不正解",
       "nextQuestion": "次の問題",
       "question": "問題 {current}/{total}",
-      "title": "クイズタイム！"
+      "title": "クイズタイム！",
+      "typeAnswer": "答えを入力してください..."
     },
     "status": {
       "COMPLETED": "完了",
@@ -234,7 +243,10 @@
     "logout": "ログアウト",
     "profile": "プロフィール",
     "tutor": "AIチューター",
-    "vocabulary": "単語帳"
+    "vocabulary": "単語帳",
+    "pricing": "料金プラン",
+    "support": "サポート",
+    "trending": "トレンド"
   },
   "profile": {
     "actions": {
@@ -260,7 +272,10 @@
       "title": "統計",
       "totalWords": "学習した総単語数"
     },
-    "title": "プロフィール"
+    "title": "プロフィール",
+    "avatarSaved": "アバターが保存されました！",
+    "editAvatar": "アバターを編集",
+    "settingsSaved": "設定が保存されました！"
   },
   "time": {
     "daysAgo": "{days}日前",
@@ -319,7 +334,11 @@
     },
     "selectScenario": "シナリオを選択",
     "subtitle": "様々なシナリオで会話を練習しよう",
-    "title": "AI韓国語チューター"
+    "title": "AI韓国語チューター",
+    "comingSoon": {
+      "title": "準備中",
+      "description": "AIチューター機能は現在開発中です。より良い会話体験をお届けするため、準備を進めています！"
+    }
   },
   "vocabulary": {
     "addForm": {
@@ -368,5 +387,188 @@
       "meaning": "意味",
       "reading": "読み方"
     }
+  },
+  "key": "ja",
+  "pricing": {
+    "comingSoon": "決済機能は近日公開！",
+    "compareTitle": "プラン比較",
+    "cta": {
+      "button": "プレミアムトライアルを始める",
+      "description": "Hatukoプレミアムで韓国語をマスターしている数千人の学習者に加わりましょう。",
+      "title": "韓国語学習を加速する準備はできましたか？"
+    },
+    "faq": {
+      "cancel": {
+        "answer": "はい、いつでも解約できます。請求期間の終了まで引き続きアクセスできます。",
+        "question": "いつでも解約できますか？"
+      },
+      "payment": {
+        "answer": "主要なクレジットカード、PayPal、お住まいの地域に応じた各種決済方法をご利用いただけます。",
+        "question": "どのような支払い方法が使えますか？"
+      },
+      "refund": {
+        "answer": "はい、ご満足いただけない場合は7日間の返金保証がございます。",
+        "question": "返金ポリシーはありますか？"
+      },
+      "title": "よくある質問",
+      "upgrade": {
+        "answer": "もちろんです！いつでもアップグレードまたはダウングレードできます。変更は次の請求サイクルから適用されます。",
+        "question": "後からプランを変更できますか？"
+      }
+    },
+    "feature": "機能",
+    "features": {
+      "advancedStats": "詳細統計",
+      "aiTutor": "AIチューターメッセージ",
+      "customScenarios": "カスタムAIシナリオ",
+      "flashcardDecks": "フラッシュカードデッキ",
+      "lessons": "レベルごとのレッスン数",
+      "prioritySupport": "優先サポート",
+      "pronunciation": "発音音声",
+      "topikCourses": "TOPIK対策コース",
+      "tutorSessions": "1:1チューターセッション",
+      "vocabularyWords": "単語数"
+    },
+    "free": "無料",
+    "getStarted": "始める",
+    "month": "月",
+    "mostPopular": "人気No.1",
+    "orYearly": "または年額${price}（37%お得）",
+    "perDay": "/日",
+    "perLevel": "/レベル",
+    "perMonth": "/月",
+    "plans": {
+      "free": {
+        "description": "始めるのに最適",
+        "name": "無料"
+      },
+      "premium": {
+        "description": "本格的な学習者向け",
+        "name": "プレミアム"
+      },
+      "pro": {
+        "description": "最大限の学習パワー",
+        "name": "プロ"
+      }
+    },
+    "subscribe": "購読する",
+    "subtitle": "無料で始めて、成長に合わせてアップグレード。いつでも解約可能。",
+    "title": "プランを選択",
+    "unlimited": "無制限"
+  },
+  "support": {
+    "contact": {
+      "categories": {
+        "ACCOUNT": "アカウントの問題",
+        "BILLING": "請求＆購読",
+        "BUG_REPORT": "バグ報告",
+        "CONTENT": "コンテンツフィードバック",
+        "FEATURE_REQUEST": "機能リクエスト",
+        "OTHER": "その他"
+      },
+      "description": "お探しの情報が見つかりませんか？メッセージをお送りください。24〜48時間以内に返信いたします。",
+      "form": {
+        "category": "カテゴリ",
+        "categoryPlaceholder": "カテゴリを選択",
+        "error": "チケットの送信に失敗しました。もう一度お試しください。",
+        "message": "メッセージ",
+        "messagePlaceholder": "問題を詳しく説明してください...",
+        "subject": "件名",
+        "subjectPlaceholder": "問題の簡単な説明",
+        "submit": "チケットを送信",
+        "success": "チケットが送信されました。24〜48時間以内に返信いたします。"
+      },
+      "title": "お問い合わせ"
+    },
+    "discord": {
+      "button": "Discordに参加",
+      "description": "Discordでコミュニティやスタッフから素早いサポートを受けましょう。ヒントを共有したり、質問したり、他の学習者とつながりましょう！",
+      "members": "1,000人以上のメンバー",
+      "title": "コミュニティに参加"
+    },
+    "faq": {
+      "categories": {
+        "account": "アカウント＆プロフィール",
+        "learning": "学習＆進捗",
+        "subscription": "購読＆請求",
+        "technical": "技術的な問題"
+      },
+      "items": {
+        "audioNotWorking": {
+          "answer": "デバイスの音量がオンで、ブラウザがオーディオ再生を許可していることを確認してください。ページを更新してみてください。",
+          "question": "発音音声が機能しません"
+        },
+        "cancelSubscription": {
+          "answer": "プロフィール > 購読で「購読を管理」をクリックしてください。いつでも解約でき、請求期間の終了まで引き続きアクセスできます。",
+          "question": "購読を解約するには？"
+        },
+        "changeEmail": {
+          "answer": "メールはGoogleアカウントにリンクされています。別のメールを使用するには、ログアウトして別のGoogleアカウントでログインしてください。",
+          "question": "メールアドレスを変更できますか？"
+        },
+        "notLoading": {
+          "answer": "ページを更新するか、ブラウザのキャッシュをクリアするか、別のブラウザを使用してみてください。問題が解決しない場合は、サポートにお問い合わせください。",
+          "question": "アプリが正しく読み込まれません"
+        },
+        "offlineAccess": {
+          "answer": "現在、Hatukoにはインターネット接続が必要です。オフラインモードは将来のアップデートで予定しています。",
+          "question": "オフラインでHatukoを使用できますか？"
+        },
+        "refund": {
+          "answer": "新規購読者には7日間の返金保証を提供しています。購入後7日以内にサポートにご連絡いただければ全額返金いたします。",
+          "question": "返金ポリシーは？"
+        },
+        "resetProgress": {
+          "answer": "プロフィール > 設定で「進捗をリセット」オプションを探してください。この操作は元に戻せません。",
+          "question": "学習進捗をリセットするには？"
+        },
+        "streakLost": {
+          "answer": "残念ながら、途切れた連続学習記録は復元できません。毎日練習して新しい記録を作りましょう！",
+          "question": "連続学習記録が途切れました。復元できますか？"
+        }
+      },
+      "title": "よくある質問"
+    },
+    "subtitle": "学習の旅をサポートします",
+    "tabs": {
+      "contact": "お問い合わせ",
+      "faq": "よくある質問"
+    },
+    "tickets": {
+      "close": "チケットを閉じる",
+      "closedSuccess": "チケットが閉じられました",
+      "delete": "削除",
+      "deletedSuccess": "チケットが削除されました",
+      "empty": "まだチケットを送信していません。",
+      "response": "回答",
+      "status": {
+        "CLOSED": "終了",
+        "IN_PROGRESS": "処理中",
+        "OPEN": "受付済み",
+        "RESOLVED": "回答済み"
+      },
+      "title": "マイチケット",
+      "viewDetails": "詳細を見る"
+    },
+    "title": "サポートセンター"
+  },
+  "trending": {
+    "categories": {
+      "CULTURE": "文化",
+      "DRAMA": "ドラマ",
+      "FOOD": "グルメ",
+      "KPOP": "K-POP",
+      "MEME": "ミーム",
+      "NEWS": "ニュース",
+      "OTHER": "その他",
+      "SLANG": "スラング",
+      "SPORTS": "スポーツ",
+      "VARIETY": "バラエティ"
+    },
+    "empty": "トレンド動画がありません。",
+    "filterCategory": "カテゴリで絞り込む",
+    "subtitle": "今話題のコンテンツで韓国語を学ぼう",
+    "title": "韓国で話題",
+    "videos": "本の動画"
   }
 }

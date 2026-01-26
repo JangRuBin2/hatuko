@@ -9,7 +9,6 @@
     "error": "An error occurred",
     "filter": "Filter",
     "loading": "Loading...",
-    "loadMore": "Load More",
     "next": "Next",
     "no": "No",
     "none": "None",
@@ -21,11 +20,12 @@
     "submit": "Submit",
     "yes": "Yes",
     "levels": {
+      "ADVANCED": "Advanced",
       "BEGINNER": "Beginner",
       "ELEMENTARY": "Elementary",
-      "INTERMEDIATE": "Intermediate",
-      "ADVANCED": "Advanced"
-    }
+      "INTERMEDIATE": "Intermediate"
+    },
+    "loadMore": "Load More"
   },
   "dashboard": {
     "continueStudying": "Continue Studying",
@@ -209,12 +209,14 @@
     "quiz": {
       "check": "Check Answer",
       "correct": "Correct!",
+      "correctAnswer": "Correct answer",
       "explanation": "Explanation",
       "finish": "Finish Quiz",
       "incorrect": "Incorrect",
       "nextQuestion": "Next Question",
       "question": "Question {current} of {total}",
-      "title": "Quiz Time!"
+      "title": "Quiz Time!",
+      "typeAnswer": "Type your answer..."
     },
     "status": {
       "COMPLETED": "Completed",
@@ -239,87 +241,18 @@
     "lessons": "Lessons",
     "login": "Login",
     "logout": "Logout",
-    "pricing": "Pricing",
     "profile": "Profile",
-    "trending": "Trending",
     "tutor": "AI Tutor",
-    "vocabulary": "Vocabulary"
-  },
-  "pricing": {
-    "title": "Choose Your Plan",
-    "subtitle": "Start free and upgrade as you grow. Cancel anytime.",
-    "mostPopular": "Most Popular",
-    "free": "Free",
-    "month": "month",
-    "unlimited": "Unlimited",
-    "perDay": "/day",
-    "perMonth": "/month",
-    "perLevel": "/level",
-    "orYearly": "or ${price}/year (save 37%)",
-    "getStarted": "Get Started",
-    "subscribe": "Subscribe",
-    "comingSoon": "Payment coming soon!",
-    "compareTitle": "Compare Plans",
-    "feature": "Feature",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "description": "Perfect for getting started"
-      },
-      "premium": {
-        "name": "Premium",
-        "description": "For serious learners"
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Maximum learning power"
-      }
-    },
-    "features": {
-      "lessons": "Lessons per level",
-      "flashcardDecks": "Flashcard decks",
-      "vocabularyWords": "Vocabulary words",
-      "aiTutor": "AI Tutor messages",
-      "pronunciation": "Pronunciation audio",
-      "topikCourses": "TOPIK prep courses",
-      "advancedStats": "Advanced statistics",
-      "customScenarios": "Custom AI scenarios",
-      "prioritySupport": "Priority support",
-      "tutorSessions": "1:1 Tutor sessions"
-    },
-    "faq": {
-      "title": "Frequently Asked Questions",
-      "cancel": {
-        "question": "Can I cancel anytime?",
-        "answer": "Yes, you can cancel your subscription at any time. You'll continue to have access until the end of your billing period."
-      },
-      "payment": {
-        "question": "What payment methods do you accept?",
-        "answer": "We accept all major credit cards, PayPal, and various local payment methods depending on your region."
-      },
-      "refund": {
-        "question": "Is there a refund policy?",
-        "answer": "Yes, we offer a 7-day money-back guarantee if you're not satisfied with your subscription."
-      },
-      "upgrade": {
-        "question": "Can I switch plans later?",
-        "answer": "Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect on your next billing cycle."
-      }
-    },
-    "cta": {
-      "title": "Ready to accelerate your Korean learning?",
-      "description": "Join thousands of learners who are mastering Korean with Hatuko Premium.",
-      "button": "Start Premium Trial"
-    }
+    "vocabulary": "Vocabulary",
+    "pricing": "Pricing",
+    "support": "Support",
+    "trending": "Trending"
   },
   "profile": {
     "actions": {
       "saveSettings": "Save Settings",
       "signOut": "Sign Out"
     },
-    "editAvatar": "Edit Avatar",
-    "avatarSaved": "Avatar saved successfully!",
-    "settingsSaved": "Settings saved successfully!",
     "learningSettings": {
       "dailyGoal": "Daily Goal",
       "dailyGoalWords": "{count} words per day",
@@ -339,7 +272,10 @@
       "title": "Statistics",
       "totalWords": "Total Words Learned"
     },
-    "title": "Profile"
+    "title": "Profile",
+    "avatarSaved": "Avatar saved successfully!",
+    "editAvatar": "Edit Avatar",
+    "settingsSaved": "Settings saved successfully!"
   },
   "time": {
     "daysAgo": "{days}d ago",
@@ -398,7 +334,11 @@
     },
     "selectScenario": "Select a scenario",
     "subtitle": "Practice conversations in different scenarios",
-    "title": "AI Korean Tutor"
+    "title": "AI Korean Tutor",
+    "comingSoon": {
+      "title": "Coming Soon",
+      "description": "AI Tutor feature is currently under development. We're working hard to bring you an amazing conversation experience!"
+    }
   },
   "vocabulary": {
     "addForm": {
@@ -448,23 +388,187 @@
       "reading": "Reading"
     }
   },
+  "key": "en",
+  "pricing": {
+    "comingSoon": "Payment coming soon!",
+    "compareTitle": "Compare Plans",
+    "cta": {
+      "button": "Start Premium Trial",
+      "description": "Join thousands of learners who are mastering Korean with Hatuko Premium.",
+      "title": "Ready to accelerate your Korean learning?"
+    },
+    "faq": {
+      "cancel": {
+        "answer": "Yes, you can cancel your subscription at any time. You'll continue to have access until the end of your billing period.",
+        "question": "Can I cancel anytime?"
+      },
+      "payment": {
+        "answer": "We accept all major credit cards, PayPal, and various local payment methods depending on your region.",
+        "question": "What payment methods do you accept?"
+      },
+      "refund": {
+        "answer": "Yes, we offer a 7-day money-back guarantee if you're not satisfied with your subscription.",
+        "question": "Is there a refund policy?"
+      },
+      "title": "Frequently Asked Questions",
+      "upgrade": {
+        "answer": "Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect on your next billing cycle.",
+        "question": "Can I switch plans later?"
+      }
+    },
+    "feature": "Feature",
+    "features": {
+      "advancedStats": "Advanced statistics",
+      "aiTutor": "AI Tutor messages",
+      "customScenarios": "Custom AI scenarios",
+      "flashcardDecks": "Flashcard decks",
+      "lessons": "Lessons per level",
+      "prioritySupport": "Priority support",
+      "pronunciation": "Pronunciation audio",
+      "topikCourses": "TOPIK prep courses",
+      "tutorSessions": "1:1 Tutor sessions",
+      "vocabularyWords": "Vocabulary words"
+    },
+    "free": "Free",
+    "getStarted": "Get Started",
+    "month": "month",
+    "mostPopular": "Most Popular",
+    "orYearly": "or ${price}/year (save 37%)",
+    "perDay": "/day",
+    "perLevel": "/level",
+    "perMonth": "/month",
+    "plans": {
+      "free": {
+        "description": "Perfect for getting started",
+        "name": "Free"
+      },
+      "premium": {
+        "description": "For serious learners",
+        "name": "Premium"
+      },
+      "pro": {
+        "description": "Maximum learning power",
+        "name": "Pro"
+      }
+    },
+    "subscribe": "Subscribe",
+    "subtitle": "Start free and upgrade as you grow. Cancel anytime.",
+    "title": "Choose Your Plan",
+    "unlimited": "Unlimited"
+  },
+  "support": {
+    "contact": {
+      "categories": {
+        "ACCOUNT": "Account Issues",
+        "BILLING": "Billing & Subscription",
+        "BUG_REPORT": "Bug Report",
+        "CONTENT": "Content Feedback",
+        "FEATURE_REQUEST": "Feature Request",
+        "OTHER": "Other"
+      },
+      "description": "Can't find what you're looking for? Send us a message and we'll get back to you within 24-48 hours.",
+      "form": {
+        "category": "Category",
+        "categoryPlaceholder": "Select a category",
+        "error": "Failed to submit ticket. Please try again.",
+        "message": "Message",
+        "messagePlaceholder": "Describe your issue in detail...",
+        "subject": "Subject",
+        "subjectPlaceholder": "Brief description of your issue",
+        "submit": "Submit Ticket",
+        "success": "Your ticket has been submitted. We'll respond within 24-48 hours."
+      },
+      "title": "Contact Us"
+    },
+    "discord": {
+      "button": "Join Discord",
+      "description": "Get quick help from our community and staff on Discord. Share tips, ask questions, and connect with other learners!",
+      "members": "1,000+ members",
+      "title": "Join Our Community"
+    },
+    "faq": {
+      "categories": {
+        "account": "Account & Profile",
+        "learning": "Learning & Progress",
+        "subscription": "Subscription & Billing",
+        "technical": "Technical Issues"
+      },
+      "items": {
+        "audioNotWorking": {
+          "answer": "Make sure your device volume is on and your browser allows audio playback. Try refreshing the page.",
+          "question": "Audio pronunciation is not working"
+        },
+        "cancelSubscription": {
+          "answer": "Go to Profile > Subscription and click 'Manage Subscription'. You can cancel anytime and keep access until the end of your billing period.",
+          "question": "How do I cancel my subscription?"
+        },
+        "changeEmail": {
+          "answer": "Your email is linked to your Google account. To use a different email, sign out and sign in with a different Google account.",
+          "question": "Can I change my email address?"
+        },
+        "notLoading": {
+          "answer": "Try refreshing the page, clearing your browser cache, or using a different browser. If the issue persists, contact support.",
+          "question": "The app is not loading properly"
+        },
+        "offlineAccess": {
+          "answer": "Currently, Hatuko requires an internet connection. Offline mode is planned for future updates.",
+          "question": "Can I use Hatuko offline?"
+        },
+        "refund": {
+          "answer": "We offer a 7-day money-back guarantee for new subscribers. Contact support within 7 days of purchase for a full refund.",
+          "question": "What is your refund policy?"
+        },
+        "resetProgress": {
+          "answer": "Go to Profile > Settings and look for the 'Reset Progress' option. Note that this action cannot be undone.",
+          "question": "How do I reset my learning progress?"
+        },
+        "streakLost": {
+          "answer": "Unfortunately, streaks cannot be restored once broken. Keep practicing daily to build a new streak!",
+          "question": "I lost my streak, can it be restored?"
+        }
+      },
+      "title": "Frequently Asked Questions"
+    },
+    "subtitle": "Get help with your learning journey",
+    "tabs": {
+      "contact": "Contact Us",
+      "faq": "FAQ"
+    },
+    "tickets": {
+      "close": "Close Ticket",
+      "closedSuccess": "Ticket closed successfully",
+      "delete": "Delete",
+      "deletedSuccess": "Ticket deleted successfully",
+      "empty": "You haven't submitted any tickets yet.",
+      "response": "Response",
+      "status": {
+        "CLOSED": "Closed",
+        "IN_PROGRESS": "In Progress",
+        "OPEN": "Open",
+        "RESOLVED": "Resolved"
+      },
+      "title": "My Tickets",
+      "viewDetails": "View Details"
+    },
+    "title": "Support Center"
+  },
   "trending": {
-    "title": "Trending in Korea",
-    "subtitle": "Learn Korean through what's hot right now",
-    "filterCategory": "Filter by category",
-    "empty": "No trending videos available.",
-    "videos": "videos",
     "categories": {
-      "KPOP": "K-Pop",
-      "DRAMA": "Drama",
-      "VARIETY": "Variety",
-      "NEWS": "News",
-      "MEME": "Meme",
-      "SLANG": "Slang",
-      "FOOD": "Food",
       "CULTURE": "Culture",
+      "DRAMA": "Drama",
+      "FOOD": "Food",
+      "KPOP": "K-Pop",
+      "MEME": "Meme",
+      "NEWS": "News",
+      "OTHER": "Other",
+      "SLANG": "Slang",
       "SPORTS": "Sports",
-      "OTHER": "Other"
-    }
+      "VARIETY": "Variety"
+    },
+    "empty": "No trending videos available.",
+    "filterCategory": "Filter by category",
+    "subtitle": "Learn Korean through what's hot right now",
+    "title": "Trending in Korea",
+    "videos": "videos"
   }
 }

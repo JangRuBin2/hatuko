@@ -2,7 +2,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Clock } from "lucide-react";
+import { ArrowLeft, Check, X, Clock } from "lucide-react";
 import Layout from "@/components/common/Layout";
 import { PageLoading } from "@/components/common/Loading";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { GetStaticPropsContext, GetStaticPaths } from "next";
 import { getI18nProps, locales } from "@/lib/i18n";
@@ -69,7 +70,13 @@ export default function LessonDetailPage() {
   const calculateScore = () => {
     let correct = 0;
     quizzes.forEach((q) => {
-      if (quizAnswers[q.id] === q.answer) {
+      const userAnswer = quizAnswers[q.id] ?? "";
+      const correctAnswer = q.answer ?? "";
+      // Case-insensitive comparison for FILL_BLANK, exact match for others
+      const isCorrect = q.questionType === "FILL_BLANK"
+        ? userAnswer.toLowerCase().trim() === correctAnswer.toLowerCase().trim()
+        : userAnswer === correctAnswer;
+      if (isCorrect) {
         correct++;
       }
     });
@@ -197,43 +204,94 @@ export default function LessonDetailPage() {
                 <CardTitle>{t("lessons.detail.quizTime")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                {quizzes.map((question, index) => (
-                  <div key={question.id} className="space-y-3">
-                    <p className="font-medium">
-                      {index + 1}. {question.question}
-                    </p>
-                    <RadioGroup
-                      value={quizAnswers[question.id]}
-                      onValueChange={(value) =>
-                        setQuizAnswers({ ...quizAnswers, [question.id]: value })
-                      }
-                      disabled={quizSubmitted}
-                    >
-                      {(question.options ?? []).map((option) => (
-                        <div key={option} className="flex items-center space-x-2">
-                          <RadioGroupItem value={option} id={`${question.id}-${option}`} />
-                          <Label
-                            htmlFor={`${question.id}-${option}`}
+                {quizzes.map((question, index) => {
+                  const userAnswer = quizAnswers[question.id] ?? "";
+                  const isCorrect = userAnswer.toLowerCase() === question.answer?.toLowerCase();
+
+                  // Render based on question type
+                  if (question.questionType === "FILL_BLANK") {
+                    return (
+                      <div key={question.id} className="space-y-3">
+                        <p className="font-medium">
+                          {index + 1}. {question.question}
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Input
+                            value={userAnswer}
+                            onChange={(e) =>
+                              setQuizAnswers((prev) => ({ ...prev, [question.id]: e.target.value }))
+                            }
+                            disabled={quizSubmitted}
+                            placeholder={t("lessons.quiz.typeAnswer")}
                             className={
                               quizSubmitted
-                                ? option === question.answer
-                                  ? "text-green-600"
-                                  : quizAnswers[question.id] === option
-                                  ? "text-red-600"
-                                  : ""
+                                ? isCorrect
+                                  ? "border-green-500 bg-green-50"
+                                  : "border-red-500 bg-red-50"
                                 : ""
                             }
-                          >
-                            {option}
-                            {quizSubmitted && option === question.answer && (
-                              <Check className="inline ml-2 h-4 w-4 text-green-600" />
-                            )}
-                          </Label>
+                          />
+                          {quizSubmitted && (
+                            isCorrect
+                              ? <Check className="h-5 w-5 text-green-600" />
+                              : <X className="h-5 w-5 text-red-600" />
+                          )}
                         </div>
-                      ))}
-                    </RadioGroup>
-                  </div>
-                ))}
+                        {quizSubmitted && !isCorrect && (
+                          <p className="text-sm text-green-600">
+                            {t("lessons.quiz.correctAnswer")}: {question.answer}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  // For TRUE_FALSE and MULTIPLE_CHOICE questions
+                  const options =
+                    question.questionType === "TRUE_FALSE"
+                      ? ["true", "false"]
+                      : (question.options ?? []);
+
+                  return (
+                    <div key={question.id} className="space-y-3">
+                      <p className="font-medium">
+                        {index + 1}. {question.question}
+                      </p>
+                      <RadioGroup
+                        value={userAnswer}
+                        onValueChange={(value) =>
+                          setQuizAnswers((prev) => ({ ...prev, [question.id]: value }))
+                        }
+                        disabled={quizSubmitted}
+                      >
+                        {options.map((option) => (
+                          <div key={option} className="flex items-center space-x-2">
+                            <RadioGroupItem value={option} id={`${question.id}-${option}`} />
+                            <Label
+                              htmlFor={`${question.id}-${option}`}
+                              className={
+                                quizSubmitted
+                                  ? option === question.answer
+                                    ? "text-green-600"
+                                    : userAnswer === option
+                                    ? "text-red-600"
+                                    : ""
+                                  : ""
+                              }
+                            >
+                              {question.questionType === "TRUE_FALSE"
+                                ? option === "true" ? "True" : "False"
+                                : option}
+                              {quizSubmitted && option === question.answer && (
+                                <Check className="inline ml-2 h-4 w-4 text-green-600" />
+                              )}
+                            </Label>
+                          </div>
+                        ))}
+                      </RadioGroup>
+                    </div>
+                  );
+                })}
 
                 {quizSubmitted && (
                   <div className="p-4 bg-muted rounded-lg text-center">
@@ -265,7 +323,12 @@ export default function LessonDetailPage() {
               {!quizSubmitted ? (
                 <Button
                   onClick={handleQuizSubmit}
-                  disabled={Object.keys(quizAnswers).length < quizzes.length}
+                  disabled={
+                    quizzes.some((q) => {
+                      const answer = quizAnswers[q.id];
+                      return !answer || (typeof answer === "string" && answer.trim() === "");
+                    })
+                  }
                 >
                   {t("lessons.detail.submitQuiz")}
                 </Button>

@@ -18,7 +18,14 @@
     "save": "儲存",
     "search": "搜尋",
     "submit": "提交",
-    "yes": "是"
+    "yes": "是",
+    "levels": {
+      "ADVANCED": "高級",
+      "BEGINNER": "入門",
+      "ELEMENTARY": "初級",
+      "INTERMEDIATE": "中級"
+    },
+    "loadMore": "載入更多"
   },
   "dashboard": {
     "continueStudying": "繼續學習",
@@ -202,12 +209,14 @@
     "quiz": {
       "check": "檢查答案",
       "correct": "正確！",
+      "correctAnswer": "正確答案",
       "explanation": "解析",
       "finish": "結束測驗",
       "incorrect": "錯誤",
       "nextQuestion": "下一題",
       "question": "第{current}題，共{total}題",
-      "title": "測驗時間！"
+      "title": "測驗時間！",
+      "typeAnswer": "輸入您的答案..."
     },
     "status": {
       "COMPLETED": "已完成",
@@ -234,7 +243,10 @@
     "logout": "登出",
     "profile": "個人資料",
     "tutor": "AI導師",
-    "vocabulary": "詞彙本"
+    "vocabulary": "詞彙本",
+    "pricing": "定價",
+    "support": "支援",
+    "trending": "熱門"
   },
   "profile": {
     "actions": {
@@ -260,7 +272,10 @@
       "title": "統計",
       "totalWords": "總學習單詞"
     },
-    "title": "個人資料"
+    "title": "個人資料",
+    "avatarSaved": "頭像儲存成功！",
+    "editAvatar": "編輯頭像",
+    "settingsSaved": "設定儲存成功！"
   },
   "time": {
     "daysAgo": "{days}天前",
@@ -319,7 +334,11 @@
     },
     "selectScenario": "選擇場景",
     "subtitle": "在不同場景中練習對話",
-    "title": "AI韓語導師"
+    "title": "AI韓語導師",
+    "comingSoon": {
+      "title": "即將推出",
+      "description": "AI導師功能正在開發中。我們正在努力為您帶來更好的對話體驗！"
+    }
   },
   "vocabulary": {
     "addForm": {
@@ -368,5 +387,188 @@
       "meaning": "含義",
       "reading": "發音"
     }
+  },
+  "key": "zh-TW",
+  "pricing": {
+    "comingSoon": "付款功能即將推出！",
+    "compareTitle": "方案比較",
+    "cta": {
+      "button": "開始高級版試用",
+      "description": "加入數千名使用Hatuko高級版掌握韓語的學習者。",
+      "title": "準備好加速您的韓語學習了嗎？"
+    },
+    "faq": {
+      "cancel": {
+        "answer": "是的，您可以隨時取消訂閱。在計費週期結束前，您仍可繼續存取。",
+        "question": "可以隨時取消嗎？"
+      },
+      "payment": {
+        "answer": "我們接受所有主流信用卡、PayPal以及您所在地區的各種本地付款方式。",
+        "question": "接受哪些付款方式？"
+      },
+      "refund": {
+        "answer": "是的，如果您不滿意，我們提供7天退款保證。",
+        "question": "有退款政策嗎？"
+      },
+      "title": "常見問題",
+      "upgrade": {
+        "answer": "當然！您可以隨時升級或降級方案。變更將在下一個計費週期生效。",
+        "question": "之後可以更換方案嗎？"
+      }
+    },
+    "feature": "功能",
+    "features": {
+      "advancedStats": "進階統計",
+      "aiTutor": "AI導師訊息",
+      "customScenarios": "自訂AI場景",
+      "flashcardDecks": "閃卡套組",
+      "lessons": "每級課程數",
+      "prioritySupport": "優先支援",
+      "pronunciation": "發音音訊",
+      "topikCourses": "TOPIK備考課程",
+      "tutorSessions": "1對1導師課程",
+      "vocabularyWords": "詞彙量"
+    },
+    "free": "免費",
+    "getStarted": "開始使用",
+    "month": "月",
+    "mostPopular": "最受歡迎",
+    "orYearly": "或年付${price}（省37%）",
+    "perDay": "/天",
+    "perLevel": "/級別",
+    "perMonth": "/月",
+    "plans": {
+      "free": {
+        "description": "入門的完美選擇",
+        "name": "免費版"
+      },
+      "premium": {
+        "description": "適合認真的學習者",
+        "name": "高級版"
+      },
+      "pro": {
+        "description": "最大學習能力",
+        "name": "專業版"
+      }
+    },
+    "subscribe": "訂閱",
+    "subtitle": "免費開始，隨著成長升級。隨時取消。",
+    "title": "選擇您的方案",
+    "unlimited": "無限制"
+  },
+  "support": {
+    "contact": {
+      "categories": {
+        "ACCOUNT": "帳戶問題",
+        "BILLING": "帳單與訂閱",
+        "BUG_REPORT": "問題回報",
+        "CONTENT": "內容回饋",
+        "FEATURE_REQUEST": "功能建議",
+        "OTHER": "其他"
+      },
+      "description": "找不到您需要的資訊？給我們留言，我們將在24-48小時內回覆。",
+      "form": {
+        "category": "類別",
+        "categoryPlaceholder": "選擇類別",
+        "error": "提交工單失敗，請重試。",
+        "message": "訊息",
+        "messagePlaceholder": "詳細描述您的問題...",
+        "subject": "主旨",
+        "subjectPlaceholder": "簡要描述您的問題",
+        "submit": "提交工單",
+        "success": "您的工單已提交。我們將在24-48小時內回覆。"
+      },
+      "title": "聯絡我們"
+    },
+    "discord": {
+      "button": "加入Discord",
+      "description": "在Discord上獲得社群和工作人員的快速幫助。分享技巧、提問，並與其他學習者交流！",
+      "members": "1,000+成員",
+      "title": "加入我們的社群"
+    },
+    "faq": {
+      "categories": {
+        "account": "帳戶與資料",
+        "learning": "學習與進度",
+        "subscription": "訂閱與帳單",
+        "technical": "技術問題"
+      },
+      "items": {
+        "audioNotWorking": {
+          "answer": "請確保裝置音量已開啟，並且瀏覽器允許音訊播放。嘗試重新整理頁面。",
+          "question": "發音音訊無法播放"
+        },
+        "cancelSubscription": {
+          "answer": "前往個人資料 > 訂閱，點擊「管理訂閱」。您可以隨時取消，並在計費週期結束前繼續使用。",
+          "question": "如何取消訂閱？"
+        },
+        "changeEmail": {
+          "answer": "您的電子郵件與Google帳戶連結。要使用其他電子郵件，請登出並使用其他Google帳戶登入。",
+          "question": "可以更改電子郵件地址嗎？"
+        },
+        "notLoading": {
+          "answer": "嘗試重新整理頁面、清除瀏覽器快取或使用其他瀏覽器。如果問題持續，請聯繫客服。",
+          "question": "應用程式無法正常載入"
+        },
+        "offlineAccess": {
+          "answer": "目前Hatuko需要網路連線。離線模式計劃在未來更新中推出。",
+          "question": "可以離線使用Hatuko嗎？"
+        },
+        "refund": {
+          "answer": "我們為新訂閱用戶提供7天退款保證。購買後7日內聯繫客服可獲全額退款。",
+          "question": "退款政策是什麼？"
+        },
+        "resetProgress": {
+          "answer": "前往個人資料 > 設定，找到「重設進度」選項。請注意，此操作無法復原。",
+          "question": "如何重設學習進度？"
+        },
+        "streakLost": {
+          "answer": "很遺憾，連續學習紀錄一旦中斷就無法恢復。請每天堅持學習，創建新的紀錄！",
+          "question": "我的連續學習紀錄中斷了，可以恢復嗎？"
+        }
+      },
+      "title": "常見問題"
+    },
+    "subtitle": "在學習旅程中獲得幫助",
+    "tabs": {
+      "contact": "聯絡我們",
+      "faq": "常見問題"
+    },
+    "tickets": {
+      "close": "關閉工單",
+      "closedSuccess": "工單已關閉",
+      "delete": "刪除",
+      "deletedSuccess": "工單已刪除",
+      "empty": "您還沒有提交過工單。",
+      "response": "回覆",
+      "status": {
+        "CLOSED": "已關閉",
+        "IN_PROGRESS": "處理中",
+        "OPEN": "待處理",
+        "RESOLVED": "已回覆"
+      },
+      "title": "我的工單",
+      "viewDetails": "查看詳情"
+    },
+    "title": "支援中心"
+  },
+  "trending": {
+    "categories": {
+      "CULTURE": "文化",
+      "DRAMA": "韓劇",
+      "FOOD": "美食",
+      "KPOP": "K-POP",
+      "MEME": "迷因",
+      "NEWS": "新聞",
+      "OTHER": "其他",
+      "SLANG": "俚語",
+      "SPORTS": "體育",
+      "VARIETY": "綜藝"
+    },
+    "empty": "暫無熱門影片。",
+    "filterCategory": "按類別篩選",
+    "subtitle": "透過當前熱門內容學韓語",
+    "title": "韓國熱門",
+    "videos": "部影片"
   }
 }

@@ -1,5 +1,6 @@
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { Check, X, Sparkles, Zap, Crown } from "lucide-react";
 import Layout from "@/components/common/Layout";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,14 @@ export default function PricingPage() {
   const router = useRouter();
   const t = useTranslations("pricing");
   const tCommon = useTranslations("common");
+
+  // Temporarily disabled - redirect to dashboard
+  useEffect(() => {
+    router.replace("/dashboard");
+  }, [router]);
+
+  // Return null while redirecting
+  return null;
 
   const handleSelectPlan = (planId: string) => {
     if (!session) {

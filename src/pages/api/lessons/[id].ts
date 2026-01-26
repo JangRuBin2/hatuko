@@ -45,6 +45,7 @@ async function handleGet(
               question: true,
               questionType: true,
               options: true,
+              answer: true,
               points: true,
               order: true,
             },

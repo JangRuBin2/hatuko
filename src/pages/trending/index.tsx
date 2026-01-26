@@ -144,11 +144,13 @@ export default function TrendingPage() {
     category: categoryFilter !== "all" ? categoryFilter : undefined,
   });
 
+  // Temporarily disabled - redirect to dashboard
   useEffect(() => {
-    if (status === "unauthenticated") {
-      router.push("/login");
-    }
-  }, [status, router]);
+    router.replace("/dashboard");
+  }, [router]);
+
+  // Return null while redirecting
+  return null;
 
   if (status === "loading" || isLoading) {
     return (

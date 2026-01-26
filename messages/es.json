@@ -18,7 +18,14 @@
     "save": "Guardar",
     "search": "Buscar",
     "submit": "Enviar",
-    "yes": "Sí"
+    "yes": "Sí",
+    "levels": {
+      "ADVANCED": "Avanzado",
+      "BEGINNER": "Principiante",
+      "ELEMENTARY": "Elemental",
+      "INTERMEDIATE": "Intermedio"
+    },
+    "loadMore": "Cargar más"
   },
   "dashboard": {
     "continueStudying": "Continuar Estudiando",
@@ -202,12 +209,14 @@
     "quiz": {
       "check": "Verificar Respuesta",
       "correct": "¡Correcto!",
+      "correctAnswer": "Respuesta correcta",
       "explanation": "Explicación",
       "finish": "Terminar Cuestionario",
       "incorrect": "Incorrecto",
       "nextQuestion": "Siguiente Pregunta",
       "question": "Pregunta {current} de {total}",
-      "title": "¡Hora del Cuestionario!"
+      "title": "¡Hora del Cuestionario!",
+      "typeAnswer": "Escribe tu respuesta..."
     },
     "status": {
       "COMPLETED": "Completado",
@@ -234,7 +243,10 @@
     "logout": "Cerrar sesión",
     "profile": "Perfil",
     "tutor": "Tutor IA",
-    "vocabulary": "Vocabulario"
+    "vocabulary": "Vocabulario",
+    "pricing": "Precios",
+    "support": "Soporte",
+    "trending": "Tendencias"
   },
   "profile": {
     "actions": {
@@ -260,7 +272,10 @@
       "title": "Estadísticas",
       "totalWords": "Total de Palabras Aprendidas"
     },
-    "title": "Perfil"
+    "title": "Perfil",
+    "avatarSaved": "¡Avatar guardado!",
+    "editAvatar": "Editar Avatar",
+    "settingsSaved": "¡Configuración guardada!"
   },
   "time": {
     "daysAgo": "hace {days}d",
@@ -319,7 +334,11 @@
     },
     "selectScenario": "Selecciona un escenario",
     "subtitle": "Practica conversaciones en diferentes escenarios",
-    "title": "Tutor IA de Coreano"
+    "title": "Tutor IA de Coreano",
+    "comingSoon": {
+      "title": "Proximamente",
+      "description": "La funcion de tutor IA esta actualmente en desarrollo. Estamos trabajando para ofrecerte una experiencia de conversacion increible!"
+    }
   },
   "vocabulary": {
     "addForm": {
@@ -368,5 +387,188 @@
       "meaning": "Significado",
       "reading": "Pronunciación"
     }
+  },
+  "key": "es",
+  "pricing": {
+    "comingSoon": "¡Pagos próximamente!",
+    "compareTitle": "Comparar Planes",
+    "cta": {
+      "button": "Iniciar Prueba Premium",
+      "description": "Únete a miles de estudiantes que están dominando el coreano con Hatuko Premium.",
+      "title": "¿Listo para acelerar tu aprendizaje de coreano?"
+    },
+    "faq": {
+      "cancel": {
+        "answer": "Sí, puedes cancelar tu suscripción cuando quieras. Seguirás teniendo acceso hasta el final de tu período de facturación.",
+        "question": "¿Puedo cancelar en cualquier momento?"
+      },
+      "payment": {
+        "answer": "Aceptamos todas las tarjetas de crédito principales, PayPal y varios métodos de pago locales según tu región.",
+        "question": "¿Qué métodos de pago aceptan?"
+      },
+      "refund": {
+        "answer": "Sí, ofrecemos una garantía de devolución de 7 días si no estás satisfecho con tu suscripción.",
+        "question": "¿Hay política de reembolso?"
+      },
+      "title": "Preguntas Frecuentes",
+      "upgrade": {
+        "answer": "¡Por supuesto! Puedes actualizar o degradar tu plan en cualquier momento. Los cambios se aplican en tu próximo ciclo de facturación.",
+        "question": "¿Puedo cambiar de plan después?"
+      }
+    },
+    "feature": "Característica",
+    "features": {
+      "advancedStats": "Estadísticas avanzadas",
+      "aiTutor": "Mensajes del tutor IA",
+      "customScenarios": "Escenarios IA personalizados",
+      "flashcardDecks": "Mazos de tarjetas",
+      "lessons": "Lecciones por nivel",
+      "prioritySupport": "Soporte prioritario",
+      "pronunciation": "Audio de pronunciación",
+      "topikCourses": "Cursos de preparación TOPIK",
+      "tutorSessions": "Sesiones 1:1 con tutor",
+      "vocabularyWords": "Palabras de vocabulario"
+    },
+    "free": "Gratis",
+    "getStarted": "Comenzar",
+    "month": "mes",
+    "mostPopular": "Más Popular",
+    "orYearly": "o ${price}/año (ahorra 37%)",
+    "perDay": "/día",
+    "perLevel": "/nivel",
+    "perMonth": "/mes",
+    "plans": {
+      "free": {
+        "description": "Perfecto para empezar",
+        "name": "Gratis"
+      },
+      "premium": {
+        "description": "Para estudiantes serios",
+        "name": "Premium"
+      },
+      "pro": {
+        "description": "Máximo poder de aprendizaje",
+        "name": "Pro"
+      }
+    },
+    "subscribe": "Suscribirse",
+    "subtitle": "Comienza gratis y actualiza a medida que creces. Cancela cuando quieras.",
+    "title": "Elige Tu Plan",
+    "unlimited": "Ilimitado"
+  },
+  "support": {
+    "contact": {
+      "categories": {
+        "ACCOUNT": "Problemas de Cuenta",
+        "BILLING": "Facturación y Suscripción",
+        "BUG_REPORT": "Reporte de Error",
+        "CONTENT": "Comentarios sobre Contenido",
+        "FEATURE_REQUEST": "Solicitud de Función",
+        "OTHER": "Otros"
+      },
+      "description": "¿No encuentras lo que buscas? Envíanos un mensaje y te responderemos en 24-48 horas.",
+      "form": {
+        "category": "Categoría",
+        "categoryPlaceholder": "Selecciona una categoría",
+        "error": "Error al enviar el ticket. Por favor intenta de nuevo.",
+        "message": "Mensaje",
+        "messagePlaceholder": "Describe tu problema en detalle...",
+        "subject": "Asunto",
+        "subjectPlaceholder": "Breve descripción de tu problema",
+        "submit": "Enviar Ticket",
+        "success": "Tu ticket ha sido enviado. Te responderemos en 24-48 horas."
+      },
+      "title": "Contáctanos"
+    },
+    "discord": {
+      "button": "Unirse a Discord",
+      "description": "¡Obtén ayuda rápida de nuestra comunidad y personal en Discord. Comparte consejos, haz preguntas y conecta con otros estudiantes!",
+      "members": "1,000+ miembros",
+      "title": "Únete a Nuestra Comunidad"
+    },
+    "faq": {
+      "categories": {
+        "account": "Cuenta y Perfil",
+        "learning": "Aprendizaje y Progreso",
+        "subscription": "Suscripción y Facturación",
+        "technical": "Problemas Técnicos"
+      },
+      "items": {
+        "audioNotWorking": {
+          "answer": "Asegúrate de que el volumen de tu dispositivo esté encendido y tu navegador permita la reproducción de audio. Intenta actualizar la página.",
+          "question": "El audio de pronunciación no funciona"
+        },
+        "cancelSubscription": {
+          "answer": "Ve a Perfil > Suscripción y haz clic en 'Administrar Suscripción'. Puedes cancelar en cualquier momento y mantener el acceso hasta el final de tu período de facturación.",
+          "question": "¿Cómo cancelo mi suscripción?"
+        },
+        "changeEmail": {
+          "answer": "Tu correo está vinculado a tu cuenta de Google. Para usar un correo diferente, cierra sesión e inicia sesión con otra cuenta de Google.",
+          "question": "¿Puedo cambiar mi dirección de correo?"
+        },
+        "notLoading": {
+          "answer": "Intenta actualizar la página, limpiar la caché del navegador o usar un navegador diferente. Si el problema persiste, contacta soporte.",
+          "question": "La aplicación no carga correctamente"
+        },
+        "offlineAccess": {
+          "answer": "Actualmente, Hatuko requiere conexión a internet. El modo sin conexión está planeado para futuras actualizaciones.",
+          "question": "¿Puedo usar Hatuko sin conexión?"
+        },
+        "refund": {
+          "answer": "Ofrecemos una garantía de devolución de 7 días para nuevos suscriptores. Contacta soporte dentro de los 7 días de la compra para un reembolso completo.",
+          "question": "¿Cuál es su política de reembolso?"
+        },
+        "resetProgress": {
+          "answer": "Ve a Perfil > Configuración y busca la opción 'Reiniciar Progreso'. Ten en cuenta que esta acción no se puede deshacer.",
+          "question": "¿Cómo reinicio mi progreso de aprendizaje?"
+        },
+        "streakLost": {
+          "answer": "Lamentablemente, las rachas no se pueden restaurar una vez rotas. ¡Sigue practicando diariamente para construir una nueva racha!",
+          "question": "Perdí mi racha, ¿se puede restaurar?"
+        }
+      },
+      "title": "Preguntas Frecuentes"
+    },
+    "subtitle": "Obtén ayuda en tu viaje de aprendizaje",
+    "tabs": {
+      "contact": "Contáctanos",
+      "faq": "Preguntas Frecuentes"
+    },
+    "tickets": {
+      "close": "Cerrar Ticket",
+      "closedSuccess": "Ticket cerrado exitosamente",
+      "delete": "Eliminar",
+      "deletedSuccess": "Ticket eliminado exitosamente",
+      "empty": "Aún no has enviado ningún ticket.",
+      "response": "Respuesta",
+      "status": {
+        "CLOSED": "Cerrado",
+        "IN_PROGRESS": "En Progreso",
+        "OPEN": "Abierto",
+        "RESOLVED": "Resuelto"
+      },
+      "title": "Mis Tickets",
+      "viewDetails": "Ver Detalles"
+    },
+    "title": "Centro de Soporte"
+  },
+  "trending": {
+    "categories": {
+      "CULTURE": "Cultura",
+      "DRAMA": "Drama",
+      "FOOD": "Comida",
+      "KPOP": "K-Pop",
+      "MEME": "Memes",
+      "NEWS": "Noticias",
+      "OTHER": "Otros",
+      "SLANG": "Jerga",
+      "SPORTS": "Deportes",
+      "VARIETY": "Variedad"
+    },
+    "empty": "No hay videos de tendencias disponibles.",
+    "filterCategory": "Filtrar por categoría",
+    "subtitle": "Aprende coreano con lo que está de moda ahora",
+    "title": "Tendencias en Corea",
+    "videos": "videos"
   }
 }

@@ -57,6 +57,7 @@ model User {
   flashcardDecks FlashcardDeck[]
   studySessions  StudySession[]
   chatSessions   ChatSession[]
+  supportTickets SupportTicket[]
 }
 
 model VerificationToken {
@@ -445,4 +446,44 @@ enum TrendCategory {
   CULTURE     // 문화
   SPORTS      // 스포츠
   OTHER       // 기타
+}
+
+// ============================================
+// SUPPORT & CONTACT
+// ============================================
+
+model SupportTicket {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  subject  String
+  message  String @db.Text
+  category TicketCategory
+  status   TicketStatus   @default(OPEN)
+
+  response    String?   @db.Text
+  respondedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+enum TicketCategory {
+  ACCOUNT         // 계정 문제
+  BILLING         // 결제/구독
+  BUG_REPORT      // 버그 신고
+  FEATURE_REQUEST // 기능 요청
+  CONTENT         // 콘텐츠 피드백
+  OTHER           // 기타
+}
+
+enum TicketStatus {
+  OPEN        // 접수됨
+  IN_PROGRESS // 처리 중
+  RESOLVED    // 답변 완료
+  CLOSED      // 종료됨
 }

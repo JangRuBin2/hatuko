@@ -3,9 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import {
   BookOpen,
-  CreditCard,
-  Flame,
   GraduationCap,
+  HelpCircle,
   Home,
   Languages,
   LogOut,
@@ -47,7 +46,6 @@ export default function Layout({ children }: LayoutProps) {
     { name: t("vocabulary"), href: "/vocabulary", icon: Languages },
     { name: t("flashcards"), href: "/flashcards", icon: GraduationCap },
     { name: t("tutor"), href: "/tutor", icon: MessageCircle },
-    { name: t("trending"), href: "/trending", icon: Flame },
   ];
 
   return (
@@ -111,9 +109,9 @@ export default function Layout({ children }: LayoutProps) {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link href="/pricing" className="flex items-center">
-                      <CreditCard className="mr-2 h-4 w-4" />
-                      <span>{t("pricing")}</span>
+                    <Link href="/support" className="flex items-center">
+                      <HelpCircle className="mr-2 h-4 w-4" />
+                      <span>{t("support")}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

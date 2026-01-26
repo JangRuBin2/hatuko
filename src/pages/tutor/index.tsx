@@ -1,12 +1,19 @@
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useState, useRef } from "react";
-import { Bot, Send, User } from "lucide-react";
+import { Bot, Construction, Send, User } from "lucide-react";
 import Layout from "@/components/common/Layout";
 import { PageLoading } from "@/components/common/Loading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
@@ -92,6 +99,7 @@ export default function TutorPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [showComingSoon, setShowComingSoon] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -133,42 +141,9 @@ export default function TutorPage() {
   const handleSend = async () => {
     if (!input.trim()) return;
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: input,
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInput("");
-    setIsTyping(true);
-
-    // Simulate response delay
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    const scenarioData = scenarios[scenario];
-    let response = defaultResponse;
-
-    // Check for matching responses in scenario
-    if ("responses" in scenarioData) {
-      for (const r of scenarioData.responses) {
-        if (r.triggers.some((t) => input.toLowerCase().includes(t.toLowerCase()))) {
-          response = r;
-          break;
-        }
-      }
-    }
-
-    const assistantMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: response.content,
-      translation: response.translation,
-      tip: "tip" in response ? (response as { tip?: string }).tip : undefined,
-    };
-
-    setMessages((prev) => [...prev, assistantMessage]);
-    setIsTyping(false);
+    // Temporarily disabled - show coming soon dialog
+    setShowComingSoon(true);
+    return;
   };
 
   const handleQuickReply = (text: string) => {
@@ -316,6 +291,26 @@ export default function TutorPage() {
           </Button>
         </div>
       </div>
+
+      {/* Coming Soon Dialog */}
+      <Dialog open={showComingSoon} onOpenChange={setShowComingSoon}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
+              <Construction className="h-6 w-6 text-amber-600" />
+            </div>
+            <DialogTitle className="text-center">{t("tutor.comingSoon.title")}</DialogTitle>
+            <DialogDescription className="text-center">
+              {t("tutor.comingSoon.description")}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-center pt-4">
+            <Button onClick={() => setShowComingSoon(false)}>
+              {t("common.back")}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }
