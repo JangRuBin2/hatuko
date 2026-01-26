@@ -170,9 +170,11 @@ export default function FlashcardsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>
-                        <Edit className="mr-2 h-4 w-4" />
-                        {t("common.edit")}
+                      <DropdownMenuItem asChild>
+                        <Link href={`/flashcards/deck/${deck.id}`}>
+                          <Edit className="mr-2 h-4 w-4" />
+                          {t("flashcards.deck.manageCards")}
+                        </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"

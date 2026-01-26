@@ -1,0 +1,11 @@
+# Hatuko robots.txt
+User-agent: *
+Allow: /
+
+# Disallow admin and API routes
+Disallow: /api/
+Disallow: /_next/
+Disallow: /404
+
+# Sitemap
+Sitemap: https://hatuko.co.kr/sitemap.xml

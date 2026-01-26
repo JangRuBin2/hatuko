@@ -131,6 +131,17 @@
       "timer": "时间：{time}",
       "title": "学习会话"
     },
+    "deck": {
+      "manageCards": "管理卡片",
+      "editDeck": "编辑卡组",
+      "editCard": "编辑卡片",
+      "addCardDescription": "向此卡组添加新闪卡",
+      "cardAdded": "卡片已添加",
+      "cardUpdated": "卡片已更新",
+      "cardDeleted": "卡片已删除",
+      "deckUpdated": "卡组已更新",
+      "reviews": "复习{count}次"
+    },
     "subtitle": "通过间隔重复掌握词汇",
     "title": "闪卡卡组"
   },

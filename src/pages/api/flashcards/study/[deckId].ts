@@ -18,11 +18,77 @@ export default async function handler(
     return res.status(400).json({ error: "Invalid deck ID" });
   }
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+  switch (req.method) {
+    case "GET":
+      return handleGet(req, res, session.user.id, deckId);
+    case "POST":
+      return handlePost(req, res, session.user.id, deckId);
+    default:
+      return res.status(405).json({ error: "Method not allowed" });
   }
+}
 
-  return handlePost(req, res, session.user.id, deckId);
+// GET: Fetch cards for study session
+async function handleGet(
+  req: NextApiRequest,
+  res: NextApiResponse,
+  userId: string,
+  deckId: string
+) {
+  try {
+    // Verify deck access
+    const deck = await prisma.flashcardDeck.findFirst({
+      where: {
+        id: deckId,
+        OR: [
+          { userId },
+          { isPublic: true },
+        ],
+      },
+      include: {
+        cards: {
+          orderBy: { nextReview: "asc" },
+          select: {
+            id: true,
+            front: true,
+            back: true,
+            hint: true,
+            interval: true,
+            easeFactor: true,
+            repetitions: true,
+          },
+        },
+      },
+    });
+
+    if (!deck) {
+      return res.status(404).json({ error: "Deck not found" });
+    }
+
+    // Filter cards due for review (nextReview <= now or never reviewed)
+    const now = new Date();
+    const cardsForStudy = deck.cards.filter((card) => {
+      // All cards are included for study - frontend can filter if needed
+      return true;
+    });
+
+    return res.status(200).json({
+      deckName: deck.name,
+      cards: cardsForStudy.map((card) => ({
+        id: card.id,
+        front: card.front,
+        back: card.back,
+        hint: card.hint,
+        currentInterval: card.interval,
+        currentEaseFactor: card.easeFactor,
+        repetitions: card.repetitions,
+      })),
+      total: cardsForStudy.length,
+    });
+  } catch (error) {
+    console.error("GET /api/flashcards/study/[deckId] error:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
 }
 
 // SM-2 Algorithm implementation

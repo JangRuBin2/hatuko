@@ -132,6 +132,17 @@
       "timer": "Tiempo: {time}",
       "title": "Sesión de Estudio"
     },
+    "deck": {
+      "manageCards": "Gestionar Tarjetas",
+      "editDeck": "Editar Mazo",
+      "editCard": "Editar Tarjeta",
+      "addCardDescription": "Añadir una nueva tarjeta a este mazo",
+      "cardAdded": "Tarjeta añadida",
+      "cardUpdated": "Tarjeta actualizada",
+      "cardDeleted": "Tarjeta eliminada",
+      "deckUpdated": "Mazo actualizado",
+      "reviews": "{count} repasos"
+    },
     "subtitle": "Domina vocabulario con repetición espaciada",
     "title": "Mazos de Tarjetas"
   },

@@ -132,6 +132,17 @@
       "timer": "Time: {time}",
       "title": "Study Session"
     },
+    "deck": {
+      "manageCards": "Manage Cards",
+      "editDeck": "Edit Deck",
+      "editCard": "Edit Card",
+      "addCardDescription": "Add a new flashcard to this deck",
+      "cardAdded": "Card added successfully",
+      "cardUpdated": "Card updated successfully",
+      "cardDeleted": "Card deleted successfully",
+      "deckUpdated": "Deck updated successfully",
+      "reviews": "{count} reviews"
+    },
     "subtitle": "Master vocabulary with spaced repetition",
     "title": "Flashcard Decks"
   },

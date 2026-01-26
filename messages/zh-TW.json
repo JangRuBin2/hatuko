@@ -132,6 +132,17 @@
       "timer": "時間：{time}",
       "title": "學習會話"
     },
+    "deck": {
+      "manageCards": "管理卡片",
+      "editDeck": "編輯牌組",
+      "editCard": "編輯卡片",
+      "addCardDescription": "向此牌組添加新閃卡",
+      "cardAdded": "卡片已添加",
+      "cardUpdated": "卡片已更新",
+      "cardDeleted": "卡片已刪除",
+      "deckUpdated": "牌組已更新",
+      "reviews": "複習{count}次"
+    },
     "subtitle": "透過間隔重複掌握詞彙",
     "title": "閃卡牌組"
   },

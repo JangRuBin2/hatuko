@@ -125,6 +125,17 @@
       "timer": "시간: {time}",
       "title": "학습 세션"
     },
+    "deck": {
+      "manageCards": "카드 관리",
+      "editDeck": "덱 편집",
+      "editCard": "카드 편집",
+      "addCardDescription": "이 덱에 새 플래시카드를 추가하세요",
+      "cardAdded": "카드가 추가되었습니다",
+      "cardUpdated": "카드가 수정되었습니다",
+      "cardDeleted": "카드가 삭제되었습니다",
+      "deckUpdated": "덱이 수정되었습니다",
+      "reviews": "{count}회 복습"
+    },
     "subtitle": "간격 반복으로 어휘를 마스터하세요",
     "title": "플래시카드 덱"
   },

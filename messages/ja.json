@@ -132,6 +132,17 @@
       "timer": "時間：{time}",
       "title": "学習セッション"
     },
+    "deck": {
+      "manageCards": "カード管理",
+      "editDeck": "デッキを編集",
+      "editCard": "カードを編集",
+      "addCardDescription": "このデッキに新しいフラッシュカードを追加",
+      "cardAdded": "カードを追加しました",
+      "cardUpdated": "カードを更新しました",
+      "cardDeleted": "カードを削除しました",
+      "deckUpdated": "デッキを更新しました",
+      "reviews": "{count}回復習"
+    },
     "subtitle": "間隔反復で語彙をマスター",
     "title": "フラッシュカードデッキ"
   },

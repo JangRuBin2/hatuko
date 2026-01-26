@@ -336,6 +336,86 @@ export async function deleteFlashcardDeck(id: string) {
   return res.json();
 }
 
+export async function updateFlashcardDeck(id: string, data: { name?: string; description?: string; isPublic?: boolean }) {
+  const res = await fetch(`/api/flashcards/decks/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to update deck");
+  return res.json();
+}
+
+// Deck Detail Hook
+export interface DeckCard {
+  id: string;
+  front: string;
+  back: string;
+  hint: string | null;
+  easeFactor: number;
+  interval: number;
+  repetitions: number;
+  nextReview: string | null;
+}
+
+export interface DeckDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  isPublic: boolean;
+  cards: DeckCard[];
+  createdAt: string;
+}
+
+export function useDeckDetail(deckId: string | undefined, config?: SWRConfiguration) {
+  const { data, error, isLoading, mutate } = useSWR<{ deck: DeckDetail }>(
+    deckId ? `/api/flashcards/decks/${deckId}` : null,
+    fetcher,
+    config
+  );
+
+  return {
+    deck: data?.deck,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
+
+// Card CRUD
+export async function createFlashcard(data: {
+  deckId: string;
+  front: string;
+  back: string;
+  hint?: string;
+}) {
+  const res = await fetch("/api/flashcards/cards", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to create card");
+  return res.json();
+}
+
+export async function updateFlashcard(id: string, data: { front?: string; back?: string; hint?: string }) {
+  const res = await fetch(`/api/flashcards/cards/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Failed to update card");
+  return res.json();
+}
+
+export async function deleteFlashcard(id: string) {
+  const res = await fetch(`/api/flashcards/cards/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Failed to delete card");
+  return res.json();
+}
+
 export async function submitStudyResult(
   deckId: string,
   results: { cardId: string; rating: "AGAIN" | "HARD" | "GOOD" | "EASY" }[]

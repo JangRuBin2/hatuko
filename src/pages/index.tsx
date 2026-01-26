@@ -1,15 +1,27 @@
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
+import SEO from "@/components/common/SEO";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
+import { getI18nProps } from "@/lib/i18n";
+import {
+  BarChart3,
+  BookOpen,
+  GraduationCap,
+  MessageCircle,
+} from "lucide-react";
+import { GetStaticPropsContext } from "next";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import Link from "next/link";
-import { BookOpen, GraduationCap, MessageCircle, BarChart3 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAuth } from "@/hooks/useAuth";
-import { useTranslations } from "next-intl";
-import { GetStaticPropsContext } from "next";
-import { getI18nProps } from "@/lib/i18n";
-import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
 export default function LandingPage() {
   const { status } = useSession();
@@ -51,15 +63,22 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
+    <>
+      <SEO
+        description="Learn Korean the fun way with personalized lessons, smart flashcards, and AI-powered conversation practice. Start your Korean language journey today!"
+      />
+      <div className="min-h-screen bg-background">
+        {/* Header */}
       <header className="border-b">
         <div className="container flex h-16 items-center justify-between">
           <Link href="/" className="text-2xl font-bold text-primary">
             hatuko
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/pricing" className="text-sm font-medium hover:text-primary">
+            <Link
+              href="/pricing"
+              className="text-sm font-medium hover:text-primary"
+            >
               {t("nav.pricing")}
             </Link>
             <LanguageSwitcher />
@@ -91,7 +110,9 @@ export default function LandingPage() {
       {/* Features Section */}
       <section id="features" className="container py-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{t("landing.features.title")}</h2>
+          <h2 className="text-3xl font-bold tracking-tight">
+            {t("landing.features.title")}
+          </h2>
         </div>
         <div className="mx-auto mt-16 max-w-5xl">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +149,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t">
         <div className="container flex h-16 items-center justify-between text-sm text-muted-foreground">
-          <p>© 2025 hatuko. All rights reserved.</p>
+          <p>© 2026 hatuko. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="#" className="hover:text-foreground">
               Privacy
@@ -139,7 +160,8 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
 
