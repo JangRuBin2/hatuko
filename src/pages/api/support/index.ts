@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { TicketStatus } from "@prisma/client";
 
 export default async function handler(
   req: NextApiRequest,
@@ -36,7 +37,7 @@ async function handleGet(
 
     const where = {
       userId,
-      ...(status && { status: status as string }),
+      ...(status && { status: status as TicketStatus }),
     };
 
     const [tickets, total] = await Promise.all([

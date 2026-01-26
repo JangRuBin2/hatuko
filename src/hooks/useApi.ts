@@ -193,11 +193,12 @@ export interface LessonDetail extends Lesson {
   }[];
   quizzes: {
     id: string;
-    type: string;
+    questionType: string;
     question: string;
     options: string[] | null;
     answer: string;
-    explanation: string | null;
+    points: number;
+    order: number;
   }[];
 }
 
